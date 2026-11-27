@@ -704,6 +704,14 @@
 
     }
 
+
+    /* Ocultar el ojo automático de Microsoft Edge */
+    input[type="password"]::-ms-reveal,
+    input[type="password"]::-ms-clear {
+        display: none !important;
+    }
+
+
 }
 
 /* ========================================*

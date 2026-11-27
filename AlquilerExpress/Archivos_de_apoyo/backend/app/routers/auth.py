@@ -19,7 +19,6 @@ def login(credentials: LoginRequest):
     for u in usuarios:
         coincide_ident = (
             str(u.get("correo", "")).lower() == ident
-            or str(u.get("nombre", "")).lower() == ident
         )
         if coincide_ident and u.get("activo", True):
             obj_usuario = Usuario(
@@ -41,7 +40,6 @@ def login(credentials: LoginRequest):
     for c in clientes:
         coincide_ident = (
             str(c.get("correo", "")).lower() == ident
-            or str(c.get("nombre", "")).lower() == ident
             or (c.get("dni") and str(c.get("dni")).lower() == ident)
         )
         if coincide_ident and c.get("activo", True):
@@ -59,7 +57,6 @@ def login(credentials: LoginRequest):
                 dni=c.get("dni"),
                 pasaporte=c.get("pasaporte"),
                 pais=c.get("pais", "Honduras"),
-                ciudad=c.get("ciudad", "Tegucigalpa"),
             )
             if obj_cliente.verificar_password(clave):
                 return {

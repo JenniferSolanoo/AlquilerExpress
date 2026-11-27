@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "nombre": "Jennifer",
+    "apellido": "Solano",
+    "sexo": "femenino",
+    "nacionalidad": "hondurena",
+    "dni": "0801200710820",
+    "pasaporte": null,
+    "pais": "Honduras",
+    "correo": "solanojennifer311@gmail.com",
+    "telefono": "87687158",
+    "licencia": "qwerty123",
+    "activo": true,
+    "password": "Amalia14"
+  }
+]

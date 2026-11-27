@@ -17,16 +17,16 @@ class Cliente(Persona):
         dni: str | None = None,
         pasaporte: str | None = None,
         pais: str = "Honduras",
-        ciudad: str = "Tegucigalpa",
     ):
         super().__init__(id=id, nombre=nombre, correo=correo, activo=activo)
+        self.telefono = telefono
+        self.licencia = licencia
         self.apellido = apellido
         self.sexo = sexo
         self.nacionalidad = nacionalidad
         self.dni = dni
         self.pasaporte = pasaporte
         self.pais = pais
-        self.ciudad = ciudad
         self.__password = password
 
     def verificar_password(self, password_ingresada: str) -> bool:
@@ -42,7 +42,6 @@ class Cliente(Persona):
             "dni": self.dni,
             "pasaporte": self.pasaporte,
             "pais": self.pais,
-            "ciudad": self.ciudad,
             "correo": self.correo,
             "telefono": self.telefono,
             "licencia": self.licencia,

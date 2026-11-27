@@ -10,7 +10,6 @@ document.addEventListener("DOMContentLoaded", () => {
         "apellido",
         "correo",
         "telefono",
-        "ciudad",
         "pais"
     ];
 
@@ -43,7 +42,6 @@ document.addEventListener("DOMContentLoaded", () => {
         apellido: "",
         correo: "",
         telefono: "",
-        ciudad: "",
         pais: "Honduras"
     };
 

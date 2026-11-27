@@ -68,9 +68,9 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    // VALIDAR EL FORMULARIO
+    // VALIDAR Y REGISTRAR CLIENTE
 
-    formulario.addEventListener("submit", function (event) {
+    formulario.addEventListener("submit", async function (event) {
 
         event.preventDefault();
 
@@ -127,11 +127,80 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        // FORMULARIO LISTO PARA CONECTAR AL BACKEND
 
-        mensaje.textContent =
-            "Formulario validado correctamente. " +
-            "Falta conectar el registro con el servidor.";
+        // PREPARAR DATOS DEL CLIENTE
+
+        const datosCliente = {
+
+            nombre: document.getElementById("nombre").value.trim(),
+
+            apellido: document.getElementById("apellido").value.trim(),
+
+            sexo: document.getElementById("sexo").value,
+
+            nacionalidad: nacionalidad.value,
+
+            dni: nacionalidad.value === "hondurena"
+                ? dni.value.trim()
+                : null,
+
+            pasaporte: nacionalidad.value === "extranjera"
+                ? pasaporte.value.trim()
+                : null,
+
+            pais: nacionalidad.value === "hondurena"
+                ? "Honduras"
+                : pais.value,
+
+            licencia: licencia.value.trim(),
+
+            telefono: document.getElementById("telefono").value.trim(),
+
+            correo: document.getElementById("correo").value.trim(),
+
+            contrasena: document.getElementById("contrasena").value,
+
+            aceptarTerminos: document.getElementById("aceptarTerminos").checked
+
+        };
+
+
+        // ENVIAR DATOS A FASTAPI
+
+        const botonEnviar = formulario.querySelector('button[type="submit"]');
+
+        botonEnviar.disabled = true;
+
+        mensaje.textContent = "Registrando cuenta...";
+
+        try {
+
+            
+            await window.api.registrarCliente(datosCliente);
+
+            // Redirigir al inicio de sesión cuando el registro sea exitoso
+            window.location.href = "inicio.html";
+
+
+            formulario.reset();
+
+            campoDNI.hidden = true;
+            camposExtranjero.hidden = true;
+
+            dni.disabled = true;
+            pasaporte.disabled = true;
+            pais.disabled = true;
+
+        } catch (error) {
+
+            mensaje.textContent =
+                "No se pudo crear la cuenta: " + error.message;
+
+        } finally {
+
+            botonEnviar.disabled = false;
+
+        }
 
     });
 

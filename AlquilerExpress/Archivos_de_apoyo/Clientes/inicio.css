@@ -868,6 +868,16 @@ body {
 
 }
 
+    /* OCULTAR TEXTOS SECUNDARIOS EN MÓVIL */
+
+    .crear-cuenta .marca-textos p,
+
+    .crear-cuenta .marca-textos span {
+
+        display: none;
+
+    }
+
 
 
 /* =========================================*

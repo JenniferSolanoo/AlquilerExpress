@@ -56,7 +56,6 @@ def crear_cliente(data: ClienteCreate):
             dni=data.dni.strip() if data.dni else None,
             pasaporte=data.pasaporte.strip() if data.pasaporte else None,
             pais=data.pais,
-            ciudad=data.ciudad,
         )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc))
@@ -87,7 +86,6 @@ def actualizar_cliente(cliente_id: int, data: ClienteUpdate):
                     dni=data.dni if data.dni is not None else c.get("dni"),
                     pasaporte=data.pasaporte if data.pasaporte is not None else c.get("pasaporte"),
                     pais=data.pais if data.pais is not None else c.get("pais", "Honduras"),
-                    ciudad=data.ciudad if data.ciudad is not None else c.get("ciudad", "Tegucigalpa"),
                 )
             except ValueError as exc:
                 raise HTTPException(status_code=400, detail=str(exc))

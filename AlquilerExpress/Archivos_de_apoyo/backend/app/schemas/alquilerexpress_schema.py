@@ -39,7 +39,6 @@ class ClienteCreate(BaseModel):
     dni: Optional[str] = None
     pasaporte: Optional[str] = None
     pais: str = "Honduras"
-    ciudad: str = "Tegucigalpa"
     licencia: str
     telefono: str
     correo: EmailStr
@@ -63,7 +62,6 @@ class ClienteUpdate(BaseModel):
     dni: Optional[str] = None
     pasaporte: Optional[str] = None
     pais: Optional[str] = None
-    ciudad: Optional[str] = None
     licencia: Optional[str] = None
     telefono: Optional[str] = None
     correo: Optional[EmailStr] = None

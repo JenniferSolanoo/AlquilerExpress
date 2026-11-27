@@ -8,6 +8,15 @@
 
     <title>AlquilerExpress | Inicio de sesión</title>
 
+    <script>
+        window.ALQUILEREXPRESS_API_URL = "http://127.0.0.1:8000";
+    </script>
+
+    <script src="../Archivos_de_apoyo/Javascript/Clientes/api.js" defer></script>
+    <script src="../Archivos_de_apoyo/Javascript/Clientes/almacenamiento.js" defer></script>
+    <script src="../Archivos_de_apoyo/Javascript/Clientes/inicio.js" defer></script>
+
+
     
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -35,9 +44,9 @@
         <h1>BIENVENIDO/A</h1>
 
         <!-- FORMULARIO DE INICIO DE SESION -->
-        <form action="login.php" method="post">
+        <form id="formLogin">
 
-            <label for="usuario">Usuario:</label>
+            <label for="usuario">Correo electrónico o identidad:</label>
             <input
                 type="text"
                 id="usuario"
