@@ -1,7 +1,7 @@
 [
   {
     "id": 1,
-    "nombre": "Jennifer",
+    "nombre": "Jennifer Amalia",
     "apellido": "Solano",
     "sexo": "femenino",
     "nacionalidad": "hondurena",
@@ -13,5 +13,20 @@
     "licencia": "qwerty123",
     "activo": true,
     "password": "Amalia14"
+  },
+  {
+    "id": 2,
+    "nombre": "Prueba",
+    "apellido": "de funcion",
+    "sexo": "no_indica",
+    "nacionalidad": "hondurena",
+    "dni": "0801200710821",
+    "pasaporte": null,
+    "pais": "Honduras",
+    "correo": "solanojennifer3111@gmail.com",
+    "telefono": "87687158",
+    "licencia": "qwerty123",
+    "activo": true,
+    "password": "qwerty1234"
   }
 ]

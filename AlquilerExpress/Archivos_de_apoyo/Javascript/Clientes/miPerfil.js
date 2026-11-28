@@ -3,7 +3,7 @@
 
 document.addEventListener("DOMContentLoaded", () => {
 
-    const clave = "alquilerExpressPerfilDemo";
+    const claveSesion = "alquilerexpress_sesion";
 
     const nombresCampos = [
         "nombre",
@@ -37,7 +37,19 @@ document.addEventListener("DOMContentLoaded", () => {
         return;
     }
 
-    const valoresIniciales = {
+    let temporizador;
+
+    let sesion = null;
+
+    try {
+        sesion = JSON.parse(
+            localStorage.getItem(claveSesion) || "null"
+        );
+    } catch (error) {
+        console.error("No se pudo recuperar la sesión.", error);
+    }
+
+    let datos = {
         nombre: "",
         apellido: "",
         correo: "",
@@ -45,24 +57,17 @@ document.addEventListener("DOMContentLoaded", () => {
         pais: "Honduras"
     };
 
-    let datos = { ...valoresIniciales };
-    let temporizador;
+    // Cargar los datos del cliente autenticado
+    function cargarDatos(cliente) {
+        nombresCampos.forEach(nombre => {
+            if (cliente[nombre] != null) {
+                datos[nombre] = String(cliente[nombre]);
+            }
+        });
+    }
 
-    // Recuperar datos guardados
-    try {
-        const guardados = JSON.parse(
-            localStorage.getItem(clave) || "null"
-        );
-
-        if (guardados && typeof guardados === "object") {
-            nombresCampos.forEach(nombre => {
-                if (typeof guardados[nombre] === "string") {
-                    datos[nombre] = guardados[nombre];
-                }
-            });
-        }
-    } catch (error) {
-        console.warn("No se pudieron recuperar los datos.");
+    if (sesion && sesion.tipo === "cliente" && sesion.datos) {
+        cargarDatos(sesion.datos);
     }
 
     // Mostrar datos en el formulario
@@ -100,7 +105,10 @@ document.addEventListener("DOMContentLoaded", () => {
     function modoEdicion(estaEditando) {
 
         campos.forEach(campo => {
-            campo.readOnly = !estaEditando;
+            // El país no se puede modificar
+            campo.readOnly = campo.name === "pais"
+                ? true
+                : !estaEditando;
         });
 
         editar.hidden = estaEditando;
@@ -135,8 +143,8 @@ document.addEventListener("DOMContentLoaded", () => {
         modoEdicion(false);
     });
 
-    // Guardar cambios
-    formulario.addEventListener("submit", evento => {
+    // Guardar cambios en FastAPI
+    formulario.addEventListener("submit", async (evento) => {
 
         evento.preventDefault();
 
@@ -144,28 +152,75 @@ document.addEventListener("DOMContentLoaded", () => {
             return;
         }
 
-        const nuevosDatos = {};
+        if (
+            !sesion ||
+            sesion.tipo !== "cliente" ||
+            !sesion.datos?.id
+        ) {
+            mostrarMensaje(
+                "Debes iniciar sesión para editar tu perfil."
+            );
+            return;
+        }
 
-        campos.forEach(campo => {
-            nuevosDatos[campo.name] = campo.value.trim();
-        });
+        const nuevosDatos = {
+            nombre: document.getElementById("nombre").value.trim(),
+            apellido: document.getElementById("apellido").value.trim(),
+            correo: document.getElementById("correo").value.trim(),
+            telefono: document.getElementById("telefono").value.trim()
+        };
+
+        const botonGuardar = formulario.querySelector(
+            'button[type="submit"]'
+        );
+
+        botonGuardar.disabled = true;
 
         try {
-            localStorage.setItem(
-                clave,
-                JSON.stringify(nuevosDatos)
+
+            // Actualizar cliente en la base de datos
+            const clienteActualizado = await window.api.actualizarCliente(
+                sesion.datos.id,
+                nuevosDatos
             );
 
-            datos = nuevosDatos;
+            // Actualizar la sesión del navegador
+            sesion.datos = {
+                ...sesion.datos,
+                ...clienteActualizado
+            };
+
+            localStorage.setItem(
+                claveSesion,
+                JSON.stringify(sesion)
+            );
+
+            // Actualizar la información visible
+            cargarDatos(sesion.datos);
 
             rellenarFormulario();
             actualizarPortada();
             modoEdicion(false);
 
-            mostrarMensaje("Los cambios se guardaron correctamente.");
+            mostrarMensaje(
+                "Los cambios se guardaron correctamente."
+            );
 
         } catch (error) {
-            mostrarMensaje("No se pudieron guardar los cambios.");
+
+            mostrarMensaje(
+                "Error al guardar: " + error.message
+            );
+
+            console.error(
+                "No se pudo actualizar el perfil:",
+                error
+            );
+
+        } finally {
+
+            botonGuardar.disabled = false;
+
         }
     });
 
