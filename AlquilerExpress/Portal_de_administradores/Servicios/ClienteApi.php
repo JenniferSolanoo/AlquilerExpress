@@ -1,0 +1,75 @@
+<?php
+declare(strict_types=1);
+
+class ClienteApi
+{
+    public function __construct(private readonly string $urlBase = API_URL)
+    {
+    }
+
+    public function obtener(string $ruta): array
+    {
+        return $this->solicitar($ruta, 'GET');
+    }
+
+    public function publicar(string $ruta, array $datos): array
+    {
+        return $this->solicitar($ruta, 'POST', $datos);
+    }
+
+    // La clave exclusiva solo viaja del servidor PHP a FastAPI, nunca en JS.
+    public function publicarConClave(string $ruta, array $datos, string $clave): array
+    {
+        if (strpbrk($clave, "\r\n") !== false) {
+            throw new InvalidArgumentException('La clave de autorización no es válida.');
+        }
+        return $this->solicitar($ruta, 'POST', $datos, [
+            'X-Admin-Creation-Key: ' . $clave,
+        ]);
+    }
+
+    private function solicitar(string $ruta, string $metodo, ?array $datos = null, array $cabecerasExtra = []): array
+    {
+        $cabeceras = "Accept: application/json\r\nContent-Type: application/json\r\n";
+        foreach ($cabecerasExtra as $cabecera) {
+            $cabeceras .= $cabecera . "\r\n";
+        }
+
+        $opciones = [
+            'http' => [
+                'method' => $metodo,
+                'header' => $cabeceras,
+                'ignore_errors' => true,
+                'timeout' => 6,
+            ],
+        ];
+
+        if ($datos !== null) {
+            $opciones['http']['content'] = json_encode($datos, JSON_THROW_ON_ERROR);
+        }
+
+        $contexto = stream_context_create($opciones);
+        $respuesta = @file_get_contents(rtrim($this->urlBase, '/') . '/' . ltrim($ruta, '/'), false, $contexto);
+
+        if ($respuesta === false) {
+            throw new RuntimeException('No hay conexión con FastAPI. Revisá el puerto 8000.');
+        }
+
+        $codigo = 0;
+        foreach ($http_response_header ?? [] as $encabezado) {
+            if (preg_match('/^HTTP\/\S+\s+(\d{3})/', $encabezado, $coincidencia)) {
+                $codigo = (int)$coincidencia[1];
+            }
+        }
+
+        $contenido = json_decode($respuesta, true);
+        if (!is_array($contenido)) {
+            throw new RuntimeException('FastAPI devolvió una respuesta inesperada.');
+        }
+        if ($codigo >= 400) {
+            $detalle = $contenido['detail'] ?? 'Solicitud rechazada por el servidor.';
+            throw new RuntimeException(is_string($detalle) ? $detalle : 'Solicitud rechazada por el servidor.');
+        }
+        return $contenido;
+    }
+}

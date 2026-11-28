@@ -1,0 +1,97 @@
+/* AlquilerExpress · Administración */
+:root {
+  --rose: #945A73;
+  --rose-2: #C99BB0;
+  --plum: #493B43;
+  --paper: #FFFAFC;
+  --blush: #FAEFF4;
+  --line: #EBDFE5;
+  --muted: #81727B;
+  --white: #fff;
+  --shadow: 0 20px 60px rgba(73,59,67,.08);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: var(--plum);
+  font-family: "Montserrat",sans-serif;
+  background: var(--paper);
+  -webkit-font-smoothing: antialiased;
+}
+button,input {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+a {
+  text-decoration: none;
+  color: inherit;
+}
+h1,h2,p {
+  margin-top: 0;
+}
+.eyebrow {
+  font-size: .67rem;
+  font-weight: 800;
+  letter-spacing: .16em;
+  color: var(--rose);
+}
+.eyebrow.light {
+  color: #fff;
+}
+/* Acceso */
+.login-layout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.login-brand {
+  background: linear-gradient(158deg,#d1aabd 0%,#a16a86 51%,#6f435c 100%);
+  padding: 45px clamp(30px,5.5vw,90px) 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  color: #fff;
+}
+.login-brand:before {
+  content: "";
+  position: absolute;
+  width: 620px;
+  height: 620px;
+  border: 1px solid rgba(255,255,255,.2);
+  border-radius: 50%;
+  right: -270px;
+  top: 36%;
+}
+.login-brand:after {
+  content: "";
+  position: absolute;
+  width: 390px;
+  height: 390px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 50%;
+  right: -130px;
+  top: 45%;
+}
+.brand-mark {
+  max-width: 320px;
+  position: relative;
+  z-index: 1;
+}
+.brand-mark img {
+  display: block;
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+  object-position: left center;
+  filter: brightness(0) invert(1);
+}
+.login-brand-copy {
+  position: relative;
+  z-index: 1;
+}

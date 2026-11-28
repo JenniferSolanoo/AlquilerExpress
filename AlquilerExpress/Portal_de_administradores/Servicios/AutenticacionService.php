@@ -1,0 +1,35 @@
+<?php
+declare(strict_types=1);
+
+class AutenticacionService
+{
+    public function __construct(private readonly ClienteApi $api)
+    {
+    }
+
+    public function ingresar(string $correo, string $contrasena): Administrador
+    {
+        $correo = strtolower(trim($correo));
+        if (!filter_var($correo, FILTER_VALIDATE_EMAIL) || $contrasena === '') {
+            throw new InvalidArgumentException('Ingresá un correo válido y tu contraseña.');
+        }
+
+        $respuesta = $this->api->publicar('/login/', [
+            'usuario' => $correo,
+            'contrasena' => $contrasena,
+        ]);
+
+        $datos = $respuesta['datos'] ?? null;
+        if (
+            ($respuesta['autenticado'] ?? false) !== true
+            || ($respuesta['tipo'] ?? '') !== 'usuario'
+            || !is_array($datos)
+            || ($datos['rol'] ?? '') !== 'admin'
+            || ($datos['activo'] ?? true) !== true
+        ) {
+            throw new RuntimeException('Esta cuenta no tiene permisos de administración.');
+        }
+
+        return Administrador::desdeRespuesta($datos);
+    }
+}

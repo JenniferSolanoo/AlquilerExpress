@@ -1,1 +1,18 @@
-[]
+[
+  {
+    "id": 1,
+    "nombre": "Administrador",
+    "correo": "admin@alquilerexpress.com",
+    "rol": "admin",
+    "activo": true,
+    "password": "qwerty12345"
+  },
+  {
+    "id": 2,
+    "nombre": "Jennifer Amalia Solano Rodriguez",
+    "correo": "solanojennifer311@gmail.com",
+    "rol": "admin",
+    "activo": true,
+    "password": "qwerty12345@@"
+  }
+]
