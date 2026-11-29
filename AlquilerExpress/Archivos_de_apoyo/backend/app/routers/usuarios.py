@@ -1,7 +1,7 @@
 from fastapi import APIRouter, HTTPException
 from app.database.database import guardar_registros, leer_registros, siguiente_id
 from app.models.usuario import Usuario
-from app.schemas.alquilerexpress_schema import UsuarioCreate, UsuarioUpdate
+from app.schemas.alquilerexpress_schema import UsuarioCreate, UsuarioUpdate, UsuarioPerfilUpdate
 
 router = APIRouter(prefix="/usuarios", tags=["Usuarios"])
 
@@ -35,7 +35,7 @@ def crear_usuario(data: UsuarioCreate):
             id=siguiente_id(usuarios),
             nombre=data.nombre,
             correo=data.correo,
-            password=data.password,
+            password=Usuario.crear_hash(data.password),
             rol=data.rol,
             activo=True,
         )
@@ -46,6 +46,57 @@ def crear_usuario(data: UsuarioCreate):
     usuarios.append(registro)
     guardar_registros("usuarios", usuarios)
     return obj.to_dict(incluir_password=False)
+
+
+@router.put("/{usuario_id}/perfil")
+def actualizar_perfil_administrador(usuario_id: int, data: UsuarioPerfilUpdate):
+    """Cambiar datos personales y clave comprobando la contraseña existente.
+
+    Esta operación no permite modificar el rol ni el estado del usuario.
+    Nota: los endpoints antiguos de /usuarios/ aún requieren una reforma
+    de autenticación/autorización antes de usar el sistema en producción.
+    """
+    usuarios = leer_registros("usuarios")
+    for idx, u in enumerate(usuarios):
+        if u.get("id") != usuario_id:
+            continue
+        if u.get("rol") != "admin" or not u.get("activo", True):
+            raise HTTPException(status_code=403, detail="Cuenta administrativa no disponible")
+        if not data.contrasena_actual or not Usuario.comprobar_clave(
+            data.contrasena_actual, str(u.get("password", ""))
+        ):
+            raise HTTPException(status_code=401, detail="La contraseña actual no es correcta")
+
+        if data.nombre is None and data.correo is None and data.contrasena_nueva is None:
+            raise HTTPException(status_code=400, detail="No se enviaron cambios")
+
+        actualizado = dict(u)
+        if data.nombre is not None:
+            nombre = data.nombre.strip()
+            if len(nombre) < 2 or len(nombre) > 80:
+                raise HTTPException(status_code=400, detail="El nombre debe tener entre 2 y 80 caracteres")
+            actualizado["nombre"] = nombre
+        if data.correo is not None:
+            correo = str(data.correo).strip().lower()
+            if any(
+                otro.get("id") != usuario_id and str(otro.get("correo", "")).lower() == correo
+                for otro in usuarios
+            ):
+                raise HTTPException(status_code=409, detail="El correo ya pertenece a otro administrador")
+            actualizado["correo"] = correo
+        if data.contrasena_nueva is not None:
+            nueva = data.contrasena_nueva
+            if len(nueva) < 12 or len(nueva) > 128:
+                raise HTTPException(status_code=400, detail="La contraseña nueva debe tener entre 12 y 128 caracteres")
+            if Usuario.comprobar_clave(nueva, str(u.get("password", ""))):
+                raise HTTPException(status_code=400, detail="La contraseña nueva debe ser diferente")
+            actualizado["password"] = Usuario.crear_hash(nueva)
+
+        usuarios[idx] = actualizado
+        guardar_registros("usuarios", usuarios)
+        return {k: v for k, v in actualizado.items() if k != "password"}
+
+    raise HTTPException(status_code=404, detail="Administrador no encontrado")
 
 
 @router.put("/{usuario_id}")
@@ -59,7 +110,7 @@ def actualizar_usuario(usuario_id: int, data: UsuarioUpdate):
                     id=u["id"],
                     nombre=data.nombre if data.nombre is not None else u["nombre"],
                     correo=data.correo if data.correo is not None else u["correo"],
-                    password=data.password if data.password is not None else u.get("password", ""),
+                    password=Usuario.crear_hash(data.password) if data.password is not None else u.get("password", ""),
                     rol=data.rol if data.rol is not None else u.get("rol", "admin"),
                     activo=activo,
                 )

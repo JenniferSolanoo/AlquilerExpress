@@ -60,6 +60,7 @@ h1,h2,p {
   position: sticky;
   top: 0;
   height: 100vh;
+  overflow: hidden;
 }
 .sidebar-brand {
   height: 96px;
@@ -85,7 +86,17 @@ h1,h2,p {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: #c4a4b4 #f8f1f5;
+  padding-right: 5px;
 }
+.sidebar nav::-webkit-scrollbar { width: 8px; }
+.sidebar nav::-webkit-scrollbar-track { background: #f8f1f5; border-radius: 20px; }
+.sidebar nav::-webkit-scrollbar-thumb { background: #c4a4b4; border: 2px solid #f8f1f5; border-radius: 20px; }
 .nav-link {
   display: flex;
   align-items: center;
@@ -117,7 +128,8 @@ h1,h2,p {
   text-align: center;
 }
 .sidebar-bottom {
-  margin-top: auto;
+  flex: 0 0 auto;
+  margin-top: 10px;
   border-top: 1px solid var(--line);
   padding: 20px 10px 0;
 }
@@ -382,6 +394,7 @@ h1,h2,p {
     position: static;
     height: auto;
     min-height: auto;
+    overflow: visible;
     padding: 15px 20px;
   }
 .sidebar-brand {
@@ -397,6 +410,9 @@ h1,h2,p {
   }
 .sidebar nav {
     margin: 8px 0;
+    flex: initial;
+    overflow: visible;
+    padding-right: 0;
   }
 .sidebar-bottom {
     border: 0;
@@ -458,3 +474,7 @@ h1,h2,p {
   }
 }
 
+
+/* Foto del usuario en el menú; mantiene las iniciales como respaldo. */
+.side-user .initials {overflow:hidden;flex:0 0 39px;}
+.side-user .initials img {width:100%;height:100%;object-fit:cover;display:block;}

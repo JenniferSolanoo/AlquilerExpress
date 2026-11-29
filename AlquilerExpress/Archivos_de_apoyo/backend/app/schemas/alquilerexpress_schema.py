@@ -31,6 +31,14 @@ class UsuarioUpdate(BaseModel):
     activo: Optional[bool] = None
 
 
+class UsuarioPerfilUpdate(BaseModel):
+    # La contraseña actual se exige para editar el propio perfil.
+    contrasena_actual: str
+    nombre: Optional[str] = None
+    correo: Optional[EmailStr] = None
+    contrasena_nueva: Optional[str] = None
+
+
 class ClienteCreate(BaseModel):
     nombre: str
     apellido: str = ""

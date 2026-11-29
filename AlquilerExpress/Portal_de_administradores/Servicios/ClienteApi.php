@@ -17,6 +17,11 @@ class ClienteApi
         return $this->solicitar($ruta, 'POST', $datos);
     }
 
+    public function actualizar(string $ruta, array $datos): array
+    {
+        return $this->solicitar($ruta, 'PUT', $datos);
+    }
+
     // La clave exclusiva solo viaja del servidor PHP a FastAPI, nunca en JS.
     public function publicarConClave(string $ruta, array $datos, string $clave): array
     {
@@ -68,6 +73,9 @@ class ClienteApi
         }
         if ($codigo >= 400) {
             $detalle = $contenido['detail'] ?? 'Solicitud rechazada por el servidor.';
+            if ($codigo === 404 && preg_match('~^/usuarios/\d+/perfil$~', $ruta) && $detalle === 'Not Found') {
+                throw new RuntimeException('La API en el puerto 8000 no tiene habilitada la edición del perfil. Reiniciá FastAPI usando el backend incluido en este ZIP.');
+            }
             throw new RuntimeException(is_string($detalle) ? $detalle : 'Solicitud rechazada por el servidor.');
         }
         return $contenido;

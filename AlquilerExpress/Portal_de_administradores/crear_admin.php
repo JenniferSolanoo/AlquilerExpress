@@ -24,6 +24,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 $administrador = $sesion->datosAdministrador();
+$fotoDisponible = (new FotoAdministradorService())->existe((int)($administrador['id'] ?? 0));
 ?><!doctype html>
 <html lang="es">
 <head>
@@ -33,23 +34,33 @@ $administrador = $sesion->datosAdministrador();
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/crear_admin.css?v=4">
+  <link rel="stylesheet" href="assets/crear_admin.css?v=6">
+  <link rel="stylesheet" href="assets/admin-mobile.css?v=1">
 </head>
 <body class="dashboard-body">
   <div class="app-layout">
-    <aside class="sidebar">
-      <div class="sidebar-brand"><img src="assets/AlquilerExpress_Logotipo.png" alt="AlquilerExpress"></div>
+    <header class="mobile-admin-header" aria-label="Encabezado administrativo">
+      <div class="mobile-admin-identity">
+        <a href="dashboard.php" aria-label="AlquilerExpress: inicio del panel"><img src="assets/AlquilerExpress_Logotipo.png" alt="AlquilerExpress"></a>
+        <span>Administración</span>
+      </div>
+      <button class="mobile-nav-open" type="button" aria-label="Abrir menú de navegación" aria-controls="admin-sidebar" aria-expanded="false" data-admin-menu-open>☰</button>
+    </header>
+    <button class="mobile-nav-backdrop" type="button" aria-label="Cerrar menú de navegación" data-admin-menu-backdrop hidden></button>
+    <aside class="sidebar" id="admin-sidebar" aria-label="Menú de administración">
+      <div class="sidebar-brand"><img src="assets/AlquilerExpress_Logotipo.png" alt="AlquilerExpress"><button class="mobile-nav-close" type="button" aria-label="Cerrar menú" data-admin-menu-close>×</button></div>
       <span class="sidebar-label">PANEL DE CONTROL</span>
       <nav aria-label="Navegación administrativa">
         <a class="nav-link" href="dashboard.php"><span class="nav-icon">▦</span> Vista general</a>
         <a class="nav-link current" href="crear_admin.php"><span class="nav-icon">♙</span> Crear administrador</a>
+        <a class="nav-link" href="perfil.php"><span class="nav-icon">◉</span> Mi perfil</a>
         <span class="nav-link disabled"><span class="nav-icon">◈</span> Vehículos <small>Próximamente</small></span>
         <span class="nav-link disabled"><span class="nav-icon">♙</span> Clientes <small>Próximamente</small></span>
         <span class="nav-link disabled"><span class="nav-icon">▤</span> Alquileres <small>Próximamente</small></span>
         <span class="nav-link disabled"><span class="nav-icon">▧</span> Facturas <small>Próximamente</small></span>
       </nav>
       <div class="sidebar-bottom">
-        <div class="side-user"><div class="initials"><?= escapar(strtoupper(substr($administrador['nombre'], 0, 1))) ?></div><div><strong><?= escapar($administrador['nombre']) ?></strong><small>Administrador</small></div></div>
+        <a class="side-user" href="perfil.php" aria-label="Abrir mi perfil"><div class="initials"><?php if ($fotoDisponible): ?><img src="foto_admin.php" alt="Foto de perfil"><?php else: ?><?= escapar(strtoupper(substr($administrador['nombre'], 0, 1))) ?><?php endif; ?></div><div><strong><?= escapar($administrador['nombre']) ?></strong><small>Administrador</small></div></a>
         <form method="post" action="logout.php"><input type="hidden" name="csrf" value="<?= escapar($sesion->tokenCsrf()) ?>"><button class="logout-button" type="submit">Cerrar sesión <span aria-hidden="true">↗</span></button></form>
       </div>
     </aside>
@@ -114,5 +125,6 @@ $administrador = $sesion->datosAdministrador();
     </main>
   </div>
   <script src="assets/admin-password-toggle.js" defer></script>
+  <script src="assets/admin-mobile-nav.js?v=1" defer></script>
 </body>
 </html>
