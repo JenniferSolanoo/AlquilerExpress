@@ -231,6 +231,38 @@ h1,h2,p {
   text-align: center;
 }
 
+
+/* Regreso al acceso del portal de clientes */
+.client-return-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 100%;
+  margin-top: 14px;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: #fff;
+  color: var(--rose);
+  font-size: .76rem;
+  line-height: 1.6;
+  font-weight: 700;
+  transition: background .18s, border-color .18s, transform .18s;
+}
+.client-return-link span {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+.client-return-link:hover {
+  background: var(--blush);
+  border-color: var(--rose-2);
+  transform: translateX(-2px);
+}
+.client-return-link:focus-visible {
+  outline: 3px solid var(--rose-2);
+  outline-offset: 3px;
+}
+
 @media (max-width:800px) {
 .login-layout {
     grid-template-columns: 1fr;
@@ -267,3 +299,20 @@ h1,h2,p {
   }
 }
 
+
+@media (max-width: 520px) {
+  .client-return-link { width: 100%; justify-content: center; text-align: center; }
+}
+
+/* Guía breve si el servidor de clientes no está encendido */
+.client-return-help {
+  margin: 15px 0 0;
+  padding: 11px 14px;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--blush);
+  color: var(--muted);
+  font-size: .74rem;
+  line-height: 1.65;
+}
+.client-return-help strong { color: var(--plum); font-weight: 700; }

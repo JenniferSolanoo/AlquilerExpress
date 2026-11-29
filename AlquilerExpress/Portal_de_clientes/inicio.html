@@ -124,12 +124,24 @@
 
         <!-- ACCESO ADMINISTRADOR -->
         
-        <a href="http://127.0.0.1:8080/login.php" class="administrador">
+        <a href="http://127.0.0.1:8080/login.php" class="administrador" id="accesoAdministrador">
             <span>Administrador</span>
         </a>
 
 
     </div>
+
+
+    <script>
+        // Envía al portal administrativo la dirección exacta de este inicio de sesión.
+        // Así el enlace «Volver a clientes» funciona aunque Live Server use otro puerto.
+        const accesoAdministrador = document.getElementById('accesoAdministrador');
+        if (accesoAdministrador) {
+            const destinoAdmin = new URL(accesoAdministrador.href);
+            destinoAdmin.searchParams.set('origen_clientes', window.location.href);
+            accesoAdministrador.href = destinoAdmin.href;
+        }
+    </script>
 
 </body>
 </html>
