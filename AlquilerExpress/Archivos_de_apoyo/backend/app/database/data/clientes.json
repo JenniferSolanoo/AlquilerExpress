@@ -27,7 +27,7 @@
     "telefono": "12345678",
     "licencia": "´qwertry6634",
     "activo": true,
-    "password": "pbkdf2_sha256$310000$fd6b13e369042c383794f24f25f4e319$b28a07e7d5cebd08ed56637f310d252058d000fcd47af04c5ea2f594aa3fce72",
-    "foto_cuenta_uid": "1d20d2027a5f3f22d29ec564ce94b978"
+    "password": "pbkdf2_sha256$310000$571d98b114fb70059d3b796c6216cbe2$637c19a6e5a831bcf146d9cb1442536a260de4f27a482353a91b2f27a19005d8",
+    "foto_cuenta_uid": "8bb8f082d50f7cfd9c9057a434005484"
   }
 ]
