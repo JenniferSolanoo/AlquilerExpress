@@ -13,5 +13,21 @@
     "licencia": "qwerty123",
     "activo": true,
     "password": "Amalia14"
+  },
+  {
+    "id": 2,
+    "nombre": "Jefferson",
+    "apellido": "Solano",
+    "sexo": "masculino",
+    "nacionalidad": "extranjera",
+    "dni": null,
+    "pasaporte": "qwertyuiop",
+    "pais": "Perú",
+    "correo": "solanojennifer3111@gmail.com",
+    "telefono": "12345678",
+    "licencia": "´qwertry6634",
+    "activo": true,
+    "password": "pbkdf2_sha256$310000$fd6b13e369042c383794f24f25f4e319$b28a07e7d5cebd08ed56637f310d252058d000fcd47af04c5ea2f594aa3fce72",
+    "foto_cuenta_uid": "1d20d2027a5f3f22d29ec564ce94b978"
   }
 ]

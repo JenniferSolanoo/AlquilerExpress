@@ -1,0 +1,6 @@
+
+
+# Configuraciones privadas y tokens de recuperación
+Archivos_de_apoyo/backend/config_brevo.local.json
+Archivos_de_apoyo/backend/config_correo.local.json
+Archivos_de_apoyo/backend/app/database/data/recuperaciones.json

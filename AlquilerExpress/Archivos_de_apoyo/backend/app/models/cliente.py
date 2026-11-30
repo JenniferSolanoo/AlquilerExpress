@@ -1,4 +1,5 @@
 from app.models.persona import Persona
+from app.models.usuario import Usuario
 
 
 class Cliente(Persona):
@@ -30,7 +31,7 @@ class Cliente(Persona):
         self.__password = password
 
     def verificar_password(self, password_ingresada: str) -> bool:
-        return self.__password == password_ingresada
+        return Usuario.comprobar_clave(password_ingresada, self.__password)
 
     def to_dict(self, incluir_password: bool = False) -> dict:
         data = {

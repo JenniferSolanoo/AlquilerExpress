@@ -1,5 +1,5 @@
 from typing import Optional
-from pydantic import BaseModel, EmailStr, field_validator
+from pydantic import BaseModel, EmailStr, field_validator, Field
 
 
 class LoginRequest(BaseModel):
@@ -14,6 +14,15 @@ class LoginRequest(BaseModel):
 
     def clave(self) -> str:
         return self.contrasena if self.contrasena is not None else (self.password or "")
+
+
+class SolicitarRestablecimiento(BaseModel):
+    correo: EmailStr
+
+
+class ConfirmarRestablecimiento(BaseModel):
+    token: str = Field(min_length=40, max_length=256)
+    contrasena_nueva: str = Field(min_length=8, max_length=128)
 
 
 class UsuarioCreate(BaseModel):

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>AlquilerExpress | Recuperar contraseña</title>
+    <link rel="stylesheet" href="../Archivos_de_apoyo/Clientes/inicio.css">
+    <link rel="stylesheet" href="../Archivos_de_apoyo/Clientes/recuperacion.css">
+    <script>window.ALQUILEREXPRESS_API_URL = "http://127.0.0.1:8000";</script>
+    <script src="../Archivos_de_apoyo/Javascript/Clientes/api.js" defer></script>
+    <script src="../Archivos_de_apoyo/Javascript/Clientes/recuperacion.js" defer></script>
+</head>
+<body>
+    <main class="inicio pagina-recuperacion">
+        <img class="logo" src="../Archivos_de_apoyo/Imagenes/Logos/AlquilerExpress_Logotipo.png" alt="AlquilerExpress">
+        <h1>Recuperar contraseña</h1>
+        <form id="formRecuperar">
+            <p class="instrucciones-recuperacion">Ingresá el correo con el que creaste tu cuenta. Te enviaremos un enlace para elegir una contraseña nueva.</p>
+            <label for="correoRecuperacion">Correo electrónico</label>
+            <input id="correoRecuperacion" name="correo" type="email" autocomplete="email" placeholder="tu@correo.com" required maxlength="254">
+            <button type="submit">Enviar enlace de recuperación</button>
+            <p id="mensajeRecuperacion" class="mensaje-recuperacion" role="status" aria-live="polite"></p>
+        </form>
+        <a class="regresar-inicio" href="inicio.html">← Volver a iniciar sesión</a>
+    </main>
+</body>
+</html>

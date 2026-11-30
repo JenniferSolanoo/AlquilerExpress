@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from app.routers import alquileres, auth, clientes, compras, facturas, pagos, usuarios, vehiculos
+from app.routers import alquileres, auth, clientes, compras, facturas, pagos, usuarios, vehiculos, recuperacion
 
 app = FastAPI(
     title="API Rent a Car - Paradigmas de Programación",
@@ -16,6 +16,7 @@ app.add_middleware(
 )
 
 app.include_router(auth.router)
+app.include_router(recuperacion.router)
 app.include_router(usuarios.router)
 app.include_router(clientes.router)
 app.include_router(vehiculos.router)

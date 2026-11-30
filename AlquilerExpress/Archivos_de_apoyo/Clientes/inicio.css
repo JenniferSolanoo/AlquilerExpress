@@ -1219,3 +1219,18 @@ body {
     }
 
 }
+
+
+/* Enlace a la recuperación del cliente */
+.inicio:not(.crear-cuenta) .enlace-recuperacion {
+    align-self: flex-end;
+    color: #945A73;
+    font: 600 13px 'Montserrat', sans-serif;
+    text-decoration: none;
+    margin-top: -4px;
+}
+.inicio:not(.crear-cuenta) .enlace-recuperacion:hover,
+.inicio:not(.crear-cuenta) .enlace-recuperacion:focus-visible {
+    color: #783E58;
+    text-decoration: underline;
+}

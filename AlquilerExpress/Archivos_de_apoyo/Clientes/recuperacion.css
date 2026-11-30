@@ -1,0 +1,22 @@
+/* Extiende el mismo diseño del inicio de sesión de clientes */
+.inicio:not(.crear-cuenta) h1 { font-size: clamp(31px, 2.6vw, 43px); margin-bottom: 30px; }
+.inicio:not(.crear-cuenta) h1::after { content: "Protegé el acceso a tu cuenta."; }
+.inicio.pagina-restablecer h1::after { content: "Tu cuenta, tu seguridad."; }
+.inicio:not(.crear-cuenta) .instrucciones-recuperacion {
+    color: #6c5962; line-height: 1.7; font-size: 14px; margin: 0 0 9px;
+}
+.inicio:not(.crear-cuenta) .mensaje-recuperacion {
+    min-height: 20px; font-size: 13px; line-height: 1.6; text-align: center;
+    color: #4e7462; margin-top: 6px;
+}
+.inicio:not(.crear-cuenta) .mensaje-recuperacion.error { color: #9c344a; }
+.inicio:not(.crear-cuenta) .regresar-inicio {
+    display: block; color: #945A73; text-decoration: none; text-align: center;
+    max-width: 610px; margin: 20px auto 0; font-size: 14px; font-weight: 600;
+}
+.inicio:not(.crear-cuenta) .regresar-inicio:hover { text-decoration: underline; }
+.inicio:not(.crear-cuenta) button[type="submit"]:disabled { opacity: .58; cursor: wait; transform: none; }
+@media (max-width: 480px) {
+    .inicio:not(.crear-cuenta) h1 { font-size: 29px; }
+    .inicio:not(.crear-cuenta) .instrucciones-recuperacion { font-size: 13px; }
+}

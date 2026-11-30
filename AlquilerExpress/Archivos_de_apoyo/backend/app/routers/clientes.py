@@ -251,7 +251,13 @@ def actualizar_cliente(cliente_id: int, data: ClienteUpdate):
                     detail=str(exc)
                 )
 
-            clientes[idx] = obj.to_dict(incluir_password=True)
+            registro_actualizado = obj.to_dict(incluir_password=True)
+            # Conservar identificadores y datos adicionales de la cuenta ya registrados.
+            # De otro modo se invalidan enlaces pendientes al editar el perfil.
+            for campo in ("foto_cuenta_uid", "foto_perfil"):
+                if campo in c:
+                    registro_actualizado[campo] = c[campo]
+            clientes[idx] = registro_actualizado
 
             guardar_registros("clientes", clientes)
 

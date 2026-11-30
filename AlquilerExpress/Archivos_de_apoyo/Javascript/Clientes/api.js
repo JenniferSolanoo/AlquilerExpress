@@ -35,6 +35,17 @@ class Api {
         return this.pedir("/login/", "POST", { usuario, contrasena });
     }
 
+    solicitarRecuperacion(correo) {
+        return this.pedir("/recuperacion/solicitar", "POST", { correo });
+    }
+
+    restablecerContrasena(token, contrasenaNueva) {
+        return this.pedir("/recuperacion/restablecer", "POST", {
+            token,
+            contrasena_nueva: contrasenaNueva
+        });
+    }
+
     registrarCliente(datos) {
         return this.pedir("/clientes/", "POST", datos);
     }
