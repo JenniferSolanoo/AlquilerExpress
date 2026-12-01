@@ -6,9 +6,14 @@ from app.models.cliente import Cliente
 from app.models.usuario import Usuario
 from app.seguridad_gestion import exigir_gestion
 from app.schemas.alquilerexpress_schema import ClienteCreate, ClienteUpdate
-
+import base64
+from pathlib import Path
+from pydantic import BaseModel
 router = APIRouter(prefix="/clientes", tags=["Clientes"])
 
+#FOTO DE PERFIL
+class FotoPerfilRequest(BaseModel):
+    imagen_base64: str
 
 # NORMALIZAR DATOS PARA DETECTAR DUPLICADOS
 
@@ -144,6 +149,8 @@ def crear_cliente(data: ClienteCreate):
             )
 
     clientes = leer_registros("clientes")
+    
+     
 
     # Impedir registros duplicados
     verificar_duplicados(
@@ -307,3 +314,17 @@ def eliminar_cliente(cliente_id: int):
     guardar_registros("clientes", nuevos)
 
     return {"mensaje": "Cliente eliminado"}
+
+#ACTUALIZAR FOTO DE PERFIL
+
+@router.put("/{cliente_id}/foto")
+def actualizar_foto_cliente(cliente_id: int, data: FotoPerfilUpdate):
+    clientes = leer_registros("clientes")
+    for idx, c in enumerate(clientes):
+        if int(c.get("id", -1)) == cliente_id:
+            actualizado = dict(c)
+            actualizado["foto_perfil"] = data.foto_perfil
+            clientes[idx] = actualizado
+            guardar_registros("clientes", clientes)
+            return {k: v for k, v in actualizado.items() if k != "password"}
+    raise HTTPException(status_code=404, detail="Cliente no encontrado")

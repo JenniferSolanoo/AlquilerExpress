@@ -22,5 +22,13 @@
     "rol": "admin",
     "activo": true,
     "password": "pbkdf2_sha256$310000$e53a8bf6a61031f759e82230d3345d24$c8753b03e203af8a3fbf54049b66d0d54dcc05bde4560d78bd19f2b602b18d8c"
+  },
+   {
+    "id": 4,
+    "nombre": "Miguel Chinchilla",
+    "correo": "miguelchinchilla123@gmail.com",
+    "rol": "admin",
+    "activo": true,
+    "password": "qwerty12345@@"
   }
 ]

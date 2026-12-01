@@ -25,11 +25,16 @@ class ConfirmarRestablecimiento(BaseModel):
     contrasena_nueva: str = Field(min_length=8, max_length=128)
 
 
+class FotoPerfilUpdate(BaseModel):
+    foto_perfil: Optional[str] = None
+
+
 class UsuarioCreate(BaseModel):
     nombre: str
     correo: EmailStr
     password: str
     rol: str = "admin"
+    foto_perfil: Optional[str] = None
 
 
 class UsuarioUpdate(BaseModel):
@@ -38,6 +43,7 @@ class UsuarioUpdate(BaseModel):
     password: Optional[str] = None
     rol: Optional[str] = None
     activo: Optional[bool] = None
+    foto_perfil: Optional[str] = None
 
 
 class UsuarioPerfilUpdate(BaseModel):
@@ -46,6 +52,7 @@ class UsuarioPerfilUpdate(BaseModel):
     nombre: Optional[str] = None
     correo: Optional[EmailStr] = None
     contrasena_nueva: Optional[str] = None
+    foto_perfil: Optional[str] = None
 
 
 class ClienteCreate(BaseModel):
@@ -62,6 +69,7 @@ class ClienteCreate(BaseModel):
     contrasena: Optional[str] = None
     password: Optional[str] = None
     aceptarTerminos: bool = True
+    foto_perfil: Optional[str] = None
 
     @field_validator("contrasena", mode="before")
     @classmethod
@@ -84,6 +92,7 @@ class ClienteUpdate(BaseModel):
     telefono: Optional[str] = None
     correo: Optional[EmailStr] = None
     activo: Optional[bool] = None
+    foto_perfil: Optional[str] = None
 
 
 class VehiculoCreate(BaseModel):

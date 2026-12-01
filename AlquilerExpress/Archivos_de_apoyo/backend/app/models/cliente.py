@@ -18,6 +18,7 @@ class Cliente(Persona):
         dni: str | None = None,
         pasaporte: str | None = None,
         pais: str = "Honduras",
+        foto_perfil: str | None = None,
     ):
         super().__init__(id=id, nombre=nombre, correo=correo, activo=activo)
         self.telefono = telefono
@@ -28,6 +29,7 @@ class Cliente(Persona):
         self.dni = dni
         self.pasaporte = pasaporte
         self.pais = pais
+        self.foto_perfil = foto_perfil
         self.__password = password
 
     def verificar_password(self, password_ingresada: str) -> bool:
@@ -47,6 +49,7 @@ class Cliente(Persona):
             "telefono": self.telefono,
             "licencia": self.licencia,
             "activo": self.activo,
+            "foto_perfil": self.foto_perfil,
         }
         if incluir_password:
             data["password"] = self.__password

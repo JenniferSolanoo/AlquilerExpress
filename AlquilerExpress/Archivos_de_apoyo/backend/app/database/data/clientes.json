@@ -14,5 +14,20 @@
     "activo": true,
     "password": "Amalia14",
     "foto_cuenta_uid": "7b6c390a2bc6effa0bdebf822549f562"
+  },
+  {
+    "id": 2,
+    "nombre": "Miguel",
+    "apellido": "Chinchilla",
+    "sexo": "masculino",
+    "nacionalidad": "hondurena",
+    "dni": "0801200020077",
+    "pasaporte": null,
+    "pais": "Honduras",
+    "correo": "miguelchinchilla123@gmail.com",
+    "telefono": "87748603",
+    "licencia": "123123123",
+    "activo": true,
+    "password": "pbkdf2_sha256$310000$8269a967be0c3285a1e47d29eb765b4c$1d5fdd7edfcb3b526b9813260621a82d50f5730a25866c97e9f7b0d36dbfa9ff"
   }
 ]

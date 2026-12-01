@@ -1,144 +1,125 @@
 
-/* ALQUILEREXPRESS - FOTO DE PERFIL */
+/* ALQUILEREXPRESS - FOTO DE PERFIL GUARDADA EN BACKEND */
 
 document.addEventListener("DOMContentLoaded", () => {
+  const avatar = document.getElementById("avatarIniciales");
+  const boton = document.getElementById("cambiarFoto");
+  const selector = document.getElementById("fotoPerfil");
 
-    const avatar = document.getElementById("avatarIniciales");
-    const boton = document.getElementById("cambiarFoto");
-    const selector = document.getElementById("fotoPerfil");
+  const claveSesion = "alquilerexpress_sesion";
 
-    const clave = "alquilerexpress_foto_perfil";
+  if (!avatar || !boton || !selector) {
+    console.error("Faltan elementos para cambiar la foto.");
+    return;
+  }
 
-    if (!avatar || !boton || !selector) {
-        console.error("Faltan elementos para cambiar la foto.");
-        return;
-    }
-
-    // Mostrar fotografía
-    function mostrarFoto(foto) {
-        avatar.style.backgroundImage = `url("${foto}")`;
-        avatar.classList.add("con-foto");
-    }
-
-    // Recuperar fotografía guardada
+  function obtenerSesion() {
     try {
-        const fotoGuardada = localStorage.getItem(clave);
-
-        if (fotoGuardada) {
-            mostrarFoto(fotoGuardada);
-        }
-
+      return JSON.parse(localStorage.getItem(claveSesion) || "null");
     } catch (error) {
-        console.warn("No se pudo recuperar la foto.");
+      console.warn("No se pudo leer la sesión.", error);
+      return null;
+    }
+  }
+
+  function limpiarFoto() {
+    avatar.style.backgroundImage = "";
+    avatar.classList.remove("con-foto");
+  }
+
+  function mostrarFoto(foto) {
+    if (!foto) {
+      limpiarFoto();
+      return;
+    }
+    avatar.style.backgroundImage = `url("${foto}")`;
+    avatar.classList.add("con-foto");
+  }
+
+  const sesionActual = obtenerSesion();
+  mostrarFoto(sesionActual?.datos?.foto_perfil || null);
+
+  boton.addEventListener("click", () => {
+    selector.click();
+  });
+
+  selector.addEventListener("change", () => {
+    const archivo = selector.files[0];
+    if (!archivo) return;
+
+    const sesion = obtenerSesion();
+    const tipo = sesion?.tipo;
+    const usuarioId = sesion?.datos?.id;
+
+    if (!tipo || !usuarioId || !window.api?.actualizarFotoPerfil) {
+      alert("Debes iniciar sesión para guardar tu foto de perfil.");
+      selector.value = "";
+      return;
     }
 
-    // Abrir selector de fotografías
-    boton.addEventListener("click", () => {
-        selector.click();
-    });
+    const formatosPermitidos = ["image/jpeg", "image/png", "image/webp"];
+    if (!formatosPermitidos.includes(archivo.type)) {
+      alert("Selecciona una imagen JPG, PNG o WEBP.");
+      selector.value = "";
+      return;
+    }
 
-    // Cuando se selecciona una fotografía
-    selector.addEventListener("change", () => {
+    if (archivo.size > 5 * 1024 * 1024) {
+      alert("La imagen no puede superar los 5 MB.");
+      selector.value = "";
+      return;
+    }
 
-        const archivo = selector.files[0];
+    const lector = new FileReader();
 
-        if (!archivo) {
-            return;
+    lector.onload = () => {
+      const imagen = new Image();
+
+      imagen.onload = async () => {
+        const canvas = document.createElement("canvas");
+        canvas.width = 300;
+        canvas.height = 300;
+
+        const contexto = canvas.getContext("2d");
+        if (!contexto) {
+          alert("No se pudo procesar la fotografía.");
+          return;
         }
 
-        const formatosPermitidos = [
-            "image/jpeg",
-            "image/png",
-            "image/webp"
-        ];
+        const lado = Math.min(imagen.width, imagen.height);
+        const origenX = (imagen.width - lado) / 2;
+        const origenY = (imagen.height - lado) / 2;
 
-        if (!formatosPermitidos.includes(archivo.type)) {
-            alert("Selecciona una imagen JPG, PNG o WEBP.");
-            selector.value = "";
-            return;
+        contexto.drawImage(imagen, origenX, origenY, lado, lado, 0, 0, 300, 300);
+
+        const fotoFinal = canvas.toDataURL("image/jpeg", 0.8);
+        mostrarFoto(fotoFinal);
+
+        try {
+          const respuesta = await window.api.actualizarFotoPerfil(tipo, usuarioId, fotoFinal);
+          sesion.datos = {
+            ...sesion.datos,
+            foto_perfil: respuesta?.foto_perfil ?? fotoFinal
+          };
+          localStorage.setItem(claveSesion, JSON.stringify(sesion));
+        } catch (error) {
+          alert(error.message || "No se pudo guardar la foto en el servidor.");
         }
 
-        if (archivo.size > 5 * 1024 * 1024) {
-            alert("La imagen no puede superar los 5 MB.");
-            selector.value = "";
-            return;
-        }
+        selector.value = "";
+      };
 
-        const lector = new FileReader();
+      imagen.onerror = () => {
+        alert("No se pudo abrir la imagen.");
+      };
 
-        lector.onload = () => {
+      imagen.src = lector.result;
+    };
 
-            const imagen = new Image();
+    lector.onerror = () => {
+      alert("No se pudo leer la fotografía.");
+    };
 
-            imagen.onload = () => {
-
-                const canvas = document.createElement("canvas");
-
-                canvas.width = 300;
-                canvas.height = 300;
-
-                const contexto = canvas.getContext("2d");
-
-                if (!contexto) {
-                    alert("No se pudo procesar la fotografía.");
-                    return;
-                }
-
-                // Recortar la imagen al centro
-                const lado = Math.min(
-                    imagen.width,
-                    imagen.height
-                );
-
-                const origenX = (imagen.width - lado) / 2;
-                const origenY = (imagen.height - lado) / 2;
-
-                contexto.drawImage(
-                    imagen,
-                    origenX,
-                    origenY,
-                    lado,
-                    lado,
-                    0,
-                    0,
-                    300,
-                    300
-                );
-
-                // Convertir a JPG comprimido
-                const fotoFinal = canvas.toDataURL(
-                    "image/jpeg",
-                    0.8
-                );
-
-                // Mostrar la fotografía
-                mostrarFoto(fotoFinal);
-
-                // Guardar en el navegador
-                try {
-                    localStorage.setItem(clave, fotoFinal);
-
-                } catch (error) {
-                    alert(
-                        "La foto se muestra, pero no se pudo guardar."
-                    );
-                }
-
-                selector.value = "";
-            };
-
-            imagen.onerror = () => {
-                alert("No se pudo abrir la imagen.");
-            };
-
-            imagen.src = lector.result;
-        };
-
-        lector.onerror = () => {
-            alert("No se pudo leer la fotografía.");
-        };
-
-        lector.readAsDataURL(archivo);
-    });
-
+    lector.readAsDataURL(archivo);
+  });
 });
