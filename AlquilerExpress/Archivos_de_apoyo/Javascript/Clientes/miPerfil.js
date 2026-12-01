@@ -174,14 +174,21 @@ document.addEventListener("DOMContentLoaded", () => {
             'button[type="submit"]'
         );
 
+        // Verificar la contraseña de la cuenta antes de editar datos personales.
+        const claveActual = window.prompt("Por seguridad, ingresá tu contraseña actual para guardar los cambios:");
+        if (!claveActual) {
+            mostrarMensaje("Se canceló la edición. Necesitás tu contraseña para guardar.");
+            return;
+        }
+
         botonGuardar.disabled = true;
 
         try {
 
-            // Actualizar cliente en la base de datos
+            // La contraseña se envía solo a FastAPI, nunca se guarda en localStorage.
             const clienteActualizado = await window.api.actualizarCliente(
                 sesion.datos.id,
-                nuevosDatos
+                { ...nuevosDatos, contrasena_actual: claveActual }
             );
 
             // Actualizar la sesión del navegador

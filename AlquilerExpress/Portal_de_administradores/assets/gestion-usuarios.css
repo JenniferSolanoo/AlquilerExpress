@@ -1,0 +1,48 @@
+/* Gestión de usuarios: respeta el diseño administrativo de AlquilerExpress. */
+.gestion-main{min-width:0}
+.gestion-main .topbar p{color:var(--muted);font-size:.82rem;margin:.65rem 0 0}
+.gestion-panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px;box-shadow:var(--shadow)}
+.gestion-panel h2{font-size:1.12rem;margin-bottom:20px}
+.gestion-panel p{color:var(--muted);line-height:1.7}
+.gestion-lock{max-width:520px;margin:28px auto;padding:42px}
+.gestion-lock-icon{font-size:2.1rem;display:block;margin-bottom:13px}
+.gestion-lock h2{font-size:1.45rem}
+.gestion-lock label,.gestion-form label{display:flex;flex-direction:column;gap:7px;color:var(--plum);font-size:.76rem;font-weight:700}
+.gestion-lock input,.gestion-form input,.gestion-form select{display:block;width:100%;background:#fffcfe;border:1px solid #ddd0d8;border-radius:10px;padding:12px 13px;color:var(--plum);min-width:0;outline:0;font:inherit;font-size:.82rem}
+.gestion-lock input:focus,.gestion-form input:focus,.gestion-form select:focus{border-color:var(--rose);box-shadow:0 0 0 3px #945a7321}
+.gestion-btn{border-radius:10px;border:1px solid var(--line);padding:11px 15px;font-size:.76rem;font-weight:800;display:inline-block;cursor:pointer;background:#fff;color:var(--plum)}
+.gestion-btn.primary{background:var(--rose);border-color:var(--rose);color:white}
+.gestion-btn.ghost{background:#fff}
+.gestion-btn.danger{color:#a33c4d;border-color:#e7b5be;background:#fff8f9}
+.gestion-lock .gestion-btn{margin-top:18px;width:100%}
+.gestion-hint{font-size:.72rem;color:var(--muted);margin:14px 0 0}
+.gestion-hint a{color:var(--rose);text-decoration:underline}
+.gestion-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:22px 0;flex-wrap:wrap}
+.gestion-tabs{display:flex;gap:7px;background:#f8eef3;border-radius:12px;padding:5px}
+.gestion-tabs a{font-size:.76rem;font-weight:800;color:#7e6673;padding:10px 18px;border-radius:9px}
+.gestion-tabs a.active{background:white;color:var(--rose);box-shadow:0 2px 8px #48303c12}
+.gestion-columns{display:grid;grid-template-columns:minmax(250px,.85fr) minmax(300px,1.35fr);align-items:start;gap:20px}
+.gestion-form{display:flex;flex-direction:column;gap:15px}
+.gestion-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.gestion-grid label{min-width:0}
+.gestion-listado-head{display:flex;gap:10px;justify-content:space-between;align-items:center}
+.gestion-listado-head span{font-size:.73rem;color:var(--muted)}
+.gestion-user{border:1px solid var(--line);border-radius:14px;padding:17px;margin-bottom:13px}
+.gestion-user-top{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.gestion-user-identity{display:flex;align-items:center;gap:11px;min-width:0}
+.gestion-user-identity strong,.gestion-user-identity small{display:block;overflow-wrap:anywhere}
+.gestion-user-identity strong{font-size:.82rem}
+.gestion-user-identity small{color:var(--muted);font-size:.69rem;margin-top:5px}
+.gestion-avatar{background:var(--blush);border-radius:12px;width:43px;height:43px;display:flex;align-items:center;justify-content:center;color:var(--rose);font-weight:800;flex:none}
+.gestion-state{white-space:nowrap;padding:6px 10px;border-radius:30px;font-weight:800;font-size:.65rem}
+.gestion-state.on{background:#e6f5ee;color:#246847}
+.gestion-state.off{background:#f9ecec;color:#98404b}
+.gestion-details{margin-top:14px}
+.gestion-details summary{cursor:pointer;color:var(--rose);font-weight:800;font-size:.75rem;padding:6px 0}
+.gestion-details .gestion-form{margin-top:15px}
+.gestion-delete{margin-top:15px;padding-top:14px;border-top:1px solid var(--line)}
+.gestion-alert{padding:13px 17px;border-radius:11px;font-size:.8rem}
+.gestion-error{background:#fff1f2;color:#a3273c;border:1px solid #ebbbca}
+.gestion-ok{background:#eaf6ef;color:#206a46;border:1px solid #b6e1c9}
+@media(max-width:1150px){.gestion-columns{grid-template-columns:1fr}}
+@media(max-width:600px){.gestion-lock,.gestion-panel{padding:19px}.gestion-grid{grid-template-columns:1fr}.gestion-toolbar{align-items:stretch}.gestion-tabs{width:100%;justify-content:space-around}.gestion-tabs a{padding:10px}.gestion-user-top{align-items:flex-start}.gestion-state{padding:5px 7px}}

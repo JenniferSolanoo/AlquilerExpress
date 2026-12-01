@@ -160,5 +160,18 @@
             <p>&copy; 2026 AlquilerExpress. Todos los derechos reservados.</p>
         </footer>
     </main>
+    <!-- Alky: asistente virtual de AlquilerExpress (Botpress Viber Webchat) -->
+    <link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css" />
+    <script src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js"></script>
+    <script>
+      fetch("https://vdk-viber-runtime-prod.bot.botpress.host/edge/bots/e3eec3e7-a5be-4dea-9cd2-118bd479c225/config")
+        .then((res) => res.json())
+        .then(({ webchat }) =>
+          VdkEdgeWebchat.mount({ ...webchat, mode: "bubble", baseUrl: "https://vdk-viber-runtime-prod.bot.botpress.host", botId: "e3eec3e7-a5be-4dea-9cd2-118bd479c225" })
+        )
+    </script>
+    <!-- Fin de la integración de Alky -->
+
+
 </body>
 </html>

@@ -1,0 +1,156 @@
+/* AlquilerExpress · Gestión de flota. Estilos aislados del resto del panel. */
+.flota-main{padding-top:36px;max-width:1750px}
+.flota-main .dashboard-footer{font-size:.68rem;color:#9a8690;margin-top:24px;text-align:center}
+.flota-heading{display:flex;justify-content:space-between;align-items:center;gap:22px;margin-bottom:23px}
+.flota-heading h1{font-size:clamp(1.75rem,2.7vw,2.65rem);font-weight:800;letter-spacing:-.055em;margin:8px 0 7px;color:#433840}
+.flota-heading p{margin:0;color:#867783;font-size:.78rem;line-height:1.65}
+.flota-heading-status{flex:none;border:1px solid #e9dbe1;border-radius:30px;background:#fff;padding:11px 17px;font-size:.67rem;font-weight:700;color:#7a6d76;box-shadow:0 2px 10px #41233407}
+.flota-main .gestion-alert{margin-bottom:17px}
+.flota-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin:0 0 23px}
+.flota-stat{display:flex;align-items:center;gap:15px;padding:19px 21px;border:1px solid #ebdfe5;border-radius:18px;background:white;box-shadow:0 8px 25px rgba(70,38,55,.035);min-width:0}
+.flota-stat-icon{width:43px;height:43px;display:flex;align-items:center;justify-content:center;flex:none;border-radius:14px;background:#f7ebf1;color:#955c76;font-size:1.15rem;font-weight:700}
+.flota-stat div{min-width:0}
+.flota-stat div>span,.flota-stat small{display:block;color:#8d7f88;font-size:.64rem;font-weight:600}
+.flota-stat strong{display:block;font-size:1.56rem;line-height:1.1;color:#8f536e;margin:5px 0;font-weight:800}
+.flota-stat small{font-weight:500;color:#ae9ca6}
+.flota-workspace{display:grid;grid-template-columns:minmax(390px,.95fr) minmax(480px,1.43fr);align-items:start;gap:20px}
+.flota-panel{min-width:0;background:#fff;border:1px solid #ebdfe5;border-radius:20px;box-shadow:0 12px 45px #493b4308;overflow:hidden}
+.flota-editor{padding:0 26px 25px}
+.flota-catalog{padding:0 25px 25px}
+.flota-panel-title{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:24px 0 18px;border-bottom:1px solid #f2e8ed;margin-bottom:20px}
+.flota-kicker{font-size:.59rem;letter-spacing:.13em;font-weight:800;color:#b77d99}
+.flota-panel-title h2{font-size:1.22rem;letter-spacing:-.035em;line-height:1.3;margin:5px 0 5px;color:#4a3e46}
+.flota-panel-title p{margin:0;line-height:1.55;color:#9b8a94;font-size:.69rem}
+.flota-panel-mark{height:38px;width:38px;border-radius:12px;background:#f7edf2;color:#945a73;font-size:1.6rem;font-weight:500;display:flex;align-items:center;justify-content:center}
+.flota-form{display:flex;flex-direction:column;gap:20px;min-width:0}
+.flota-form-section{display:flex;flex-direction:column;gap:13px;min-width:0}
+.flota-form-section h3{margin:0;font-size:.75rem;font-weight:800;color:#5b4b54;display:flex;align-items:center;gap:10px}
+.flota-form-section h3:before{content:"";width:4px;height:15px;border-radius:4px;background:#b57b96;display:inline-block}
+.flota-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+.flota-fields label{display:flex;flex-direction:column;gap:7px;color:#5d5059;font-size:.68rem;font-weight:700;min-width:0}
+.flota-fields input,.flota-fields select,.flota-search input{width:100%;min-width:0;min-height:45px;border:1px solid #e5dce1;border-radius:10px;background:#fefcfd;padding:11px 13px;font-family:inherit;font-size:.75rem;font-weight:500;color:#433940;outline:0;transition:border-color .18s,box-shadow .18s,background .18s}
+.flota-fields input::placeholder,.flota-search input::placeholder{color:#b09faa;font-weight:400}
+.flota-fields input:hover,.flota-fields select:hover,.flota-search input:hover{border-color:#c5a7b6}
+.flota-fields input:focus,.flota-fields select:focus,.flota-search input:focus{border-color:#9c637d;background:#fff;box-shadow:0 0 0 3px rgba(157,102,127,.12)}
+.flota-field-sub,.flota-optional{font-weight:500;color:#a08e98;font-size:.63rem}
+.flota-full{grid-column:1/-1}
+.flota-upload-section{border:1px solid #f1e1e9;border-radius:14px;padding:15px;background:#fdf9fb}
+.flota-upload{display:flex;align-items:center;gap:14px;border:1px dashed #d9bcca;border-radius:13px;padding:12px;background:#fff;min-width:0}
+.flota-upload-preview{width:116px;height:99px;flex:none;border-radius:10px;background:linear-gradient(140deg,#f6eaf0,#fdf7f9);border:1px solid #f2e6eb;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.flota-upload-preview img{width:100%;height:100%;object-fit:cover;display:block}
+.flota-upload-preview [hidden],.flota-thumb [hidden]{display:none!important}
+.flota-upload-empty{font-size:2rem;display:flex;align-items:center;flex-direction:column;gap:6px}
+.flota-upload-empty small{font-size:.58rem;color:#a99aa4}
+.flota-upload-body{min-width:0;flex:1}
+.flota-upload-body>strong{font-size:.71rem;display:block;color:#624e5a;line-height:1.4}
+.flota-upload-body>p{margin:4px 0 11px;font-size:.62rem;color:#a38f9c;line-height:1.5}
+.flota-file-button{display:inline-flex;align-items:center;justify-content:center;background:#945a73;border:1px solid #945a73;border-radius:8px;color:white;font-size:.66rem;font-weight:800;padding:10px 12px;cursor:pointer;white-space:normal;text-align:center;transition:background .18s}
+.flota-file-button:hover{background:#7e4862}
+.flota-file-button:focus-within{outline:2px solid #945a73;outline-offset:3px}
+.flota-upload-body input[type=file]{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.flota-upload-body>small{display:block;color:#ad9aa6;font-size:.59rem;margin-top:8px;overflow-wrap:anywhere}
+.flota-submit{border:0;display:block;width:100%;border-radius:10px;padding:13px 18px;background:#945a73;color:#fff;font:800 .76rem Montserrat,sans-serif;cursor:pointer;box-shadow:0 7px 17px #945a731d;transition:transform .18s,background .18s,box-shadow .18s}
+.flota-submit:hover{background:#7f4a64;transform:translateY(-1px);box-shadow:0 10px 22px #945a732b}
+.flota-submit:focus-visible,.flota-file-button:focus-visible,.flota-search button:focus-visible,.flota-details summary:focus-visible{outline:3px solid #d4a8bd;outline-offset:2px}
+.flota-form-tip{font-size:.65rem;color:#ad9ba5;line-height:1.6;margin:-10px 0 0}
+.flota-count{display:inline-flex;border-radius:20px;padding:8px 12px;background:#f7edf2;color:#9a607a;font-size:.66rem;font-weight:800;white-space:nowrap}
+.flota-search{margin:0 0 18px}
+.flota-search>label{display:block;font-size:.7rem;font-weight:800;color:#60525b;margin-bottom:8px}
+.flota-search-row{display:flex;gap:8px;align-items:stretch}
+.flota-search-row input{flex:1}
+.flota-search-row button,.flota-search-row a{background:#f4e8ee;color:#82526b;border:1px solid #e4cdd9;border-radius:9px;padding:0 15px;display:inline-flex;justify-content:center;align-items:center;cursor:pointer;font:800 .68rem Montserrat,sans-serif}
+.flota-search-row button:hover,.flota-search-row a:hover{background:#e8d7e0}
+.flota-empty{min-height:282px;border:1px dashed #e5d1dc;border-radius:16px;background:linear-gradient(140deg,#fdf7fa,#fff);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:34px 27px}
+.flota-empty-icon{height:72px;width:72px;border-radius:21px;background:#f4e6ed;display:flex;align-items:center;justify-content:center;font-size:2.3rem;margin-bottom:19px;filter:saturate(.75)}
+.flota-empty h3{font-size:.95rem;color:#61515b;margin:0 0 8px;letter-spacing:-.02em}
+.flota-empty p{max-width:310px;line-height:1.8;font-size:.72rem;color:#a08d98;margin:0}
+.flota-card{border:1px solid #eadddf;border-radius:15px;background:#fff;margin-bottom:13px;overflow:hidden;box-shadow:0 4px 18px #493b4308}
+.flota-card-main{display:flex;gap:15px;padding:15px 16px;align-items:center}
+.flota-thumb{width:128px;height:103px;flex:none;border-radius:12px;overflow:hidden;background:linear-gradient(135deg,#f7eaf0,#fdf8fa)}
+.flota-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.flota-thumb-fallback{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:2.3rem}
+.flota-card-meta{flex:1;min-width:0}
+.flota-card-first{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.flota-card-first h3{font-size:.85rem;font-weight:800;letter-spacing:-.015em;margin:0;color:#483b43}
+.flota-card-meta p{color:#a08d99;font-size:.64rem;margin:8px 0 10px;line-height:1.5}
+.flota-card-figures{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.flota-card-figures strong{font-size:.88rem;color:#925a73;white-space:nowrap}
+.flota-card-figures strong small{font-size:.61rem;font-weight:500;color:#b49eaa;margin-left:3px}
+.flota-card-figures span{font-size:.64rem;font-weight:700;color:#847480}
+.flota-card .gestion-state{font-size:.57rem;padding:5px 8px}
+.flota-card-actions{border-top:1px solid #f2e8ed;display:flex;gap:10px;padding:11px 15px;flex-wrap:wrap}
+.flota-details{flex:1;min-width:140px;position:relative}
+.flota-details>summary{list-style:none;border-radius:8px;background:#faf3f7;border:1px solid #f0e0e7;color:#8f5570;font-size:.67rem;font-weight:800;padding:10px 12px;cursor:pointer;text-align:center}
+.flota-details>summary::-webkit-details-marker{display:none}
+.flota-details[open]{flex-basis:100%}
+.flota-details[open]>summary{background:#f3e4ec}
+.flota-edit{background:#fffcfe;padding:17px 13px;margin-top:12px;border:1px solid #f0e6eb;border-radius:11px}
+.flota-edit .flota-upload{background:white}
+.flota-upload-small .flota-upload-preview{width:83px;height:78px}
+.flota-upload-small .flota-file-button{padding:9px 10px}
+.flota-remove-check{font-size:.6rem;color:#9c556b;display:flex;align-items:center;gap:6px;cursor:pointer;margin-top:8px}
+.flota-remove-check input{accent-color:#945a73;width:14px;height:14px}
+.flota-delete{margin-top:9px;text-align:right}
+.flota-delete button{font:700 .65rem Montserrat,sans-serif;background:#fff4f6;border:1px solid #efd6dc;color:#b24c65;border-radius:8px;padding:9px 12px;cursor:pointer}
+.flota-delete button:hover{background:#ffebef}
+@media(max-width:1400px){.flota-workspace{grid-template-columns:minmax(340px,.92fr) minmax(410px,1.2fr)}.flota-editor{padding:0 20px 23px}.flota-catalog{padding:0 20px 23px}.flota-upload-preview{width:90px;height:91px}}
+@media(max-width:1100px){.flota-workspace{grid-template-columns:1fr}.flota-editor,.flota-catalog{padding:0 24px 24px}.flota-empty{min-height:200px}.flota-fields{gap:15px}}
+@media(max-width:720px){.flota-heading{align-items:flex-start}.flota-heading-status{display:none}.flota-stats{gap:8px}.flota-stat{padding:13px 11px;gap:7px}.flota-stat-icon{width:31px;height:31px;font-size:.88rem;border-radius:9px}.flota-stat div>span{font-size:.58rem}.flota-stat strong{font-size:1.2rem}.flota-stat small{display:none}}
+@media(max-width:510px){.flota-editor,.flota-catalog{padding:0 16px 18px}.flota-fields{grid-template-columns:1fr;gap:11px}.flota-heading h1{font-size:1.8rem}.flota-heading p{font-size:.73rem}.flota-stat-icon{display:none}.flota-stat{padding:12px 10px}.flota-stat div>span{font-size:.55rem}.flota-stat strong{font-size:1.12rem}.flota-stats{margin-bottom:14px}.flota-workspace{gap:14px}.flota-upload{flex-direction:column;align-items:stretch}.flota-upload-preview{width:100%;height:125px}.flota-upload-body{text-align:center}.flota-file-button{width:100%}.flota-card-main{align-items:flex-start;gap:10px;padding:12px}.flota-thumb{height:82px;width:89px}.flota-card-first{align-items:flex-start;flex-direction:column;gap:5px}.flota-card-first h3{font-size:.78rem}.flota-card-meta p{font-size:.57rem}.flota-card-figures strong{font-size:.75rem}.flota-catalog-heading{align-items:flex-start}.flota-search-row{flex-wrap:wrap}.flota-search-row input{flex-basis:100%}.flota-search-row button,.flota-search-row a{min-height:38px;flex:1}.flota-upload-small{align-items:center}.flota-upload-small .flota-upload-preview{height:90px}.flota-details{flex-basis:100%}}
+
+/* Filtros de selección y disposición compacta */
+.flota-search>strong{display:block;font-size:.72rem;color:#66545f;margin:0 0 11px}
+.flota-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.flota-filters label{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:.66rem;font-weight:700;color:#725e6a}
+.flota-filters select{width:100%;min-width:0;min-height:43px;border:1px solid #e5dce1;border-radius:9px;padding:10px 11px;background:#fefcfd;color:#433940;font-family:inherit;font-size:.72rem;outline:0}
+.flota-filters select:focus{border-color:#9c637d;box-shadow:0 0 0 3px rgba(157,102,127,.12)}
+.flota-filter-actions{grid-column:1/-1;display:flex;gap:10px;margin-top:3px}
+.flota-filter-actions button,.flota-filter-actions a{border:1px solid #e4cdd9;border-radius:9px;padding:11px 15px;font:800 .69rem Montserrat,sans-serif;cursor:pointer;text-decoration:none;text-align:center}
+.flota-filter-actions button{background:#945a73;color:#fff;flex:1;border-color:#945a73}
+.flota-filter-actions button:hover{background:#7e4862}
+.flota-filter-actions a{background:#f4e8ee;color:#82526b}
+.flota-fields select{appearance:auto;cursor:pointer}
+@media(max-width:510px){.flota-filters{grid-template-columns:1fr}.flota-filter-actions{flex-wrap:wrap}.flota-filter-actions button,.flota-filter-actions a{flex:1}}
+
+
+/* v8: secciones independientes, página sobria y sin emojis */
+.flota-view-nav{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px;padding:7px;background:#f8f2f5;border:1px solid #ede0e7;border-radius:16px}
+.flota-view-link{flex:1;min-width:160px;text-align:center;border:1px solid transparent;border-radius:11px;color:#785c6b;padding:14px 18px;text-decoration:none;font:800 .78rem Montserrat,sans-serif;transition:background .15s,color .15s,border .15s}
+.flota-view-link:hover{background:#f2e5ec;color:#7e4862}
+.flota-view-link.active{background:#fff;border-color:#e4d4de;box-shadow:0 3px 12px #493b4310;color:#8d526b}
+.flota-view-link:focus-visible{outline:3px solid #bb87a0;outline-offset:2px}
+.flota-workspace{display:block!important}
+.flota-workspace>.flota-panel{width:100%;max-width:none}
+.flota-editor,.flota-catalog{padding:0 clamp(18px,3vw,35px) 29px}
+.flota-fields{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 18px}
+.flota-filters{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.flota-filter-actions{grid-column:1/-1}
+.flota-location-note{font-size:.69rem;line-height:1.6;color:#8e7a87;background:#fcf6f9;border-left:3px solid #c58fa8;padding:11px 14px;border-radius:0 9px 9px 0;margin:0}
+.flota-empty-icon{height:auto;min-height:52px;width:auto;max-width:230px;padding:12px 24px;border:1px solid #eddae4;border-radius:14px;background:#f9edf3;display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:800;letter-spacing:.02em;color:#965d78;margin-bottom:18px;filter:none}
+.flota-upload-empty{font-size:.68rem;font-weight:700;color:#935a75;text-align:center;line-height:1.4;padding:7px}
+.flota-upload-empty small{font-size:.58rem;font-weight:500;color:#a99aa4}
+.flota-thumb-fallback{font-size:.62rem;font-weight:700;color:#96778a;text-align:center;padding:6px;line-height:1.35}
+.flota-stat{padding-left:25px}
+.flota-panel-title{padding-top:26px}
+.flota-form-section{gap:16px}
+.flota-form{gap:24px}
+.flota-upload-preview{height:115px;width:155px}
+@media(max-width:1200px){.flota-fields{grid-template-columns:repeat(2,minmax(0,1fr))}.flota-filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.flota-view-link{min-width:110px;padding:13px 8px;font-size:.68rem}.flota-fields,.flota-filters{grid-template-columns:1fr}.flota-editor,.flota-catalog{padding:0 16px 22px}.flota-stat{padding-left:12px}.flota-upload-preview{width:100%;height:130px}}
+
+/* Compra opcional de un vehículo físico */
+.flota-purchase-section{padding:16px;border:1px solid #f0e2e8;border-radius:14px;background:#fffbfd}
+.flota-purchase-toggle{display:flex;align-items:center;gap:10px;font-size:.73rem;font-weight:700;color:#614c58;cursor:pointer}
+.flota-purchase-toggle input{width:17px;height:17px;accent-color:#945a73;flex:none}
+.flota-purchase-fields{padding-top:13px}
+.flota-purchase-fields[hidden]{display:none!important}
+.flota-card-figures span{font-weight:800;color:#66535f}
+
+/* Descripción breve del vehículo */
+.flota-description-label{display:flex;flex-direction:column;gap:8px;color:#5d5059;font-size:.7rem;font-weight:700;min-width:0}
+.flota-description-label textarea{display:block;width:100%;min-width:0;box-sizing:border-box;min-height:92px;resize:vertical;border:1px solid #e5dce1;border-radius:10px;background:#fefcfd;padding:13px 14px;font:500 .74rem/1.65 Montserrat,sans-serif;color:#433940;outline:0;transition:border-color .18s,box-shadow .18s}
+.flota-description-label textarea::placeholder{color:#b09faa;font-weight:400}
+.flota-description-label textarea:hover{border-color:#c5a7b6}
+.flota-description-label textarea:focus{border-color:#9c637d;background:#fff;box-shadow:0 0 0 3px rgba(157,102,127,.12)}
+.flota-card-meta .flota-description-text{font-size:.68rem;line-height:1.65;white-space:pre-line;overflow-wrap:anywhere;color:#6e5c67;margin:5px 0 11px}
+.flota-edit .flota-description-label{margin:2px 0}

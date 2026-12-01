@@ -1,8 +1,10 @@
 
 import re
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Depends
 from app.database.database import guardar_registros, leer_registros, siguiente_id
 from app.models.cliente import Cliente
+from app.models.usuario import Usuario
+from app.seguridad_gestion import exigir_gestion
 from app.schemas.alquilerexpress_schema import ClienteCreate, ClienteUpdate
 
 router = APIRouter(prefix="/clientes", tags=["Clientes"])
@@ -71,7 +73,12 @@ def verificar_duplicados(
 
 # LISTAR CLIENTES
 
-@router.get("/")
+@router.get("/conteo")
+def contar_clientes():
+    return {"total": len(leer_registros("clientes"))}
+
+
+@router.get("/", dependencies=[Depends(exigir_gestion)])
 def listar_clientes():
     clientes = leer_registros("clientes")
     return [
@@ -82,7 +89,7 @@ def listar_clientes():
 
 # OBTENER CLIENTE
 
-@router.get("/{cliente_id}")
+@router.get("/{cliente_id}", dependencies=[Depends(exigir_gestion)])
 def obtener_cliente(cliente_id: int):
     clientes = leer_registros("clientes")
 
@@ -148,7 +155,7 @@ def crear_cliente(data: ClienteCreate):
         pais=pais
     )
 
-    clave_final = data.contrasena or data.password or "12345678"
+    clave_final = Usuario.crear_hash(data.contrasena or data.password or "12345678")
 
     try:
         obj = Cliente(
@@ -191,6 +198,13 @@ def actualizar_cliente(cliente_id: int, data: ClienteUpdate):
     for idx, c in enumerate(clientes):
 
         if c["id"] == cliente_id:
+
+            if not data.contrasena_actual or not Usuario.comprobar_clave(
+                data.contrasena_actual, str(c.get('password', ''))
+            ):
+                raise HTTPException(status_code=401, detail='Ingresá tu contraseña actual para actualizar el perfil')
+            if data.activo is not None:
+                raise HTTPException(status_code=403, detail='No podés cambiar tu estado desde el perfil')
 
             nuevo_correo = (
                 data.correo if data.correo is not None
@@ -271,7 +285,7 @@ def actualizar_cliente(cliente_id: int, data: ClienteUpdate):
 
 # ELIMINAR CLIENTE
 
-@router.delete("/{cliente_id}")
+@router.delete("/{cliente_id}", dependencies=[Depends(exigir_gestion)])
 def eliminar_cliente(cliente_id: int):
 
     clientes = leer_registros("clientes")
@@ -286,6 +300,9 @@ def eliminar_cliente(cliente_id: int):
             status_code=404,
             detail="Cliente no encontrado"
         )
+
+    if any(int(a.get('cliente_id', -1)) == cliente_id for a in leer_registros('alquileres')):
+        raise HTTPException(409, 'Este cliente tiene alquileres; desactivalo para conservar su historial')
 
     guardar_registros("clientes", nuevos)
 

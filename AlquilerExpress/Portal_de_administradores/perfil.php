@@ -84,9 +84,9 @@ $tieneFoto = $fotoServicio->existe($id);
       <span class="sidebar-label">PANEL DE CONTROL</span>
       <nav aria-label="Navegación administrativa">
         <a class="nav-link" href="dashboard.php"><span class="nav-icon">▦</span> Vista general</a>
-        <a class="nav-link" href="crear_admin.php"><span class="nav-icon">♙</span> Crear administrador</a>
+        <a class="nav-link" href="gestion_usuarios.php"><span class="nav-icon">♙</span> Gestión de usuarios</a>
         <a class="nav-link current" href="perfil.php" aria-current="page"><span class="nav-icon">◉</span> Mi perfil</a>
-        <span class="nav-link disabled"><span class="nav-icon">◈</span> Vehículos <small>Próximamente</small></span>
+        <a class="nav-link" href="vehiculos.php"><span class="nav-icon">◈</span> Vehículos</a>
         <span class="nav-link disabled"><span class="nav-icon">♙</span> Clientes <small>Próximamente</small></span>
         <span class="nav-link disabled"><span class="nav-icon">▤</span> Alquileres <small>Próximamente</small></span>
         <span class="nav-link disabled"><span class="nav-icon">▧</span> Facturas <small>Próximamente</small></span>

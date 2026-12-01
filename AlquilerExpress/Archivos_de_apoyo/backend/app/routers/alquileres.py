@@ -25,17 +25,19 @@ def crear_alquiler(data: AlquilerCreate):
         raise HTTPException(status_code=404, detail="Vehículo no encontrado")
 
     vehiculo = vehiculos[v_idx]
-    if not vehiculo.get("disponible", False):
+    if not vehiculo.get("disponible", False) or vehiculo.get("estado") in ("alquilado", "fuera_servicio") or any(
+        a.get("vehiculo_id") == data.vehiculo_id and a.get("estado") == "activo"
+        for a in leer_registros("alquileres")
+    ):
         raise HTTPException(status_code=400, detail="El vehículo no está disponible para alquiler")
 
     if data.dias <= 0:
         raise HTTPException(status_code=400, detail="Los días de alquiler deben ser mayores que cero")
 
-    # Actualiza disponibilidad del vehículo automáticamente
-    stock_actual = int(vehiculo.get("stock", 1))
-    nuevo_stock = max(0, stock_actual - 1)
-    vehiculos[v_idx]["stock"] = nuevo_stock
-    vehiculos[v_idx]["disponible"] = nuevo_stock > 0
+    # La placa identifica un vehículo físico: no se disminuye inventario.
+    vehiculos[v_idx].pop("stock", None)
+    vehiculos[v_idx]["estado"] = "alquilado"
+    vehiculos[v_idx]["disponible"] = False
     guardar_registros("vehiculos", vehiculos)
 
     calculo = calcular_totales_factura(
@@ -97,7 +99,7 @@ def devolver_vehiculo(alquiler_id: int):
         raise HTTPException(status_code=404, detail="Alquiler no encontrado")
 
     alquiler = alquileres[a_idx]
-    if alquiler["estado"] == "devuelto":
+    if alquiler["estado"] != "activo":
         raise HTTPException(status_code=400, detail="Este alquiler ya fue devuelto")
 
     alquileres[a_idx]["estado"] = "devuelto"
@@ -106,8 +108,9 @@ def devolver_vehiculo(alquiler_id: int):
     vehiculos = leer_registros("vehiculos")
     v_idx = next((i for i, v in enumerate(vehiculos) if v["id"] == alquiler["vehiculo_id"]), None)
     if v_idx is not None:
-        nuevo_stock = int(vehiculos[v_idx].get("stock", 0)) + 1
-        vehiculos[v_idx]["stock"] = nuevo_stock
+        # La devolución libera la misma placa, no crea existencias.
+        vehiculos[v_idx].pop("stock", None)
+        vehiculos[v_idx]["estado"] = "disponible"
         vehiculos[v_idx]["disponible"] = True
         guardar_registros("vehiculos", vehiculos)
 

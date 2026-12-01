@@ -53,10 +53,10 @@ class Vehiculo {
             <div class="informacion-vehiculo">
                 <span class="categoria-vehiculo">${escapar(this.categoria || "Vehículo")}</span>
                 <h3>${escapar(this.nombre)}</h3>
-                <p>Listo para tu próximo viaje</p>
+                <p>${escapar(this.descripcion || "Listo para tu próximo viaje")}</p>
                 <div class="caracteristicas-vehiculo">
                     <span><i data-lucide="calendar-days"></i> ${escapar(this.anio || "-")}</span>
-                    <span><i data-lucide="car-front"></i> ${escapar(this.categoria || "-")}</span>
+                    <span><i data-lucide="users-round"></i> ${Number.isInteger(Number(this.capacidad_personas)) && Number(this.capacidad_personas) >= 2 ? escapar(this.capacidad_personas) + " personas" : "Capacidad por confirmar"}</span>
                     <span><i data-lucide="check-circle-2"></i> Disponible</span>
                 </div>
                 <div class="vehiculo-inferior">

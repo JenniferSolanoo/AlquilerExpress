@@ -22,6 +22,11 @@ class ClienteApi
         return $this->solicitar($ruta, 'PUT', $datos);
     }
 
+    public function eliminar(string $ruta): array
+    {
+        return $this->solicitar($ruta, 'DELETE');
+    }
+
     // La clave exclusiva solo viaja del servidor PHP a FastAPI, nunca en JS.
     public function publicarConClave(string $ruta, array $datos, string $clave): array
     {
@@ -31,6 +36,16 @@ class ClienteApi
         return $this->solicitar($ruta, 'POST', $datos, [
             'X-Admin-Creation-Key: ' . $clave,
         ]);
+    }
+
+    // Token temporal emitido por FastAPI luego de verificar la clave independiente.
+    // Se envía únicamente desde PHP, nunca al navegador.
+    public function gestion(string $ruta, string $metodo, string $token, ?array $datos = null): array
+    {
+        if ($token === '' || strpbrk($token, "\r\n") !== false) {
+            throw new InvalidArgumentException('La autorización de gestión no es válida.');
+        }
+        return $this->solicitar($ruta, $metodo, $datos, ['X-Admin-Gestion-Token: ' . $token]);
     }
 
     private function solicitar(string $ruta, string $metodo, ?array $datos = null, array $cabecerasExtra = []): array

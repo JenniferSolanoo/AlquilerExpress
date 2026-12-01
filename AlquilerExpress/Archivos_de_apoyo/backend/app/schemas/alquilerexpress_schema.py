@@ -72,6 +72,7 @@ class ClienteCreate(BaseModel):
 
 
 class ClienteUpdate(BaseModel):
+    contrasena_actual: Optional[str] = None  # Solo para editar el propio perfil
     nombre: Optional[str] = None
     apellido: Optional[str] = None
     sexo: Optional[str] = None
@@ -86,27 +87,34 @@ class ClienteUpdate(BaseModel):
 
 
 class VehiculoCreate(BaseModel):
+    """Cada registro representa un automóvil físico, identificado por una placa."""
+    placa: str = Field(min_length=4, max_length=16)
     marca: str
     modelo: str
     anio: int
     categoria: str
     precio_dia: float
-    disponible: bool = True
-    stock: int = 1
+    estado: str = "disponible"
+    disponible: bool = True  # Compatibilidad con el portal de clientes
     ubicacion: str = "Tegucigalpa"
     imagen: str = ""
+    capacidad_personas: int = Field(default=5, ge=2, le=18)
+    descripcion: str = Field(default="", max_length=240)
 
 
 class VehiculoUpdate(BaseModel):
+    placa: Optional[str] = None
     marca: Optional[str] = None
     modelo: Optional[str] = None
     anio: Optional[int] = None
     categoria: Optional[str] = None
     precio_dia: Optional[float] = None
+    estado: Optional[str] = None
     disponible: Optional[bool] = None
-    stock: Optional[int] = None
     ubicacion: Optional[str] = None
     imagen: Optional[str] = None
+    capacidad_personas: Optional[int] = Field(default=None, ge=2, le=18)
+    descripcion: Optional[str] = Field(default=None, max_length=240)
 
 
 class CalculadoraCostoRequest(BaseModel):
@@ -115,11 +123,10 @@ class CalculadoraCostoRequest(BaseModel):
     tasa_impuesto: float = 0.15
 
 
-class CompraCreate(BaseModel):
-    vehiculo_id: int
-    cantidad: int
-    costo_unitario: float
-    proveedor: str = "Proveedor General"
+class CompraCreate(VehiculoCreate):
+    """Comprar una unidad crea un vehículo nuevo con placa propia."""
+    costo_unitario: float = Field(ge=0)
+    proveedor: str = "Proveedor general"
 
 
 class AlquilerCreate(BaseModel):

@@ -38,9 +38,9 @@ $aviso = $resumen['aviso'];
       <span class="sidebar-label">PANEL DE CONTROL</span>
       <nav aria-label="Navegación administrativa">
         <a class="nav-link current" href="dashboard.php"><span class="nav-icon">▦</span> Vista general</a>
-        <a class="nav-link" href="crear_admin.php"><span class="nav-icon">♙</span> Crear administrador</a>
+        <a class="nav-link" href="gestion_usuarios.php"><span class="nav-icon">♙</span> Gestión de usuarios</a>
         <a class="nav-link" href="perfil.php"><span class="nav-icon">◉</span> Mi perfil</a>
-        <span class="nav-link disabled"><span class="nav-icon">◈</span> Vehículos <small>Próximamente</small></span>
+        <a class="nav-link" href="vehiculos.php"><span class="nav-icon">◈</span> Vehículos</a>
         <span class="nav-link disabled"><span class="nav-icon">♙</span> Clientes <small>Próximamente</small></span>
         <span class="nav-link disabled"><span class="nav-icon">▤</span> Alquileres <small>Próximamente</small></span>
         <span class="nav-link disabled"><span class="nav-icon">▧</span> Facturas <small>Próximamente</small></span>
@@ -61,7 +61,7 @@ $aviso = $resumen['aviso'];
         <?php endforeach; ?>
         </div>
       </section>
-      <section class="upcoming"><div><span class="eyebrow">SIGUIENTE ETAPA</span><h2>Gestión de vehículos</h2><p>En el próximo módulo agregaremos el catálogo administrativo, con altas, edición y control de disponibilidad.</p></div><span class="upcoming-pill">En desarrollo</span></section>
+      <section class="upcoming"><div><span class="eyebrow">SIGUIENTE ETAPA</span><h2>Gestión de vehículos</h2><p>Agregá, editá y consultá vehículos, registrá compras y controlá su disponibilidad desde el panel.</p></div><a class="upcoming-pill" href="vehiculos.php">Abrir vehículos →</a></section>
       <footer class="dashboard-footer">© 2026 AlquilerExpress · Panel administrativo</footer>
     </main>
   </div>

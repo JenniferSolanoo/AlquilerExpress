@@ -11,7 +11,7 @@ class ResumenService
     public function obtenerResumen(): array
     {
         $modulos = [
-            ['titulo' => 'Clientes registrados', 'ruta' => '/clientes/', 'letra' => 'CL', 'nota' => 'Cuentas registradas'],
+            ['titulo' => 'Clientes registrados', 'ruta' => '/clientes/conteo', 'letra' => 'CL', 'nota' => 'Cuentas registradas'],
             ['titulo' => 'Vehículos', 'ruta' => '/vehiculos/', 'letra' => 'VH', 'nota' => 'Unidades en el catálogo'],
             ['titulo' => 'Alquileres', 'ruta' => '/alquileres/', 'letra' => 'AL', 'nota' => 'Reservas procesadas'],
             ['titulo' => 'Facturas', 'ruta' => '/facturas/', 'letra' => 'FC', 'nota' => 'Documentos generados'],
@@ -22,7 +22,7 @@ class ResumenService
         $tarjetas = array_map(function (array $modulo) use (&$hayErrores): array {
             try {
                 $registros = $this->api->obtener($modulo['ruta']);
-                $modulo['valor'] = array_is_list($registros) ? (string)count($registros) : '—';
+                $modulo['valor'] = isset($registros['total']) ? (string)$registros['total'] : (array_is_list($registros) ? (string)count($registros) : '—');
                 if ($modulo['valor'] === '—') {
                     $hayErrores = true;
                 }

@@ -1,1 +1,77 @@
-[]
+[
+  {
+    "id": 1,
+    "placa": "SISEVEN-67",
+    "marca": "Chistosos",
+    "modelo": "Brainrot",
+    "anio": 2025,
+    "categoria": "4x4",
+    "precio_dia": 6767.0,
+    "estado": "disponible",
+    "disponible": true,
+    "ubicacion": "Comayagüela",
+    "imagen": "http://127.0.0.1:8000/vehiculos/fotos/1c6cf9571844d476329c1a801843f54f.png",
+    "capacidad_personas": 4,
+    "descripcion": "Six seven auto 100% real"
+  },
+  {
+    "id": 2,
+    "placa": "QWER-23",
+    "marca": "Chistosos",
+    "modelo": "Muñeca",
+    "anio": 2020,
+    "categoria": "Coupé",
+    "precio_dia": 200.0,
+    "estado": "disponible",
+    "disponible": true,
+    "ubicacion": "Comayagüela",
+    "imagen": "http://127.0.0.1:8000/vehiculos/fotos/36c9fdf7f66c04f9e02d945e7c5d6735.webp",
+    "capacidad_personas": 2,
+    "descripcion": "Carro exclusivo de barbie original"
+  },
+  {
+    "id": 3,
+    "placa": "ASD-2332",
+    "marca": "Toyota",
+    "modelo": "Land Cruiser",
+    "anio": 1990,
+    "categoria": "Miniván",
+    "precio_dia": 2343.0,
+    "estado": "disponible",
+    "disponible": true,
+    "ubicacion": "Tegucigalpa",
+    "imagen": "http://127.0.0.1:8000/vehiculos/fotos/41ac0837fb0af3ee0d54029c38917ef0.jpg",
+    "capacidad_personas": 8,
+    "descripcion": "Trae chofer incluido"
+  },
+  {
+    "id": 4,
+    "placa": "FRV-45",
+    "marca": "Chistosos",
+    "modelo": "Meme",
+    "anio": 2021,
+    "categoria": "Deportivo",
+    "precio_dia": 450.0,
+    "estado": "disponible",
+    "disponible": true,
+    "ubicacion": "Tegucigalpa",
+    "imagen": "http://127.0.0.1:8000/vehiculos/fotos/fb82743cc3569e6e122b4aaeb3af4d6f.webp",
+    "capacidad_personas": 2,
+    "descripcion": "Es Francesco, fiaaaauuun, Francesco Virgolini, fiaaaauuun, ¡la máquina más veloz de tote Italie!, fiaaaauuun, ¡con el número cuarenta y cinque!, fiaaaauuun"
+  },
+  {
+    "id": 5,
+    "placa": "QWE-2344R",
+    "marca": "Chistosos",
+    "modelo": "Meme",
+    "anio": 2026,
+    "categoria": "Microbús",
+    "precio_dia": 13.0,
+    "estado": "disponible",
+    "disponible": true,
+    "ubicacion": "Tegucigalpa",
+    "imagen": "http://127.0.0.1:8000/vehiculos/fotos/80a27c23ec2d0c9e55a250b47403095e.jpg",
+    "capacidad_personas": 18,
+    "descripcion": "Rapidito el carrizal-la sosa-unah (escondan sus celulares por seguridad)"
+  }
+]

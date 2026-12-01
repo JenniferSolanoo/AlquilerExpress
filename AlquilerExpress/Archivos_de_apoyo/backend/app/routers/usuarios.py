@@ -1,12 +1,13 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Depends
 from app.database.database import guardar_registros, leer_registros, siguiente_id
 from app.models.usuario import Usuario
+from app.seguridad_gestion import exigir_gestion
 from app.schemas.alquilerexpress_schema import UsuarioCreate, UsuarioUpdate, UsuarioPerfilUpdate
 
 router = APIRouter(prefix="/usuarios", tags=["Usuarios"])
 
 
-@router.get("/")
+@router.get("/", dependencies=[Depends(exigir_gestion)])
 def listar_usuarios():
     usuarios = leer_registros("usuarios")
     return [
@@ -15,7 +16,7 @@ def listar_usuarios():
     ]
 
 
-@router.get("/{usuario_id}")
+@router.get("/{usuario_id}", dependencies=[Depends(exigir_gestion)])
 def obtener_usuario(usuario_id: int):
     usuarios = leer_registros("usuarios")
     for u in usuarios:
@@ -24,7 +25,7 @@ def obtener_usuario(usuario_id: int):
     raise HTTPException(status_code=404, detail="Usuario no encontrado")
 
 
-@router.post("/", status_code=201)
+@router.post("/", status_code=201, dependencies=[Depends(exigir_gestion)])
 def crear_usuario(data: UsuarioCreate):
     usuarios = leer_registros("usuarios")
     if any(u.get("correo") == data.correo for u in usuarios):
@@ -99,7 +100,7 @@ def actualizar_perfil_administrador(usuario_id: int, data: UsuarioPerfilUpdate):
     raise HTTPException(status_code=404, detail="Administrador no encontrado")
 
 
-@router.put("/{usuario_id}")
+@router.put("/{usuario_id}", dependencies=[Depends(exigir_gestion)])
 def actualizar_usuario(usuario_id: int, data: UsuarioUpdate):
     usuarios = leer_registros("usuarios")
     for idx, u in enumerate(usuarios):
@@ -124,7 +125,7 @@ def actualizar_usuario(usuario_id: int, data: UsuarioUpdate):
     raise HTTPException(status_code=404, detail="Usuario no encontrado")
 
 
-@router.delete("/{usuario_id}")
+@router.delete("/{usuario_id}", dependencies=[Depends(exigir_gestion)])
 def eliminar_usuario(usuario_id: int):
     usuarios = leer_registros("usuarios")
     nuevos = [u for u in usuarios if u["id"] != usuario_id]
