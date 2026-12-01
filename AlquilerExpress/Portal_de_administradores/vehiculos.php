@@ -257,8 +257,10 @@ $csrf = $sesion->tokenCsrf();
 <span class="sidebar-label">PANEL DE CONTROL</span><nav aria-label="Navegación administrativa">
 <a class="nav-link" href="dashboard.php"><span class="nav-icon">▦</span> Vista general</a>
 <a class="nav-link" href="gestion_usuarios.php"><span class="nav-icon">♙</span> Gestión de usuarios</a>
-<a class="nav-link current" href="vehiculos.php?vista=catalogo"><span class="nav-icon">◈</span> Vehículos</a>
+
 <a class="nav-link" href="perfil.php"><span class="nav-icon">◉</span> Mi perfil</a>
+<a class="nav-link current" href="vehiculos.php?vista=catalogo"><span class="nav-icon">◈</span> Vehículos</a>
+
 <span class="nav-link disabled"><span class="nav-icon">▤</span> Alquileres <small>Próximamente</small></span>
 <span class="nav-link disabled"><span class="nav-icon">▧</span> Facturas <small>Próximamente</small></span>
 </nav><div class="sidebar-bottom"><a class="side-user" href="perfil.php"><div class="initials"><?php if ($fotoDisponible): ?><img src="foto_admin.php" alt="Foto de perfil"><?php else: ?><?= escapar(strtoupper(substr((string)($administrador['nombre'] ?? ''), 0, 1))) ?><?php endif; ?></div><div><strong><?= escapar((string)($administrador['nombre'] ?? 'Administrador')) ?></strong><small>Administrador</small></div></a>

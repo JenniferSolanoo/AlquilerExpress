@@ -1,1 +1,25 @@
-[]
+[
+  {
+    "id": 1,
+    "numero": "FAC-00001",
+    "fecha": "2026-12-01 09:35:52",
+    "alquiler_id": 1,
+    "cliente": {
+      "id": 1,
+      "nombre": "Jennifer Amalia",
+      "correo": "solanojennifer311@gmail.com"
+    },
+    "detalle": [
+      {
+        "concepto": "Alquiler Toyota Land Cruiser (2 días)",
+        "cantidad": 2,
+        "precio_unitario": 2343.0,
+        "importe": 4686.0
+      }
+    ],
+    "subtotal": 4686.0,
+    "impuesto": 702.9,
+    "total": 5388.9,
+    "estado_pago": "pendiente"
+  }
+]

@@ -87,7 +87,7 @@ $tieneFoto = $fotoServicio->existe($id);
         <a class="nav-link" href="gestion_usuarios.php"><span class="nav-icon">♙</span> Gestión de usuarios</a>
         <a class="nav-link current" href="perfil.php" aria-current="page"><span class="nav-icon">◉</span> Mi perfil</a>
         <a class="nav-link" href="vehiculos.php"><span class="nav-icon">◈</span> Vehículos</a>
-        <span class="nav-link disabled"><span class="nav-icon">♙</span> Clientes <small>Próximamente</small></span>
+
         <span class="nav-link disabled"><span class="nav-icon">▤</span> Alquileres <small>Próximamente</small></span>
         <span class="nav-link disabled"><span class="nav-icon">▧</span> Facturas <small>Próximamente</small></span>
       </nav>

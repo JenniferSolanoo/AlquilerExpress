@@ -1,1 +1,12 @@
-[]
+[
+  {
+    "id": 1,
+    "cliente_id": 1,
+    "vehiculo_id": 3,
+    "dias": 2,
+    "fecha_inicio": "2026-12-02T12:00",
+    "fecha_fin": "2026-12-04T12:00",
+    "estado": "activo",
+    "total": 5388.9
+  }
+]

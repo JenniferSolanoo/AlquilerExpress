@@ -37,8 +37,8 @@
     "anio": 1990,
     "categoria": "Miniván",
     "precio_dia": 2343.0,
-    "estado": "disponible",
-    "disponible": true,
+    "estado": "alquilado",
+    "disponible": false,
     "ubicacion": "Tegucigalpa",
     "imagen": "http://127.0.0.1:8000/vehiculos/fotos/41ac0837fb0af3ee0d54029c38917ef0.jpg",
     "capacidad_personas": 8,
@@ -73,5 +73,20 @@
     "imagen": "http://127.0.0.1:8000/vehiculos/fotos/80a27c23ec2d0c9e55a250b47403095e.jpg",
     "capacidad_personas": 18,
     "descripcion": "Rapidito el carrizal-la sosa-unah (escondan sus celulares por seguridad)"
+  },
+  {
+    "id": 6,
+    "placa": "YGEWU-3453",
+    "marca": "Chistosos",
+    "modelo": "Random",
+    "anio": 2021,
+    "categoria": "Microbús",
+    "precio_dia": 570.0,
+    "estado": "disponible",
+    "disponible": true,
+    "ubicacion": "Comayagüela",
+    "imagen": "http://127.0.0.1:8000/vehiculos/fotos/e7db8b9b0b4e3530d57d52c1715f3478.jpg",
+    "capacidad_personas": 8,
+    "descripcion": "Mototaxi torito segura y fiable"
   }
 ]
