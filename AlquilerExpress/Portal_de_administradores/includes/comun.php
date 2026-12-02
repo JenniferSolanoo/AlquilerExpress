@@ -1,6 +1,14 @@
 <?php
 declare(strict_types=1);
 
+/*
+ * AlquilerExpress | comun
+ * Versión: 1.0.0.0
+ * Autor: Ing. Jennifer Amalia Solano Rodriguez
+ * Cuenta: 20241000883
+ * Función: Inicialización de dependencias compartidas del portal PHP.
+ */
+
 // Cargador simple de clases del portal administrativo.
 spl_autoload_register(function (string $clase): void {
     $carpetas = ['Modelos', 'Servicios', 'Controladores'];

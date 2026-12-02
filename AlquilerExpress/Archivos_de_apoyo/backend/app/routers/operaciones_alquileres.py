@@ -1,3 +1,9 @@
+# AlquilerExpress | operaciones_alquileres
+# Versión: 1.0.0.0
+# Autor: Ing. Jennifer Amalia Solano Rodriguez
+# Cuenta: 20241000883
+# Función: Seguimiento de entregas, devoluciones, multas y bitácora.
+
 """Gestor interno de alquileres con bitácora, control de acceso administrativo y ajustes.
 
 Los alquileres existentes se conservan; 'activo' anterior se considera legado.
@@ -48,6 +54,7 @@ def buscar(registros: list[dict], identificador: int) -> tuple[int, dict]:
     raise HTTPException(404, 'Alquiler no encontrado')
 
 
+# Conserva un registro de las acciones realizadas sobre cada alquiler.
 def bitacora(alquiler_id: int, accion: str, actor: dict, detalle: dict | None = None) -> None:
     registros = leer_registros('alquiler_eventos')
     registros.append({'id': siguiente_id(registros), 'alquiler_id': alquiler_id,
@@ -235,6 +242,7 @@ def no_presentado(alquiler_id: int, data: Nota, actor: dict = Depends(solamente_
         return info(a)
 
 @router.post('/{alquiler_id}/devolver')
+# Procesa la devolución y actualiza el estado del alquiler.
 def devolver(alquiler_id: int, data: Nota, actor: dict = Depends(solamente_admin)):
     with _MUTEX:
         alquileres = leer_registros('alquileres')

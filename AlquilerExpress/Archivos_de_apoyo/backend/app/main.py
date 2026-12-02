@@ -1,3 +1,9 @@
+# AlquilerExpress | main
+# Versión: 1.0.0.0
+# Autor: Ing. Jennifer Amalia Solano Rodriguez
+# Cuenta: 20241000883
+# Función: Inicio de FastAPI y registro de las rutas de la aplicación.
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.routers import alquileres, auth, clientes, compras, facturas, pagos, usuarios, vehiculos, recuperacion, gestion_usuarios, operaciones_alquileres
@@ -9,6 +15,7 @@ app = FastAPI(
     version="1.0.0",
 )
 
+# Configuración de acceso a la API desde los portales web.
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -17,6 +24,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+# Registro de los módulos expuestos por FastAPI.
 app.include_router(auth.router)
 app.include_router(recuperacion.router)
 app.include_router(usuarios.router)

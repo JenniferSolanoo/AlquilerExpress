@@ -1,3 +1,11 @@
+/*
+ * AlquilerExpress | operaciones
+ * Versión: 1.0.0.0
+ * Autor: Ing. Jennifer Amalia Solano Rodriguez
+ * Cuenta: 20241000883
+ * Función: Presentación de las vistas de alquileres y facturas.
+ */
+
 /* Estilos locales para Alquileres y Facturas; respetan el diseño del panel. */
 .operaciones-main{min-width:0}
 .operaciones-main .ops-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px;flex-wrap:wrap}

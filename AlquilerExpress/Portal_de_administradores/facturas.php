@@ -1,5 +1,13 @@
 <?php
 declare(strict_types=1);
+/*
+ * AlquilerExpress | facturas
+ * Versión: 1.0.0.0
+ * Autor: Ing. Jennifer Amalia Solano Rodriguez
+ * Cuenta: 20241000883
+ * Función: Consulta de facturas y registro de pagos.
+ */
+
 require_once __DIR__ . '/includes/comun.php';
 require_once __DIR__ . '/includes/operaciones_vista.php';
 

@@ -1,5 +1,13 @@
 <?php
 declare(strict_types=1);
+/*
+ * AlquilerExpress | dashboard
+ * Versión: 1.0.0.0
+ * Autor: Ing. Jennifer Amalia Solano Rodriguez
+ * Cuenta: 20241000883
+ * Función: Panel de control y navegación administrativa.
+ */
+
 require_once __DIR__ . '/includes/comun.php';
 
 $sesion = new SesionAdministrador();

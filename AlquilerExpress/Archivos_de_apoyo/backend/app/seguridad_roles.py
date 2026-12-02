@@ -1,3 +1,9 @@
+# AlquilerExpress | seguridad_roles
+# Versión: 1.0.0.0
+# Autor: Ing. Jennifer Amalia Solano Rodriguez
+# Cuenta: 20241000883
+# Función: Emisión y verificación de tokens para roles internos.
+
 """Tokens HMAC de acceso interno para PHP (demo local). Sin dependencias nuevas.
 
 El fichero secreto se crea en backend/config_roles.local.json y NO debe subirse a git.

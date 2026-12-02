@@ -1,3 +1,9 @@
+// AlquilerExpress | vehiculos
+// Versión: 1.0.0.0
+// Autor: Ing. Jennifer Amalia Solano Rodriguez
+// Cuenta: 20241000883
+// Función: Vista previa de fotografías en el formulario de vehículos.
+
 // Vista previa local: el archivo se sube al guardar el formulario en PHP.
 (() => {
   'use strict';

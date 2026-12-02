@@ -1,3 +1,9 @@
+# AlquilerExpress | facturas
+# Versión: 1.0.0.0
+# Autor: Ing. Jennifer Amalia Solano Rodriguez
+# Cuenta: 20241000883
+# Función: Consulta de las facturas generadas por los alquileres.
+
 """Consulta de facturas emitidas. Los documentos no se eliminan del historial."""
 from fastapi import APIRouter, Depends, HTTPException
 from app.database.database import leer_registros

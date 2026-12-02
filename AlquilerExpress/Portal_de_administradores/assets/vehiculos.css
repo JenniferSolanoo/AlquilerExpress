@@ -1,3 +1,11 @@
+/*
+ * AlquilerExpress | vehiculos
+ * Versión: 1.0.0.0
+ * Autor: Ing. Jennifer Amalia Solano Rodriguez
+ * Cuenta: 20241000883
+ * Función: Diseño del catálogo de gestión de la flota.
+ */
+
 /* AlquilerExpress · Gestión de flota. Estilos aislados del resto del panel. */
 .flota-main{padding-top:36px;max-width:1750px}
 .flota-main .dashboard-footer{font-size:.68rem;color:#9a8690;margin-top:24px;text-align:center}

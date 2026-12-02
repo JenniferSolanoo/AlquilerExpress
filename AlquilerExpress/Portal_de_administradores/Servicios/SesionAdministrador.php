@@ -1,6 +1,14 @@
 <?php
 declare(strict_types=1);
 
+/*
+ * AlquilerExpress | SesionAdministrador
+ * Versión: 1.0.0.0
+ * Autor: Ing. Jennifer Amalia Solano Rodriguez
+ * Cuenta: 20241000883
+ * Función: Manejo de sesión administrativa y validación CSRF.
+ */
+
 class SesionAdministrador
 {
     public function iniciar(): void
@@ -34,6 +42,7 @@ class SesionAdministrador
             $_SESSION['csrf'] = bin2hex(random_bytes(32));
         }
     }
+    // Protege los formularios contra envíos externos no autorizados.
 
     public function tokenCsrf(): string
     {

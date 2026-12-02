@@ -1,3 +1,9 @@
+// AlquilerExpress | paginasCliente
+// Versión: 1.0.0.0
+// Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
+// Cuenta: 20241000883
+// Función: Pantallas de favoritos, reservas y pagos personales.
+
 // Pantallas de favoritos y reservas. Los datos se consultan por cuenta, no por navegador.
 class PaginasCliente {
     constructor() {
@@ -54,6 +60,7 @@ class PaginasCliente {
             this.avisar(error.message, true);
         }
     }
+// Muestra los favoritos asociados a la sesión activa.
 
     async cargarFavoritos() {
         const datos = await window.api.favoritos();

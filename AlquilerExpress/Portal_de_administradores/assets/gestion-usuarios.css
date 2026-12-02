@@ -1,3 +1,11 @@
+/*
+ * AlquilerExpress | gestion-usuarios
+ * Versión: 1.0.0.0
+ * Autor: Ing. Jennifer Amalia Solano Rodriguez
+ * Cuenta: 20241000883
+ * Función: Diseño de la gestión de usuarios y controles de acceso.
+ */
+
 /* Gestión de usuarios: respeta el diseño administrativo de AlquilerExpress. */
 .gestion-main{min-width:0}
 .gestion-main .topbar p{color:var(--muted);font-size:.82rem;margin:.65rem 0 0}

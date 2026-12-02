@@ -1,3 +1,9 @@
+// AlquilerExpress | recuperacion
+// Versión: 1.0.0.0
+// Autor: Ing. Jennifer Amalia Solano Rodriguez
+// Cuenta: 20241000883
+// Función: Formularios de solicitud y restablecimiento de contraseña.
+
 document.addEventListener("DOMContentLoaded", () => {
     const solicitar = document.getElementById("formRecuperar");
     const restablecer = document.getElementById("formRestablecer");

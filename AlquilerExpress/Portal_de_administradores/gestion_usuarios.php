@@ -1,5 +1,13 @@
 <?php
 declare(strict_types=1);
+/*
+ * AlquilerExpress | gestion_usuarios
+ * Versión: 1.0.0.0
+ * Autor: Ing. Jennifer Amalia Solano Rodriguez
+ * Cuenta: 20241000883
+ * Función: Gestión de usuarios con autorización adicional.
+ */
+
 require_once __DIR__ . '/includes/comun.php';
 
 $sesion = new SesionAdministrador();
@@ -160,13 +168,13 @@ $csrf = $sesion->tokenCsrf();
 <?php if ($error): ?><p class="gestion-alert gestion-error" role="alert"><?= escapar($error) ?></p><?php endif; ?>
 <?php if ($mensaje): ?><p class="gestion-alert gestion-ok" role="status"><?= escapar($mensaje) ?></p><?php endif; ?>
 <?php if ($token === ''): ?>
-<section class="gestion-panel gestion-lock"><span class="gestion-lock-icon">🔐</span><h2>Autorizar gestión de usuarios</h2><p>Ingresá la contraseña exclusiva. Es diferente de la contraseña con la que iniciaste sesión. El permiso dura 8 minutos.</p>
+<section class="gestion-panel gestion-lock"><span class="gestion-lock-icon"></span><h2>Autorizar gestión de usuarios</h2><p>Ingresá la contraseña exclusiva. Es diferente de la contraseña con la que iniciaste sesión. El permiso dura 8 minutos.</p>
 <form method="post" autocomplete="off"><input type="hidden" name="csrf" value="<?= escapar($csrf) ?>"><input type="hidden" name="accion" value="desbloquear"><input type="hidden" name="tipo" value="<?= escapar($tipo) ?>">
 <label for="clave_gestion">Contraseña de gestión</label><input id="clave_gestion" type="password" name="clave_gestion" minlength="12" maxlength="256" autocomplete="off" required autofocus>
 <button type="submit" class="gestion-btn primary">Desbloquear usuarios →</button></form><p class="gestion-hint">La clave se valida en FastAPI y no se guarda en el navegador.</p></section>
 <?php else: ?>
 <div class="gestion-toolbar"><div class="gestion-tabs"><a href="gestion_usuarios.php?tipo=administradores" class="<?= $tipo === 'administradores' ? 'active' : '' ?>">Administradores</a><a href="gestion_usuarios.php?tipo=clientes" class="<?= $tipo === 'clientes' ? 'active' : '' ?>">Clientes</a></div>
-<form method="post"><input type="hidden" name="csrf" value="<?= escapar($csrf) ?>"><input type="hidden" name="accion" value="bloquear"><button type="submit" class="gestion-btn ghost">🔒 Bloquear gestión</button></form></div>
+<form method="post"><input type="hidden" name="csrf" value="<?= escapar($csrf) ?>"><input type="hidden" name="accion" value="bloquear"><button type="submit" class="gestion-btn ghost"> Bloquear gestión</button></form></div>
 <div class="gestion-columns"><section class="gestion-panel"><h2>Crear <?= $tipo === 'administradores' ? 'administrador' : 'cliente' ?></h2>
 <form method="post" class="gestion-form"><input type="hidden" name="csrf" value="<?= escapar($csrf) ?>"><input type="hidden" name="accion" value="crear"><input type="hidden" name="tipo" value="<?= escapar($tipo) ?>">
 <div class="gestion-grid"><label>Nombre<input type="text" name="nombre" maxlength="80" required></label>

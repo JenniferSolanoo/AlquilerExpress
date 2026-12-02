@@ -1,3 +1,9 @@
+# AlquilerExpress | alquileres
+# Versión: 1.0.0.0
+# Autor: Ing. Jennifer Amalia Solano Rodriguez
+# Cuenta: 20241000883
+# Función: Endpoints para consultar y registrar alquileres.
+
 from datetime import datetime
 from fastapi import APIRouter, HTTPException, Depends
 from app.seguridad_operaciones import solamente_admin

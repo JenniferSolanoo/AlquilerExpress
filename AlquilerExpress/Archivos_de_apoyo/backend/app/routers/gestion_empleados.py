@@ -1,3 +1,9 @@
+# AlquilerExpress | gestion_empleados
+# Versión: 1.0.0.0
+# Autor: Ing. Jennifer Amalia Solano Rodriguez
+# Cuenta: 20241000883
+# Función: Operaciones administrativas de cuentas de empleados.
+
 """Gestión de cuentas de empleados, solo administrador autenticado."""
 from __future__ import annotations
 from fastapi import APIRouter, Depends, HTTPException

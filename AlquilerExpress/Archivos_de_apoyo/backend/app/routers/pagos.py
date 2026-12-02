@@ -1,3 +1,9 @@
+# AlquilerExpress | pagos
+# Versión: 1.0.0.0
+# Autor: Ing. Jennifer Amalia Solano Rodriguez
+# Cuenta: 20241000883
+# Función: Registro y consulta de pagos simulados.
+
 """Registro compartido de pagos de demostración de clientes y administradores."""
 from datetime import datetime
 from decimal import Decimal, InvalidOperation, ROUND_HALF_UP

@@ -1,3 +1,9 @@
+# AlquilerExpress | usuario
+# Versión: 1.0.0.0
+# Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
+# Cuenta: 20241000883
+# Función: Representación de usuarios y verificación de contraseñas.
+
 import hashlib
 import hmac
 import secrets

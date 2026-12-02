@@ -1,3 +1,11 @@
+/*
+ * AlquilerExpress | clienteSecciones
+ * Versión: 1.0.0.0
+ * Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
+ * Cuenta: 20241000883
+ * Función: Estilos de favoritos, reservas y pagos del cliente.
+ */
+
 /* Favoritos y reservas: utiliza el menú, Montserrat y la paleta original. */
 .agregar-favorito.activo { background: var(--principal); color: var(--blanco); }
 .agregar-favorito:disabled { opacity: .65; cursor: progress; }

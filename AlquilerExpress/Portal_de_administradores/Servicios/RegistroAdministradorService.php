@@ -1,6 +1,14 @@
 <?php
 declare(strict_types=1);
 
+/*
+ * AlquilerExpress | RegistroAdministradorService
+ * Versión: 1.0.0.0
+ * Autor: Ing. Jennifer Amalia Solano Rodriguez
+ * Cuenta: 20241000883
+ * Función: Creación de cuentas administrativas.
+ */
+
 class RegistroAdministradorService
 {
     public function __construct(private readonly ClienteApi $api)

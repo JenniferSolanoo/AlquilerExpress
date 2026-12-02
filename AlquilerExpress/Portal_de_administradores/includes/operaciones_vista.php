@@ -1,6 +1,14 @@
 <?php
 declare(strict_types=1);
 
+/*
+ * AlquilerExpress | operaciones_vista
+ * Versión: 1.0.0.0
+ * Autor: Ing. Jennifer Amalia Solano Rodriguez
+ * Cuenta: 20241000883
+ * Función: Componentes comunes de las páginas de operaciones.
+ */
+
 // Elementos visuales compartidos por los módulos internos.
 function encabezadoMovil(string $seccion = 'Administración'): void
 {

@@ -1,3 +1,9 @@
+# AlquilerExpress | clientes
+# Versión: 1.0.0.0
+# Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
+# Cuenta: 20241000883
+# Función: Registro, consulta y actualización de clientes.
+
 
 import re
 from fastapi import APIRouter, HTTPException, Depends
@@ -22,6 +28,7 @@ def normalizar_documento(valor):
 
 # VERIFICAR QUE LOS DATOS NO PERTENEZCAN A OTRO CLIENTE
 
+# Evita repetir documentos o correos en distintas cuentas.
 def verificar_duplicados(
     clientes, correo, dni, licencia, pasaporte, pais,
     excluir_id=None

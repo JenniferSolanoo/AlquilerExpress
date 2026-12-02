@@ -1,3 +1,11 @@
+/*
+ * AlquilerExpress | recuperacion
+ * Versión: 1.0.0.0
+ * Autor: Ing. Jennifer Amalia Solano Rodriguez
+ * Cuenta: 20241000883
+ * Función: Diseño de recuperación de contraseña del cliente.
+ */
+
 /* Extiende el mismo diseño del inicio de sesión de clientes */
 .inicio:not(.crear-cuenta) h1 { font-size: clamp(31px, 2.6vw, 43px); margin-bottom: 30px; }
 .inicio:not(.crear-cuenta) h1::after { content: "Protegé el acceso a tu cuenta."; }

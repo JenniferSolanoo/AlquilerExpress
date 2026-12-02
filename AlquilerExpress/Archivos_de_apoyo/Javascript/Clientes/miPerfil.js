@@ -1,3 +1,9 @@
+// AlquilerExpress | miPerfil
+// Versión: 1.0.0.0
+// Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
+// Cuenta: 20241000883
+// Función: Consulta, edición y presentación de datos del cliente.
+
 
 /* ALQUILEREXPRESS - MI PERFIL */
 
@@ -33,11 +39,11 @@ document.addEventListener("DOMContentLoaded", () => {
         !nombreVisible || !correoVisible ||
         !avatar || campos.some(campo => !campo)
     ) {
-        console.error("Faltan elementos del perfil en el HTML.");
         return;
     }
 
     let temporizador;
+// Recupera la sesión antes de consultar los datos del perfil.
 
     let sesion = null;
 
@@ -46,7 +52,6 @@ document.addEventListener("DOMContentLoaded", () => {
             localStorage.getItem(claveSesion) || "null"
         );
     } catch (error) {
-        console.error("No se pudo recuperar la sesión.", error);
     }
 
     let datos = {
@@ -219,10 +224,6 @@ document.addEventListener("DOMContentLoaded", () => {
                 "Error al guardar: " + error.message
             );
 
-            console.error(
-                "No se pudo actualizar el perfil:",
-                error
-            );
 
         } finally {
 

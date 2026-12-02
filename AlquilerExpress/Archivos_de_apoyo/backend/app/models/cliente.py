@@ -1,3 +1,9 @@
+# AlquilerExpress | cliente
+# Versión: 1.0.0.0
+# Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
+# Cuenta: 20241000883
+# Función: Modelo de cliente y relación con los datos de persona y usuario.
+
 from app.models.persona import Persona
 from app.models.usuario import Usuario
 

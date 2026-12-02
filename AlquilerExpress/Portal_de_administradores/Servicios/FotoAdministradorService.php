@@ -1,6 +1,14 @@
 <?php
 declare(strict_types=1);
 
+/*
+ * AlquilerExpress | FotoAdministradorService
+ * Versión: 1.0.0.0
+ * Autor: Ing. Jennifer Amalia Solano Rodriguez
+ * Cuenta: 20241000883
+ * Función: Almacenamiento y consulta de fotografías administrativas.
+ */
+
 /** Fotos privadas asociadas al identificador del administrador.
  * Se guardan como datos base64 en archivos PHP que bloquean su acceso directo.
  * Solo foto_admin.php puede servir su contenido tras comprobar la sesión.
@@ -28,6 +36,7 @@ final class FotoAdministradorService
     {
         return $id > 0 && is_file($this->ruta($id));
     }
+    // Valida la imagen antes de conservarla para el perfil.
 
     public function guardar(int $id, array $archivo): void
     {

@@ -1,3 +1,9 @@
+// AlquilerExpress | admin-avatar
+// Versión: 1.0.0.0
+// Autor: Ing. Jennifer Amalia Solano Rodriguez
+// Cuenta: 20241000883
+// Función: Edición de la imagen de perfil del administrador.
+
 document.addEventListener('DOMContentLoaded', () => {
   const editor = document.getElementById('avatar-dialog');
   const openButton = document.getElementById('editar-foto');

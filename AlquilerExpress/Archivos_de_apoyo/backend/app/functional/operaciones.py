@@ -1,3 +1,9 @@
+# AlquilerExpress | operaciones
+# Versión: 1.0.0.0
+# Autor: Ing. Jennifer Amalia Solano Rodriguez
+# Cuenta: 20241000883
+# Función: Filtros de vehículos y cálculos de facturación con funciones reutilizables.
+
 from functools import reduce
 from typing import Callable, Iterable
 
@@ -7,6 +13,7 @@ def aplicar_filtro(predicado: Callable[[dict], bool], elementos: Iterable[dict])
     return list(filter(predicado, elementos))
 
 
+# Combina criterios de búsqueda sobre la colección de vehículos.
 def filtrar_vehiculos(
     vehiculos: list[dict],
     solo_disponibles: bool = False,
@@ -70,6 +77,7 @@ def sumar_importes(detalles_con_importe: list[dict]) -> float:
     return round(total, 2)
 
 
+# Consolida subtotal, impuesto y total a partir de los detalles.
 def calcular_totales_factura(detalles: list[dict], tasa_impuesto: float = 0.15) -> dict:
     """Función pura que devuelve detalles, subtotal, impuesto y total."""
     lineas = proyectar_detalles_con_importe(detalles)

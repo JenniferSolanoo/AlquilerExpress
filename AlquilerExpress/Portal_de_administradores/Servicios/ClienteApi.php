@@ -1,6 +1,14 @@
 <?php
 declare(strict_types=1);
 
+/*
+ * AlquilerExpress | ClienteApi
+ * Versión: 1.0.0.0
+ * Autor: Ing. Jennifer Amalia Solano Rodriguez
+ * Cuenta: 20241000883
+ * Función: Cliente HTTP del portal PHP para consumir la API REST.
+ */
+
 class ClienteApi
 {
     public function __construct(private readonly string $urlBase = API_URL)
@@ -55,6 +63,7 @@ class ClienteApi
         }
         return $this->solicitar($ruta, $metodo, $datos, ['X-Admin-Gestion-Token: ' . $token]);
     }
+    // Centraliza las solicitudes y el tratamiento de respuestas JSON.
 
     private function solicitar(string $ruta, string $metodo, ?array $datos = null, array $cabecerasExtra = []): array
     {

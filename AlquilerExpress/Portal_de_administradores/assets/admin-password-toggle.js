@@ -1,3 +1,9 @@
+// AlquilerExpress | admin-password-toggle
+// Versión: 1.0.0.0
+// Autor: Ing. Jennifer Amalia Solano Rodriguez
+// Cuenta: 20241000883
+// Función: Control para mostrar u ocultar contraseñas.
+
 /* AlquilerExpress - Mostrar u ocultar contraseñas (administración) */
 "use strict";
 

@@ -1,3 +1,9 @@
+// AlquilerExpress | admin-mobile-nav
+// Versión: 1.0.0.0
+// Autor: Ing. Jennifer Amalia Solano Rodriguez
+// Cuenta: 20241000883
+// Función: Apertura y cierre del menú de navegación móvil.
+
 /* Menú móvil accesible de AlquilerExpress. */
 (() => {
   const drawer = document.querySelector('.sidebar');

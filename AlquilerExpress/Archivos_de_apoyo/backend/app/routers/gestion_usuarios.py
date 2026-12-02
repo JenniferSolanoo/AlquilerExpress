@@ -1,3 +1,9 @@
+# AlquilerExpress | gestion_usuarios
+# Versión: 1.0.0.0
+# Autor: Ing. Jennifer Amalia Solano Rodriguez
+# Cuenta: 20241000883
+# Función: Gestión de cuentas mediante autorización administrativa.
+
 """CRUD administrativo para admins y clientes, protegido por clave independiente."""
 from __future__ import annotations
 

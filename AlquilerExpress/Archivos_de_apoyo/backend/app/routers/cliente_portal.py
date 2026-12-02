@@ -1,3 +1,9 @@
+# AlquilerExpress | cliente_portal
+# Versión: 1.0.0.0
+# Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
+# Cuenta: 20241000883
+# Función: Sesión del cliente, favoritos, reservas y pagos del portal.
+
 """Favoritos y reservas del portal de clientes, vinculados a la cuenta autenticada."""
 from __future__ import annotations
 
@@ -125,6 +131,7 @@ def _fecha(valor: str) -> datetime:
 
 
 @router.post("/iniciar-sesion")
+# Comprueba credenciales antes de emitir la sesión del cliente.
 def iniciar_sesion(datos: LoginRequest):
     resultado = autenticar(datos)
     if resultado.get("tipo") != "cliente":
@@ -205,6 +212,7 @@ def mis_reservas(cliente: dict = Depends(requerir_cliente)):
 
 
 @router.post("/reservas", status_code=201)
+# Registra una reserva vinculada a la cuenta autenticada.
 def reservar(datos: SolicitudReserva, cliente: dict = Depends(requerir_cliente)):
     inicio = _fecha(datos.fecha_inicio)
     fin = _fecha(datos.fecha_fin)

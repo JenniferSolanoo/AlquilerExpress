@@ -1,3 +1,9 @@
+// AlquilerExpress | vehiculo
+// Versión: 1.0.0.0
+// Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
+// Cuenta: 20241000883
+// Función: Modelo de vehículo y creación de tarjetas del catálogo.
+
 // Un vehículo y la tarjeta que se pinta en el portal
 function escapar(texto) {
     return String(texto == null ? "" : texto)

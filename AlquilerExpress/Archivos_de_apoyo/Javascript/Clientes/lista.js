@@ -1,3 +1,9 @@
+// AlquilerExpress | lista
+// Versión: 1.0.0.0
+// Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
+// Cuenta: 20241000883
+// Función: Consulta y representación del catálogo de vehículos.
+
 // Carga y dibuja la lista de vehículos disponibles
 class ListaVehiculos {
     constructor(api, almacenamiento, reserva, buscador) {
@@ -13,6 +19,7 @@ class ListaVehiculos {
     iniciar() {
         this.lista.addEventListener("click", evento => this.dentroDelClick(evento));
     }
+// Consulta el catálogo y actualiza los elementos visibles.
 
     async cargar() {
         this.vacio.hidden = true;

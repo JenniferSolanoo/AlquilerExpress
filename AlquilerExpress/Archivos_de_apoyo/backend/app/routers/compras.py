@@ -1,3 +1,9 @@
+# AlquilerExpress | compras
+# Versión: 1.0.0.0
+# Autor: Ing. Jennifer Amalia Solano Rodriguez
+# Cuenta: 20241000883
+# Función: Registro de compras y actualización del inventario.
+
 from datetime import datetime
 from fastapi import APIRouter, HTTPException
 from app.database.database import leer_registros, guardar_registros, siguiente_id

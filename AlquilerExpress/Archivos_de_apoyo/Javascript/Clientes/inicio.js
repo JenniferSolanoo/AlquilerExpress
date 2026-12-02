@@ -1,3 +1,9 @@
+// AlquilerExpress | inicio
+// Versión: 1.0.0.0
+// Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
+// Cuenta: 20241000883
+// Función: Envío del inicio de sesión del cliente.
+
 // Formulario de inicio de sesión
 class LoginForm {
     constructor() {

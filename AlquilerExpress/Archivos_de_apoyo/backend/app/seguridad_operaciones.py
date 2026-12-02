@@ -1,3 +1,9 @@
+# AlquilerExpress | seguridad_operaciones
+# Versión: 1.0.0.0
+# Autor: Ing. Jennifer Amalia Solano Rodriguez
+# Cuenta: 20241000883
+# Función: Validación de acceso a operaciones administrativas.
+
 """Autenticación de operaciones administrativas para Alquileres y Facturas."""
 from __future__ import annotations
 

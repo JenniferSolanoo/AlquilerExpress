@@ -1,3 +1,9 @@
+# AlquilerExpress | alquilerexpress_schema
+# Versión: 1.0.0.0
+# Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
+# Cuenta: 20241000883
+# Función: Esquemas de validación para solicitudes y respuestas de la API.
+
 from typing import Optional
 from pydantic import BaseModel, EmailStr, field_validator, Field
 

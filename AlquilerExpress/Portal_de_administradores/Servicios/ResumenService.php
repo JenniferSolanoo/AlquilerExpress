@@ -1,6 +1,14 @@
 <?php
 declare(strict_types=1);
 
+/*
+ * AlquilerExpress | ResumenService
+ * Versión: 1.0.0.0
+ * Autor: Ing. Jennifer Amalia Solano Rodriguez
+ * Cuenta: 20241000883
+ * Función: Obtención de indicadores para el panel de control.
+ */
+
 class ResumenService
 {
     public function __construct(private readonly ClienteApi $api, private readonly string $token = '')

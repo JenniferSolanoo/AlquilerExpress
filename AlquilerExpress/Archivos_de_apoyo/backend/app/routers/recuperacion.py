@@ -1,3 +1,9 @@
+# AlquilerExpress | recuperacion
+# Versión: 1.0.0.0
+# Autor: Ing. Jennifer Amalia Solano Rodriguez
+# Cuenta: 20241000883
+# Función: Solicitud y confirmación de recuperación de contraseñas.
+
 """Recuperación de contraseñas de clientes por Brevo, con enlaces de un solo uso.
 
 La clave API se mantiene en config_brevo.local.json, fuera del repositorio.
@@ -74,6 +80,7 @@ def _crear_enlace(config: dict, token: str) -> str:
                        urlencode([("token", token)]), ""))
 
 
+# Envía el enlace de recuperación al correo indicado.
 def _enviar_email(config: dict, destinatario: str, enlace: str) -> None:
     """Envía un correo transaccional mediante la API REST v3 de Brevo.
 
@@ -177,6 +184,7 @@ def solicitar(data: SolicitarRestablecimiento, request: Request):
 
 
 @router.post("/restablecer")
+# Valida el enlace de recuperación antes de actualizar la clave.
 def restablecer(data: ConfirmarRestablecimiento):
     if not data.contrasena_nueva.strip():
         raise HTTPException(status_code=400, detail="La contraseña no puede estar vacía")

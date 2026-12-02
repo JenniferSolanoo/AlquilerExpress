@@ -1,3 +1,9 @@
+# AlquilerExpress | usuarios
+# Versión: 1.0.0.0
+# Autor: Ing. Jennifer Amalia Solano Rodriguez
+# Cuenta: 20241000883
+# Función: Administración de usuarios y datos de acceso.
+
 from fastapi import APIRouter, HTTPException, Depends
 from app.database.database import guardar_registros, leer_registros, siguiente_id
 from app.models.usuario import Usuario

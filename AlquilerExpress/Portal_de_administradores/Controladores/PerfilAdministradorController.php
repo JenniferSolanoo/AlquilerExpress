@@ -1,6 +1,14 @@
 <?php
 declare(strict_types=1);
 
+/*
+ * AlquilerExpress | PerfilAdministradorController
+ * Versión: 1.0.0.0
+ * Autor: Ing. Jennifer Amalia Solano Rodriguez
+ * Cuenta: 20241000883
+ * Función: Validación y guardado de datos del perfil administrativo.
+ */
+
 class PerfilAdministradorController
 {
     public function __construct(

@@ -1,3 +1,9 @@
+# AlquilerExpress | vehiculos
+# Versión: 1.0.0.0
+# Autor: Ing. Jennifer Amalia Solano Rodriguez
+# Cuenta: 20241000883
+# Función: Inventario de vehículos y consulta de disponibilidad.
+
 from fastapi import APIRouter, HTTPException
 from fastapi.responses import FileResponse
 from pathlib import Path
@@ -24,6 +30,7 @@ def _comprobar_placa(vehiculos: list[dict], placa: str, excluir_id: int | None =
         raise HTTPException(status_code=409, detail="Ya hay un vehículo registrado con esa placa")
 
 
+# Obtiene los vehículos asociados a alquileres que siguen activos.
 def _alquilados_activos() -> set[int]:
     return {int(a["vehiculo_id"]) for a in leer_registros("alquileres")
             if a.get("estado") == "activo" and a.get("vehiculo_id") is not None}

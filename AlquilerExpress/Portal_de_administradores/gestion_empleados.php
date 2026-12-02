@@ -1,5 +1,13 @@
 <?php
 declare(strict_types=1);
+/*
+ * AlquilerExpress | gestion_empleados
+ * Versión: 1.0.0.0
+ * Autor: Ing. Jennifer Amalia Solano Rodriguez
+ * Cuenta: 20241000883
+ * Función: Pantalla de administración de empleados.
+ */
+
 require_once __DIR__ . '/includes/comun.php';
 $sesion = new SesionAdministrador();
 $sesion->exigirAdministrador();

@@ -1,3 +1,9 @@
+# AlquilerExpress | auth
+# Versión: 1.0.0.0
+# Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
+# Cuenta: 20241000883
+# Función: Inicio de sesión y emisión de credenciales administrativas.
+
 from fastapi import APIRouter, HTTPException
 from app.seguridad_operaciones import emitir_token
 from app.database.database import leer_registros

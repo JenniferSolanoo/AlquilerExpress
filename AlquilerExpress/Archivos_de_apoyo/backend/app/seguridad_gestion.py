@@ -1,3 +1,9 @@
+# AlquilerExpress | seguridad_gestion
+# Versión: 1.0.0.0
+# Autor: Ing. Jennifer Amalia Solano Rodriguez
+# Cuenta: 20241000883
+# Función: Control de autorización del módulo de gestión de usuarios.
+
 """Autorización temporal independiente para el CRUD administrativo local.
 
 Es una capa para la demostración universitaria, no un sistema IAM de producción.

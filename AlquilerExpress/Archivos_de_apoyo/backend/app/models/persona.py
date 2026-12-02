@@ -1,3 +1,9 @@
+# AlquilerExpress | persona
+# Versión: 1.0.0.0
+# Autor: Ing. Jennifer Amalia Solano Rodriguez
+# Cuenta: 20241000883
+# Función: Atributos comunes para los modelos de personas.
+
 class Persona:
     def __init__(self, id: int, nombre: str, correo: str, activo: bool = True):
         self._id = id

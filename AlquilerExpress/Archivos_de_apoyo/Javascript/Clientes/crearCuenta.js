@@ -1,3 +1,9 @@
+// AlquilerExpress | crearCuenta
+// Versión: 1.0.0.0
+// Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
+// Cuenta: 20241000883
+// Función: Formulario de registro y validación de los datos del cliente.
+
 
 document.addEventListener("DOMContentLoaded", function () {
 

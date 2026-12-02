@@ -1,3 +1,9 @@
+// AlquilerExpress | contrasena_inicio_logo
+// Versión: 1.0.0.0
+// Autor: Ing. Jennifer Amalia Solano Rodriguez
+// Cuenta: 20241000883
+// Función: Controles de visibilidad de contraseña del inicio de sesión.
+
 
 document.addEventListener("DOMContentLoaded", function() {
 

@@ -1,3 +1,9 @@
+# AlquilerExpress | seguridad_cliente
+# Versión: 1.0.0.0
+# Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
+# Cuenta: 20241000883
+# Función: Creación y validación de sesiones de clientes.
+
 """Sesiones firmadas y limitadas a clientes, sin dependencias externas."""
 from __future__ import annotations
 
@@ -47,6 +53,7 @@ def emitir_token_cliente(cliente: dict) -> str:
     return cuerpo + "." + firma
 
 
+# Exige una sesión válida para los datos privados del cliente.
 def requerir_cliente(authorization: str | None = Header(None)) -> dict:
     if not authorization or not authorization.startswith("Bearer "):
         raise HTTPException(status_code=401, detail="Iniciá sesión como cliente")

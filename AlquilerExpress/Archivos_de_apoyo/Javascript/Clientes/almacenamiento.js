@@ -1,3 +1,9 @@
+// AlquilerExpress | almacenamiento
+// Versión: 1.0.0.0
+// Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
+// Cuenta: 20241000883
+// Función: Manejo local de sesión, favoritos y datos de reserva.
+
 // Lo que se guarda en el navegador: sesión, favoritos y reservas
 class Almacenamiento {
     constructor() {

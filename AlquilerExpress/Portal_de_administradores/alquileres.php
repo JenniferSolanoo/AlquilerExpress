@@ -1,5 +1,13 @@
 <?php
 declare(strict_types=1);
+/*
+ * AlquilerExpress | alquileres
+ * Versión: 1.0.0.0
+ * Autor: Ing. Jennifer Amalia Solano Rodriguez
+ * Cuenta: 20241000883
+ * Función: Vista y operaciones del módulo de alquileres.
+ */
+
 require_once __DIR__ . '/includes/comun.php';
 require_once __DIR__ . '/includes/operaciones_vista.php';
 

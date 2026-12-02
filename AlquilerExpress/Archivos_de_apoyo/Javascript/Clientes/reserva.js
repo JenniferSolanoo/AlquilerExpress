@@ -1,3 +1,9 @@
+// AlquilerExpress | reserva
+// Versión: 1.0.0.0
+// Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
+// Cuenta: 20241000883
+// Función: Cálculo estimado y confirmación de reservas desde el catálogo.
+
 // Modal de detalle: costo estimado y confirmación de la reserva
 class Reserva {
     constructor(api, almacenamiento) {
@@ -91,6 +97,7 @@ class Reserva {
             caja.textContent = "No se pudo calcular el total: " + error.message;
         }
     }
+// Solicita la reserva al servidor y comunica el resultado.
 
     async confirmar() {
         const sesion = this.datos.sesion();

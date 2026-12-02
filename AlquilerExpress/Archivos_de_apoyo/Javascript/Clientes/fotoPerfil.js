@@ -1,3 +1,9 @@
+// AlquilerExpress | fotoPerfil
+// Versión: 1.0.0.0
+// Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
+// Cuenta: 20241000883
+// Función: Selección, vista previa y almacenamiento local de la foto del cliente.
+
 
 /* ALQUILEREXPRESS - FOTO DE PERFIL */
 
@@ -6,11 +12,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const avatar = document.getElementById("avatarIniciales");
     const boton = document.getElementById("cambiarFoto");
     const selector = document.getElementById("fotoPerfil");
+// La imagen se conserva en el almacenamiento local del navegador.
 
     const clave = "alquilerexpress_foto_perfil";
 
     if (!avatar || !boton || !selector) {
-        console.error("Faltan elementos para cambiar la foto.");
         return;
     }
 
@@ -29,7 +35,6 @@ document.addEventListener("DOMContentLoaded", () => {
         }
 
     } catch (error) {
-        console.warn("No se pudo recuperar la foto.");
     }
 
     // Abrir selector de fotografías

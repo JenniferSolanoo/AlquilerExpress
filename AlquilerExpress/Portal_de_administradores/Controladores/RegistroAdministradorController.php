@@ -1,6 +1,14 @@
 <?php
 declare(strict_types=1);
 
+/*
+ * AlquilerExpress | RegistroAdministradorController
+ * Versión: 1.0.0.0
+ * Autor: Ing. Jennifer Amalia Solano Rodriguez
+ * Cuenta: 20241000883
+ * Función: Procesamiento del registro de administradores.
+ */
+
 class RegistroAdministradorController
 {
     public function __construct(

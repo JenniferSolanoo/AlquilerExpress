@@ -1,3 +1,9 @@
+// AlquilerExpress | portal
+// Versión: 1.0.0.0
+// Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
+// Cuenta: 20241000883
+// Función: Coordinación del buscador, catálogo y módulo de reserva.
+
 // Arma el portal: une buscador, lista y reserva
 class Portal {
     constructor() {

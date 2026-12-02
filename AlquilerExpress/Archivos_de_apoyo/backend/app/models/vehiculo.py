@@ -1,3 +1,9 @@
+# AlquilerExpress | vehiculo
+# Versión: 1.0.0.0
+# Autor: Ing. Jennifer Amalia Solano Rodriguez
+# Cuenta: 20241000883
+# Función: Modelo de vehículo y validación de sus propiedades.
+
 import re
 
 

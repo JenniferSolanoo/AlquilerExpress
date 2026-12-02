@@ -1,3 +1,9 @@
+// AlquilerExpress | api
+// Versión: 1.0.0.0
+// Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
+// Cuenta: 20241000883
+// Función: Comunicación HTTP del portal de clientes con FastAPI.
+
 // Cliente HTTP compartido entre las páginas del portal de clientes.
 class Api {
     constructor(base) {
