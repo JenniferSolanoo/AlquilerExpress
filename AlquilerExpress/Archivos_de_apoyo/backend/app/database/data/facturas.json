@@ -21,5 +21,51 @@
     "impuesto": 702.9,
     "total": 5388.9,
     "estado_pago": "pendiente"
+  },
+  {
+    "id": 2,
+    "numero": "FAC-00002",
+    "fecha": "2026-12-01 18:02:18",
+    "alquiler_id": 2,
+    "cliente": {
+      "id": 1,
+      "nombre": "Jennifer Amalia",
+      "correo": "solanojennifer311@gmail.com"
+    },
+    "detalle": [
+      {
+        "concepto": "Alquiler Chistosos Muñeca (2 días)",
+        "cantidad": 2,
+        "precio_unitario": 200.0,
+        "importe": 400.0
+      }
+    ],
+    "subtotal": 400.0,
+    "impuesto": 60.0,
+    "total": 460.0,
+    "estado_pago": "pendiente"
+  },
+  {
+    "id": 3,
+    "numero": "FAC-00003",
+    "fecha": "2026-12-01 18:03:40",
+    "alquiler_id": 3,
+    "cliente": {
+      "id": 2,
+      "nombre": "Miguel",
+      "correo": "miguelchinchilla123@gmail.com"
+    },
+    "detalle": [
+      {
+        "concepto": "Alquiler Chistosos Brainrot (2 días)",
+        "cantidad": 2,
+        "precio_unitario": 6767.0,
+        "importe": 13534.0
+      }
+    ],
+    "subtotal": 13534.0,
+    "impuesto": 2030.1,
+    "total": 15564.1,
+    "estado_pago": "pendiente"
   }
 ]

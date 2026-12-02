@@ -8,5 +8,25 @@
     "fecha_fin": "2026-12-04T12:00",
     "estado": "activo",
     "total": 5388.9
+  },
+  {
+    "id": 2,
+    "cliente_id": 1,
+    "vehiculo_id": 2,
+    "dias": 2,
+    "fecha_inicio": "2026-12-02T12:00",
+    "fecha_fin": "2026-12-04T12:00",
+    "estado": "activo",
+    "total": 460.0
+  },
+  {
+    "id": 3,
+    "cliente_id": 2,
+    "vehiculo_id": 1,
+    "dias": 2,
+    "fecha_inicio": "2026-12-02T12:00",
+    "fecha_fin": "2026-12-04T12:00",
+    "estado": "activo",
+    "total": 15564.1
   }
 ]
