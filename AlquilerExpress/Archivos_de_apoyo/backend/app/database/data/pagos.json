@@ -1,1 +1,24 @@
-[]
+[
+  {
+    "id": 1,
+    "factura_id": 3,
+    "monto": 460.0,
+    "metodo": "tarjeta_simulada",
+    "estado": "pagado_simulado",
+    "fecha": "2026-12-02 01:55:19",
+    "registrado_por": 1,
+    "rol_registro": "cliente",
+    "referencia": "280d4185-be8a-4624-aa18-cea929d5de49"
+  },
+  {
+    "id": 2,
+    "factura_id": 4,
+    "monto": 1311.0,
+    "metodo": "efectivo_simulado",
+    "estado": "pagado_simulado",
+    "fecha": "2026-12-02 01:55:32",
+    "registrado_por": 1,
+    "rol_registro": "cliente",
+    "referencia": "4cd09340-dda5-486f-bf5b-758e9ed851bf"
+  }
+]

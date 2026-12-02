@@ -109,29 +109,22 @@ class Reserva {
 
         try {
             const respuesta = await this.api.reservar({
-                cliente_id: this.datos.clienteId(),
                 vehiculo_id: this.vehiculo.id,
-                dias: this.criterios.dias,
                 fecha_inicio: this.criterios.fechaRecogida + "T" + this.criterios.horaRecogida,
                 fecha_fin: this.criterios.fechaDevolucion + "T" + this.criterios.horaDevolucion,
                 ubicacion_recogida: this.criterios.recogida,
                 edad_conductor: this.criterios.edadConductor
             });
 
-            this.datos.guardarReserva({
-                id: respuesta.alquiler.id,
-                vehiculo: this.vehiculo.nombre,
-                total: respuesta.alquiler.total,
-                factura: respuesta.factura.numero
-            });
-
-            mensaje.textContent = "Reserva confirmada. Factura: " + respuesta.factura.numero;
+            mensaje.innerHTML = `Reserva confirmada. Factura: ${escapar(respuesta.factura.numero)}. ` +
+                '<a href="misReservas.html">Ver mis reservas</a>';
             mensaje.classList.add("exito");
-            boton.textContent = "Listo";
+            boton.disabled = false;
+            boton.textContent = "Pagar (simulado)";
             boton.onclick = () => {
-                this.cerrar();
-                window.dispatchEvent(new Event("reservaConfirmada"));
+                window.location.href = "misReservas.html?pagar=" + Number(respuesta.alquiler.id);
             };
+            window.dispatchEvent(new Event("reservaConfirmada"));
         } catch (error) {
             mensaje.textContent = error.message;
             boton.disabled = false;

@@ -2,7 +2,7 @@
 class Almacenamiento {
     constructor() {
         this.sesionKey = "alquilerexpress_sesion";
-        this.favoritosKey = "alquilerexpress_favoritos";
+        this.favoritosKey = "alquilerexpress_favoritos_cliente_";
         this.reservasKey = "alquilerexpress_reservas";
         this.perfilKey = "alquilerExpressPerfilDemo";
     }
@@ -23,7 +23,8 @@ class Almacenamiento {
     iniciarSesion(respuesta) {
         this.guardar(this.sesionKey, {
             tipo: respuesta.tipo,
-            datos: respuesta.datos
+            datos: respuesta.datos,
+            token_cliente: respuesta.token_cliente || null
         });
     }
 
@@ -49,26 +50,20 @@ class Almacenamiento {
         localStorage.removeItem(this.sesionKey);
     }
 
+    claveFavoritos() {
+        return this.favoritosKey + String(this.clienteId() ?? "sin_sesion");
+    }
+
     favoritos() {
-        return this.leer(this.favoritosKey, []);
+        return this.leer(this.claveFavoritos(), []);
     }
 
     esFavorito(id) {
         return this.favoritos().includes(Number(id));
     }
 
-    alternarFavorito(id) {
-        const lista = this.favoritos();
-        const posicion = lista.indexOf(Number(id));
-
-        if (posicion === -1) {
-            lista.push(Number(id));
-        } else {
-            lista.splice(posicion, 1);
-        }
-
-        this.guardar(this.favoritosKey, lista);
-        return posicion === -1;
+    establecerFavoritos(ids) {
+        this.guardar(this.claveFavoritos(), [...new Set(ids.map(Number))]);
     }
 
     guardarReserva(reserva) {

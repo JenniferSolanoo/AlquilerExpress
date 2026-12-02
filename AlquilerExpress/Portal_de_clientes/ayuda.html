@@ -1,4 +1,16 @@
+
 <!DOCTYPE html>
+<!--
+    Proyecto: AlquilerExpress
+    Versión: 1.0.0.0
+    Autor: Ing. Jennifer Amalia Solano Rodriguez
+    Cuenta: 20241000883
+
+    Descripción:
+    Centro de ayuda del portal de clientes.
+    Contiene preguntas frecuentes, información del servicio
+    y medios de contacto para los usuarios.
+-->
 <html lang="es">
 <head>
     <meta charset="UTF-8">
@@ -10,13 +22,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Reutilizamos la estructura del portal de clientes -->
+    <!-- Estilos generales del portal y del Centro de ayuda -->
     <link rel="stylesheet" href="../Archivos_de_apoyo/Clientes/portalClientes.css">
     <link rel="stylesheet" href="../Archivos_de_apoyo/Clientes/ayuda.css">
 </head>
 <body>
 
-    <!-- Iconos integrados: no requieren JavaScript ni bibliotecas externas -->
+    <!-- Iconos utilizados en la navegación y las secciones de ayuda -->
     <svg class="ayuda-iconos" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
         <symbol id="ae-home" viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></symbol>
         <symbol id="ae-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="7"/><path d="m16 16 5 5"/></symbol>
@@ -35,7 +47,7 @@
         <symbol id="ae-check" viewBox="0 0 24 24"><path d="m5 12 4.5 4.5L19 7"/></symbol>
     </svg>
 
-    <!-- Encabezado compartido con el portal -->
+    <!-- Encabezado con accesos a las secciones del cliente -->
     <header class="encabezado">
         <div class="encabezado-izquierda">
             <a href="portalClientes.html" class="marca" aria-label="AlquilerExpress, volver al inicio">
@@ -50,7 +62,7 @@
         </nav>
     </header>
 
-    <!-- Menú lateral -->
+    <!-- Menú de navegación lateral -->
     <aside class="menu-lateral">
         <nav aria-label="Menú principal">
             <a href="portalClientes.html" class="menu-opcion"><svg class="icono"><use href="#ae-home"/></svg><span>Inicio</span></a>
@@ -66,6 +78,7 @@
         </div>
     </aside>
 
+    <!-- Información principal del Centro de ayuda -->
     <main class="contenido-principal">
         <div class="ayuda-contenido">
             <nav class="ayuda-migas" aria-label="Ruta de navegación">
@@ -74,7 +87,7 @@
                 <span aria-current="page">Centro de ayuda</span>
             </nav>
 
-            <!-- Portada y contacto: una sola sección principal -->
+            <!-- Presentación del servicio y datos de contacto -->
             <section class="ayuda-hero" aria-labelledby="ayuda-titulo">
                 <div class="ayuda-hero-texto">
                     <span class="ayuda-sobrelinea"><span class="ayuda-punto"></span> CENTRO DE ASISTENCIA</span>
@@ -86,6 +99,7 @@
                     </div>
                 </div>
 
+                <!-- Contacto directo mediante WhatsApp y teléfono -->
                 <div class="ayuda-contacto" aria-labelledby="ayuda-contacto-titulo">
                     <div class="ayuda-contacto-superior">
                         <span class="ayuda-contacto-icono"><svg class="icono"><use href="#ae-chat"/></svg></span>
@@ -104,7 +118,7 @@
                 </div>
             </section>
 
-            <!-- Respuestas útiles -->
+            <!-- Preguntas frecuentes sobre alquileres y cuentas -->
             <section class="ayuda-faq" aria-labelledby="ayuda-faq-titulo">
                 <div class="ayuda-faq-intro">
                     <span class="ayuda-sobrelinea">DUDAS MÁS COMUNES</span>
@@ -141,12 +155,14 @@
                 </div>
             </section>
 
+            <!-- Enlace de contacto para consultas adicionales -->
             <div class="ayuda-nota">
                 <svg class="icono"><use href="#ae-help"/></svg>
                 <span>¿No encontraste lo que buscabas? <a href="https://wa.me/50487687158" target="_blank" rel="noopener noreferrer">Contactá a nuestro equipo</a> y te ayudaremos.</span>
             </div>
         </div>
 
+        <!-- Pie de página con enlaces informativos -->
         <footer class="pie-pagina">
             <div class="pie-marca">
                 <h3>AlquilerExpress</h3>
@@ -160,7 +176,8 @@
             <p>&copy; 2026 AlquilerExpress. Todos los derechos reservados.</p>
         </footer>
     </main>
-    <!-- Alky: asistente virtual de AlquilerExpress (Botpress Viber Webchat) -->
+
+    <!-- Configuración del asistente virtual de atención -->
     <link rel="stylesheet" href="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.css" />
     <script src="https://vdk-viber-runtime-prod.bot.botpress.host/edge/webchat.js"></script>
     <script>
@@ -170,7 +187,7 @@
           VdkEdgeWebchat.mount({ ...webchat, mode: "bubble", baseUrl: "https://vdk-viber-runtime-prod.bot.botpress.host", botId: "e3eec3e7-a5be-4dea-9cd2-118bd479c225" })
         )
     </script>
-    <!-- Fin de la integración de Alky -->
+    <!-- Fin de la configuración del asistente virtual -->
 
 
 </body>

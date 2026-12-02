@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis reservas | AlquilerExpress</title>
+  <script>window.ALQUILEREXPRESS_API_URL = "http://127.0.0.1:8000";</script>
+  <script src="../Archivos_de_apoyo/Javascript/Clientes/api.js" defer></script>
+  <script src="../Archivos_de_apoyo/Javascript/Clientes/almacenamiento.js" defer></script>
+  <script src="../Archivos_de_apoyo/Javascript/Clientes/vehiculo.js" defer></script>
+  <script src="../Archivos_de_apoyo/Javascript/Clientes/paginasCliente.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../Archivos_de_apoyo/Clientes/portalClientes.css">
+  <link rel="stylesheet" href="../Archivos_de_apoyo/Clientes/clienteSecciones.css">
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body data-seccion="reservas">
+<header class="encabezado">
+
+        <div class="encabezado-izquierda">
+
+            <button type="button" class="boton-menu" aria-label="Abrir menú">
+                <i data-lucide="menu"></i>
+            </button>
+
+            <a href="portalClientes.html" class="marca">
+                <img
+                    src="../Archivos_de_apoyo/Imagenes/Logos/AlquilerExpress_Logotipo.png"
+                    alt="Logo AlquilerExpress"
+                    class="logo">
+            </a>
+
+        </div>
+
+        <nav class="encabezado-derecha" aria-label="Opciones del cliente">
+
+            <a href="favoritos.html" class="boton-favoritos">
+                <i data-lucide="heart"></i>
+                <span>Favoritos</span>
+            </a>
+
+            <a href="misReservas.html" class="boton-reservas" aria-current="page">
+                <i data-lucide="calendar-check"></i>
+                <span>Mis reservas</span>
+            </a>
+
+            <a href="miPerfil.html" class="boton-perfil">
+                <i data-lucide="user-round"></i>
+                <span>Mi perfil</span>
+            </a>
+
+        </nav>
+
+    </header>
+<aside class="menu-lateral">
+
+        <nav aria-label="Menú principal">
+
+            <a href="portalClientes.html" class="menu-opcion">
+                <i data-lucide="house"></i>
+                <span>Inicio</span>
+            </a>
+
+            <a href="portalClientes.html#buscar-autos" class="menu-opcion">
+                <i data-lucide="search"></i>
+                <span>Buscar vehículos</span>
+            </a>
+
+            <a href="portalClientes.html#vehiculos" class="menu-opcion">
+                <i data-lucide="car-front"></i>
+                <span>Vehículos disponibles</span>
+            </a>
+
+            <a href="misReservas.html" class="menu-opcion activo" aria-current="page">
+                <i data-lucide="calendar-days"></i>
+                <span>Mis reservas</span>
+            </a>
+
+            <a href="favoritos.html" class="menu-opcion">
+                <i data-lucide="heart"></i>
+                <span>Favoritos</span>
+            </a>
+
+            <a href="miPerfil.html" class="menu-opcion">
+                <i data-lucide="user-round"></i>
+                <span>Mi perfil</span>
+            </a>
+
+        </nav>
+
+        <div class="menu-inferior">
+
+            <a href="ayuda.html" class="menu-opcion">
+                <i data-lucide="circle-help"></i>
+                <span>Ayuda</span>
+            </a>
+
+            <a href="inicio.html" class="menu-opcion">
+                <i data-lucide="log-out"></i>
+                <span>Cerrar sesión</span>
+            </a>
+
+        </div>
+
+    </aside>
+<main class="contenido-principal">
+  <section class="cliente-seccion">
+    <div class="cliente-pagina-cabecera">
+      <p class="seccion-etiqueta">TU ESPACIO</p>
+      <h1>Mis reservas</h1>
+      <p>Consultá tus reservas, fechas, estados y facturas asociadas.</p>
+    </div>
+    <p class="cliente-notificacion" id="mensajeCliente" role="status" hidden></p>
+    <div id="contenidoCliente" aria-live="polite"></div>
+  </section>
+<footer class="pie-pagina">
+
+            <div class="pie-marca">
+
+                <h3>AlquilerExpress</h3>
+
+                <p>Tu camino, nuestra prioridad.</p>
+
+            </div>
+
+            <nav class="pie-enlaces" aria-label="Enlaces informativos">
+
+                <a href="terminosPrivacidad.html">
+                    Términos y condiciones
+                </a>
+
+                <a href="terminosPrivacidad.html">
+                    Política de privacidad
+                </a>
+
+                <a href="ayuda.html">
+                    Centro de ayuda
+                </a>
+
+            </nav>
+
+            <p>
+                &copy; 2026 AlquilerExpress.
+                Todos los derechos reservados.
+            </p>
+
+        </footer>
+</main>
+</body>
+</html>

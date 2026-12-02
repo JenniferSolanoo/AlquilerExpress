@@ -5,3 +5,7 @@ Archivos_de_apoyo/backend/config_brevo.local.json
 Archivos_de_apoyo/backend/config_correo.local.json
 Archivos_de_apoyo/backend/app/database/data/recuperaciones.json
 **/config_gestion.local.json
+
+# Archivos privados del portal de clientes
+Archivos_de_apoyo/backend/config_portal_cliente.local.json
+Archivos_de_apoyo/backend/app/database/data/favoritos_clientes.json

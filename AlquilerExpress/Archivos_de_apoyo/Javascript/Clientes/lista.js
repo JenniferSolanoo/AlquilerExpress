@@ -26,7 +26,12 @@ class ListaVehiculos {
                 .filter(item => item.disponible !== false)
                 .map(item => new Vehiculo(item));
 
+            if (this.datos.sesion()?.tipo === "cliente") {
+                const favoritos = await this.api.favoritos();
+                this.datos.establecerFavoritos(favoritos.ids);
+            }
             this.pintar();
+            this.abrirVehiculoSolicitado();
         } catch (error) {
             this.lista.innerHTML = '<p class="cargando">' + escapar(error.message) + '</p>';
         }
@@ -69,15 +74,38 @@ class ListaVehiculos {
         }
     }
 
-    cambiarFavorito(boton) {
+    async cambiarFavorito(boton) {
+        if (this.datos.sesion()?.tipo !== "cliente") {
+            window.location.href = "inicio.html";
+            return;
+        }
         const id = Number(boton.dataset.favorito);
-        const activo = this.datos.alternarFavorito(id);
+        const activo = !this.datos.esFavorito(id);
+        boton.disabled = true;
+        try {
+            const respuesta = activo
+                ? await this.api.agregarFavorito(id)
+                : await this.api.quitarFavorito(id);
+            this.datos.establecerFavoritos(respuesta.ids);
+            boton.classList.toggle("activo", activo);
+            boton.setAttribute("aria-pressed", String(activo));
+            boton.setAttribute("aria-label", activo ? "Quitar de favoritos" : "Agregar a favoritos");
+            window.dispatchEvent(new Event("favoritosActualizados"));
+        } catch (error) {
+            alert(error.message);
+        } finally {
+            boton.disabled = false;
+        }
+    }
 
-        boton.classList.toggle("activo", activo);
-        boton.setAttribute("aria-pressed", String(activo));
-        boton.setAttribute("aria-label", activo ? "Quitar de favoritos" : "Agregar a favoritos");
-        boton.innerHTML = '<i data-lucide="heart"></i>';
-
-        if (window.lucide) window.lucide.createIcons();
+    abrirVehiculoSolicitado() {
+        const parametros = new URLSearchParams(window.location.search);
+        const id = Number(parametros.get("vehiculo"));
+        if (!id || !this.buscador.validar()) return;
+        const vehiculo = this.vehiculos.find(v => Number(v.id) === id);
+        if (vehiculo) {
+            this.reserva.abrir(vehiculo, this.buscador.leer());
+            window.history.replaceState(null, "", "portalClientes.html#vehiculos");
+        }
     }
 }

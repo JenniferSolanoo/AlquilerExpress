@@ -37,8 +37,15 @@ class Vehiculo {
         return Vehiculo.imagenPorDefecto();
     }
 
-    tarjeta(favorito) {
+    tarjeta(favorito, modo = "catalogo") {
         const id = Number(this.id);
+        const disponible = this.disponible !== false &&
+            !["alquilado", "fuera_servicio"].includes(this.estado);
+        const boton = modo === "favoritos"
+            ? (disponible
+                ? `<a href="portalClientes.html?vehiculo=${id}#vehiculos" class="boton-detalles">Ver y reservar</a>`
+                : `<span class="estado-no-disponible">No disponible</span>`)
+            : `<button type="button" class="boton-detalles" data-detalles="${id}">Ver detalles</button>`;
 
         return `
         <article class="tarjeta-vehiculo" data-vehiculo="${id}">
@@ -57,14 +64,14 @@ class Vehiculo {
                 <div class="caracteristicas-vehiculo">
                     <span><i data-lucide="calendar-days"></i> ${escapar(this.anio || "-")}</span>
                     <span><i data-lucide="users-round"></i> ${Number.isInteger(Number(this.capacidad_personas)) && Number(this.capacidad_personas) >= 2 ? escapar(this.capacidad_personas) + " personas" : "Capacidad por confirmar"}</span>
-                    <span><i data-lucide="check-circle-2"></i> Disponible</span>
+                    <span><i data-lucide="check-circle-2"></i> ${disponible ? "Disponible" : "No disponible"}</span>
                 </div>
                 <div class="vehiculo-inferior">
                     <div class="precio-vehiculo">
                         <span>Precio por día</span>
                         <strong>${this.precio}</strong>
                     </div>
-                    <button type="button" class="boton-detalles" data-detalles="${id}">Ver detalles</button>
+                    ${boton}
                 </div>
             </div>
         </article>`;

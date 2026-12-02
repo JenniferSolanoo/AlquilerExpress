@@ -44,7 +44,10 @@ class LoginForm {
                 window.location.href = "portalClientes.html";
             }, 700);
         } catch (error) {
-            this.avisar(error.message, true);
+            const mensaje = error.message === "Not Found"
+                ? "Falta activar el módulo de clientes en FastAPI. Ejecutá CORREGIR_LOGIN_CLIENTES.py y reiniciá el backend."
+                : error.message;
+            this.avisar(mensaje, true);
             this.boton.disabled = false;
         }
     }

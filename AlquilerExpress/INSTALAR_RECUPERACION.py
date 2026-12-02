@@ -1,35 +1,44 @@
-#!/usr/bin/env python3
-"""Instala el módulo de recuperación de AlquilerExpress SIN sobrescribir restricciones existentes.
 
-Copiar el contenido del ZIP en la raíz de AlquilerExpress y ejecutar:
-    python INSTALAR_RECUPERACION.py
 """
+Proyecto: AlquilerExpress
+Versión: 1.0.0.0
+Autor: Ing. Jennifer Amalia Solano Rodriguez
+Cuenta: 20241000883
+
+Descripción:
+Instala el módulo de recuperación de contraseñas mediante
+correo electrónico, integrando sus rutas, modelos, formularios
+y configuraciones con los archivos existentes del sistema.
+"""
+
 from pathlib import Path
 from shutil import copy2
 import re
 import sys
 
+
 ROOT = Path(__file__).resolve().parent
 
-# Todas estas entradas son ARCHIVOS NUEVOS distribuidos junto al instalador.
+# Archivos necesarios para la recuperación de contraseñas.
 NEW_FILES = [
-    'Portal_de_clientes/recuperarContrasena.html',
-    'Portal_de_clientes/restablecerContrasena.html',
-    'Archivos_de_apoyo/Clientes/recuperacion.css',
-    'Archivos_de_apoyo/Javascript/Clientes/recuperacion.js',
-    'Archivos_de_apoyo/backend/app/routers/recuperacion.py',
-    'Archivos_de_apoyo/backend/config_brevo.ejemplo.json',
+    "Portal_de_clientes/recuperarContrasena.html",
+    "Portal_de_clientes/restablecerContrasena.html",
+    "Archivos_de_apoyo/Clientes/recuperacion.css",
+    "Archivos_de_apoyo/Javascript/Clientes/recuperacion.js",
+    "Archivos_de_apoyo/backend/app/routers/recuperacion.py",
+    "Archivos_de_apoyo/backend/config_brevo.ejemplo.json",
 ]
 
-REL_SCHEMA = 'Archivos_de_apoyo/backend/app/schemas/alquilerexpress_schema.py'
-REL_MODEL = 'Archivos_de_apoyo/backend/app/models/cliente.py'
-REL_MAIN = 'Archivos_de_apoyo/backend/app/main.py'
-REL_API = 'Archivos_de_apoyo/Javascript/Clientes/api.js'
-REL_LOGIN = 'Portal_de_clientes/inicio.html'
-REL_CSS = 'Archivos_de_apoyo/Clientes/inicio.css'
-REL_GIT = '.gitignore'
+REL_SCHEMA = "Archivos_de_apoyo/backend/app/schemas/alquilerexpress_schema.py"
+REL_MODEL = "Archivos_de_apoyo/backend/app/models/cliente.py"
+REL_MAIN = "Archivos_de_apoyo/backend/app/main.py"
+REL_API = "Archivos_de_apoyo/Javascript/Clientes/api.js"
+REL_LOGIN = "Portal_de_clientes/inicio.html"
+REL_CSS = "Archivos_de_apoyo/Clientes/inicio.css"
+REL_GIT = ".gitignore"
 
-SCHEMA_BLOCK = '''class SolicitarRestablecimiento(BaseModel):
+
+SCHEMA_BLOCK = """class SolicitarRestablecimiento(BaseModel):
     correo: EmailStr
 
 
@@ -38,8 +47,9 @@ class ConfirmarRestablecimiento(BaseModel):
     contrasena_nueva: str = Field(min_length=8, max_length=128)
 
 
-'''
-API_BLOCK = '''    solicitarRecuperacion(correo) {
+"""
+
+API_BLOCK = """    solicitarRecuperacion(correo) {
         return this.pedir("/recuperacion/solicitar", "POST", { correo });
     }
 
@@ -50,12 +60,14 @@ API_BLOCK = '''    solicitarRecuperacion(correo) {
         });
     }
 
-'''
-LOGIN_BLOCK = '''            <a class="enlace-recuperacion" href="recuperarContrasena.html">¿Olvidaste tu contraseña?</a>
+"""
 
-'''
-CSS_BLOCK = '''
-/* Enlace a la recuperación del cliente */
+LOGIN_BLOCK = """            <a class="enlace-recuperacion" href="recuperarContrasena.html">¿Olvidaste tu contraseña?</a>
+
+"""
+
+CSS_BLOCK = """
+/* Enlace para recuperar la contraseña */
 .inicio:not(.crear-cuenta) .enlace-recuperacion {
     align-self: flex-end;
     color: #945A73;
@@ -68,115 +80,265 @@ CSS_BLOCK = '''
     color: #783E58;
     text-decoration: underline;
 }
-'''
-GIT_BLOCK = '''
-# Configuraciones privadas y tokens de recuperación
-Archivos_de_apoyo/backend/config_brevo.local.json
-Archivos_de_apoyo/backend/config_correo.local.json
-Archivos_de_apoyo/backend/app/database/data/recuperaciones.json
-'''
+"""
+
+GIT_RULES = [
+    "Archivos_de_apoyo/backend/config_brevo.local.json",
+    "Archivos_de_apoyo/backend/config_correo.local.json",
+    "Archivos_de_apoyo/backend/app/database/data/recuperaciones.json",
+]
 
 
-def must_replace(text: str, before: str, after: str, filename: str) -> str:
-    if before not in text:
-        raise ValueError(f'No encontré el punto de inserción requerido en {filename}: {before[:60]!r}')
-    return text.replace(before, after, 1)
+def must_replace(texto, anterior, nuevo, archivo):
+    """Reemplaza un fragmento requerido dentro de un archivo."""
+    if anterior not in texto:
+        raise ValueError(
+            f"No se encontró el punto de inserción en {archivo}: {anterior[:60]}"
+        )
+
+    return texto.replace(anterior, nuevo, 1)
 
 
-def patch_model(text: str) -> str:
-    if 'Usuario.comprobar_clave(password_ingresada, self.__password)' in text:
-        return text
-    text = must_replace(text, 'return self.__password == password_ingresada',
-                        'return Usuario.comprobar_clave(password_ingresada, self.__password)', REL_MODEL)
-    if 'from app.models.usuario import Usuario' not in text:
-        text = must_replace(text,'from app.models.persona import Persona',
-                            'from app.models.persona import Persona\nfrom app.models.usuario import Usuario', REL_MODEL)
-    return text
+def patch_model(texto):
+    """Actualiza la validación de contraseñas del cliente."""
+    if "Usuario.comprobar_clave(password_ingresada, self.__password)" in texto:
+        return texto
+
+    texto = must_replace(
+        texto,
+        "return self.__password == password_ingresada",
+        "return Usuario.comprobar_clave(password_ingresada, self.__password)",
+        REL_MODEL
+    )
+
+    if "from app.models.usuario import Usuario" not in texto:
+        texto = must_replace(
+            texto,
+            "from app.models.persona import Persona",
+            "from app.models.persona import Persona\nfrom app.models.usuario import Usuario",
+            REL_MODEL
+        )
+
+    return texto
 
 
-def patch_schema(text: str) -> str:
-    if 'class SolicitarRestablecimiento' in text and 'class ConfirmarRestablecimiento' in text:
-        return text
-    text = must_replace(text, 'class UsuarioCreate(BaseModel):', SCHEMA_BLOCK+'class UsuarioCreate(BaseModel):', REL_SCHEMA)
-    text = re.sub(r'^from pydantic import (.*)$', lambda m: m.group(0) if re.search(r'\bField\b',m.group(1)) else m.group(0)+', Field', text, count=1, flags=re.M)
-    if not re.search(r'^from pydantic import .*\bField\b', text, re.M):
-        raise ValueError('No encontré la importación de Pydantic en el schema')
-    return text
+def patch_schema(texto):
+    """Agrega los esquemas para solicitar y confirmar la recuperación."""
+    if (
+        "class SolicitarRestablecimiento" in texto
+        and "class ConfirmarRestablecimiento" in texto
+    ):
+        return texto
+
+    texto = must_replace(
+        texto,
+        "class UsuarioCreate(BaseModel):",
+        SCHEMA_BLOCK + "class UsuarioCreate(BaseModel):",
+        REL_SCHEMA
+    )
+
+    importacion = re.search(
+        r"^from pydantic import (.*)$",
+        texto,
+        flags=re.M
+    )
+
+    if not importacion:
+        raise ValueError("No se encontró la importación de Pydantic.")
+
+    campos = importacion.group(1).split(",")
+
+    if "Field" not in [campo.strip() for campo in campos]:
+        texto = texto.replace(
+            importacion.group(0),
+            importacion.group(0) + ", Field",
+            1
+        )
+
+    return texto
 
 
-def patch_main(text: str) -> str:
-    if 'app.include_router(recuperacion.router)' in text:
-        return text
-    match=re.search(r'^from app\.routers import (.+)$',text,flags=re.M)
-    if not match:
-        raise ValueError('No encontré la lista de routers de FastAPI')
-    if 'recuperacion' not in match.group(1).split(', '):
-        text=text.replace(match.group(0),match.group(0)+', recuperacion',1)
-    return must_replace(text,'app.include_router(auth.router)',
-                        'app.include_router(auth.router)\napp.include_router(recuperacion.router)',REL_MAIN)
+def patch_main(texto):
+    """Registra las rutas de recuperación en FastAPI."""
+    if "app.include_router(recuperacion.router)" in texto:
+        return texto
+
+    importacion = re.search(
+        r"^from app\.routers import (.+)$",
+        texto,
+        flags=re.M
+    )
+
+    if not importacion:
+        raise ValueError("No se encontró la importación de routers.")
+
+    routers = importacion.group(1).split(",")
+
+    if "recuperacion" not in [router.strip() for router in routers]:
+        texto = texto.replace(
+            importacion.group(0),
+            importacion.group(0) + ", recuperacion",
+            1
+        )
+
+    texto = must_replace(
+        texto,
+        "app.include_router(auth.router)",
+        "app.include_router(auth.router)\napp.include_router(recuperacion.router)",
+        REL_MAIN
+    )
+
+    return texto
 
 
-def patch_api(text: str) -> str:
-    if 'solicitarRecuperacion(correo)' in text:
-        return text
-    return must_replace(text,'    registrarCliente(datos) {', API_BLOCK+'    registrarCliente(datos) {',REL_API)
+def patch_api(texto):
+    """Agrega las solicitudes de recuperación a la API del cliente."""
+    if "solicitarRecuperacion(correo)" in texto:
+        return texto
+
+    return must_replace(
+        texto,
+        "    registrarCliente(datos) {",
+        API_BLOCK + "    registrarCliente(datos) {",
+        REL_API
+    )
 
 
-def patch_login(text: str) -> str:
-    if 'href="recuperarContrasena.html"' in text:
-        return text
-    needle='''            <button type="submit">
+def patch_login(texto):
+    """Incorpora el enlace de recuperación en el inicio de sesión."""
+    if 'href="recuperarContrasena.html"' in texto:
+        return texto
+
+    boton = """            <button type="submit">
                 Iniciar sesión
-            </button>'''
-    return must_replace(text,needle,LOGIN_BLOCK+needle,REL_LOGIN)
+            </button>"""
+
+    return must_replace(
+        texto,
+        boton,
+        LOGIN_BLOCK + boton,
+        REL_LOGIN
+    )
 
 
-def patch_css(text: str) -> str:
-    return text if '/* Enlace a la recuperación del cliente */' in text else text+'\n'+CSS_BLOCK
+def patch_css(texto):
+    """Agrega los estilos del enlace de recuperación."""
+    if "/* Enlace para recuperar la contraseña */" in texto:
+        return texto
+
+    if "/* Enlace a la recuperación del cliente */" in texto:
+        return texto
+
+    return texto + "\n" + CSS_BLOCK
 
 
-def patch_git(text: str) -> str:
-    return text if 'config_brevo.local.json' in text else text+'\n'+GIT_BLOCK
+def patch_git(texto):
+    """Excluye los archivos privados del control de versiones."""
+    faltantes = []
+
+    for regla in GIT_RULES:
+        if regla not in texto.splitlines():
+            faltantes.append(regla)
+
+    if not faltantes:
+        return texto
+
+    texto = texto.rstrip("\n")
+    texto += "\n\n# Configuraciones privadas de recuperación\n"
+
+    for regla in faltantes:
+        texto += regla + "\n"
+
+    return texto
 
 
-def main() -> int:
-    print('Instalando Recuperación por correo | AlquilerExpress')
-    if not (ROOT/'Portal_de_clientes/inicio.html').is_file():
-        print('ERROR: coloca el instalador en la carpeta principal AlquilerExpress, junto a Portal_de_clientes.')
+def main():
+    """Comprueba los archivos e instala el módulo de recuperación."""
+    print("Instalando módulo de recuperación de contraseñas.")
+
+    # Verifica que el instalador esté en la carpeta principal.
+    if not (ROOT / REL_LOGIN).is_file():
+        print("Error: no se encontró la carpeta Portal_de_clientes.")
         return 1
-    faltantes=[x for x in NEW_FILES if not (ROOT/x).is_file()]
+
+    # Comprueba que estén disponibles los archivos del módulo.
+    faltantes = []
+
+    for nombre in NEW_FILES:
+        if not (ROOT / nombre).is_file():
+            faltantes.append(nombre)
+
     if faltantes:
-        print('ERROR: faltan los archivos nuevos: '+', '.join(faltantes))
+        print("Error: faltan archivos del módulo.")
+
+        for nombre in faltantes:
+            print(nombre)
+
         return 1
-    acciones={REL_SCHEMA:patch_schema,REL_MODEL:patch_model,REL_MAIN:patch_main,
-              REL_API:patch_api,REL_LOGIN:patch_login,REL_CSS:patch_css,REL_GIT:patch_git}
-    modificaciones={}
+
+    # Relaciona cada archivo con la función que realiza su modificación.
+    acciones = {
+        REL_SCHEMA: patch_schema,
+        REL_MODEL: patch_model,
+        REL_MAIN: patch_main,
+        REL_API: patch_api,
+        REL_LOGIN: patch_login,
+        REL_CSS: patch_css,
+        REL_GIT: patch_git,
+    }
+
+    modificaciones = {}
+
+    # Prepara todos los cambios antes de escribir los archivos.
     try:
-        # Evaluar TODOS los cambios antes de escribir archivos.
-        for nombre,fn in acciones.items():
-            ruta=ROOT/nombre
-            anterior=ruta.read_text(encoding='utf-8') if ruta.exists() else ''
-            nuevo=fn(anterior)
-            if nuevo!=anterior:
-                modificaciones[nombre]=(ruta,anterior,nuevo)
-    except (ValueError,OSError,UnicodeError) as error:
-        print('ERROR sin modificar archivos:',error)
+        for nombre, funcion in acciones.items():
+            ruta = ROOT / nombre
+
+            if ruta.exists():
+                anterior = ruta.read_text(encoding="utf-8")
+            else:
+                anterior = ""
+
+            nuevo = funcion(anterior)
+
+            if nuevo != anterior:
+                modificaciones[nombre] = (ruta, anterior, nuevo)
+
+    except (ValueError, OSError, UnicodeError) as error:
+        print("Error al preparar la instalación:", error)
         return 1
+
+    # Crea respaldos y guarda los archivos modificados.
     try:
-        for nombre,(ruta,anterior,nuevo) in modificaciones.items():
-            copia=ruta.with_suffix(ruta.suffix+'.bak_recuperacion')
+        for nombre, datos in modificaciones.items():
+            ruta, anterior, nuevo = datos
+
+            copia = ruta.with_suffix(
+                ruta.suffix + ".bak_recuperacion"
+            )
+
             if ruta.exists() and not copia.exists():
-                copy2(ruta,copia)
-            ruta.write_text(nuevo,encoding='utf-8')
-            print('Actualizado:',nombre)
+                copy2(ruta, copia)
+
+            ruta.write_text(nuevo, encoding="utf-8")
+            print("Actualizado:", nombre)
+
     except OSError as error:
-        print('ERROR de escritura:',error)
-        print('Se guardaron copias .bak_recuperacion de los archivos modificados.')
+        print("Error al guardar los archivos:", error)
+        print("Revise las copias de seguridad .bak_recuperacion.")
         return 1
-    print('Instalación terminada: '+str(len(modificaciones))+' archivos actualizados.')
-    print('Ahora configura Archivos_de_apoyo/backend/config_brevo.local.json (copia de config_brevo.ejemplo.json).')
-    print('Reinicia FastAPI y recarga la página de clientes.')
+
+    print(
+        "Instalación finalizada:",
+        len(modificaciones),
+        "archivos actualizados."
+    )
+
+    print("Configure config_brevo.local.json para el envío de correos.")
+    print("Reinicie FastAPI para aplicar los cambios.")
+
     return 0
 
-if __name__=='__main__':
+
+if __name__ == "__main__":
     sys.exit(main())

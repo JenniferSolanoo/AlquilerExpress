@@ -62,20 +62,18 @@ class Buscador {
     validar() {
         this.mensaje.textContent = "";
 
-        const mismaFecha = this.entrada.value === this.salida.value;
-        const mismaHora = this.horaEntrada.value === this.horaSalida.value;
-
         if (!this.entrada.value || !this.salida.value ||
-            this.salida.value < this.entrada.value || (mismaFecha && mismaHora)) {
-            this.mensaje.textContent = "La devolución debe ser posterior a la recogida.";
+            this.salida.value <= this.entrada.value) {
+            this.mensaje.textContent = "La devolución debe ser al menos al día siguiente.";
             return false;
         }
         return true;
     }
 
     criterios() {
-        const inicio = new Date(this.entrada.value + "T00:00:00");
-        const fin = new Date(this.salida.value + "T00:00:00");
+        // UTC mantiene el cálculo de días calendario aunque cambie el horario del navegador.
+        const inicio = Date.parse(this.entrada.value + "T00:00:00Z");
+        const fin = Date.parse(this.salida.value + "T00:00:00Z");
         const dias = Math.max(1, Math.round((fin - inicio) / 86400000));
 
         return {

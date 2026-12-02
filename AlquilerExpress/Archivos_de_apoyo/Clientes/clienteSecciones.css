@@ -1,0 +1,310 @@
+/* Favoritos y reservas: utiliza el menú, Montserrat y la paleta original. */
+.agregar-favorito.activo { background: var(--principal); color: var(--blanco); }
+.agregar-favorito:disabled { opacity: .65; cursor: progress; }
+.boton-detalles { border: 0; text-align: center; }
+.estado-no-disponible { color: var(--texto-secundario); font-size: 12px; font-weight: 700; }
+.cliente-seccion { padding: 48px clamp(20px, 4vw, 62px) 75px; min-height: 70vh; }
+.cliente-pagina-cabecera { margin-bottom: 26px; }
+.cliente-pagina-cabecera .seccion-etiqueta { display: inline-block; margin-bottom: 9px; }
+.cliente-pagina-cabecera h1 { font-size: clamp(24px, 3vw, 34px); line-height: 1.25; margin-bottom: 10px; }
+.cliente-pagina-cabecera p { color: var(--texto-secundario); font-size: 14px; max-width: 640px; }
+.cliente-cargando { padding: 32px; text-align: center; color: var(--texto-secundario); }
+.cliente-notificacion { margin-bottom: 20px; padding: 12px 16px; background: #edf8ef; border-radius: 10px; color: #245b35; }
+.cliente-notificacion.mensaje-error { background: #fff2f2; color: #8c3440; }
+.cliente-vacio { background: var(--blanco); border: 1px solid var(--borde); border-radius: 17px; text-align: center; padding: 55px 26px; box-shadow: var(--sombra); }
+.cliente-vacio svg { width: 42px; height: 42px; color: var(--principal); margin-bottom: 15px; }
+.cliente-vacio h2 { font-size: 22px; margin-bottom: 6px; }
+.cliente-vacio p { font-size: 13px; color: var(--texto-secundario); margin-bottom: 23px; }
+.grid-reservas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.reserva-tarjeta { min-width: 0; background: var(--blanco); border: 1px solid var(--borde); border-radius: 17px; overflow: hidden; box-shadow: var(--sombra); }
+.reserva-tarjeta-imagen { width: 100%; height: 174px; background: var(--rosa-suave); }
+.reserva-tarjeta-imagen img { width: 100%; height: 100%; object-fit: cover; }
+.reserva-tarjeta-cuerpo { padding: 23px; }
+.reserva-cabecera { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 11px; }
+.reserva-codigo { color: var(--texto-secundario); font-size: 12px; font-weight: 700; }
+.reserva-estado { border-radius: 30px; font-size: 11px; padding: 5px 10px; font-weight: 700; background: var(--rosa-suave); color: var(--principal); }
+.reserva-estado.estado-cancelado, .reserva-estado.estado-no_presentado { background: #f9e5e5; color: #9a4545; }
+.reserva-estado.estado-finalizado, .reserva-estado.estado-devuelto { background: #e7f5ed; color: #287247; }
+.reserva-tarjeta h2 { font-size: 18px; line-height: 1.35; }
+.reserva-placa { min-height: 17px; color: var(--texto-secundario); font-size: 11px; }
+.reserva-campos { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; margin-top: 19px; }
+.reserva-campos div { min-width: 0; }
+.reserva-campos small { display: block; font-size: 11px; color: var(--texto-secundario); margin-bottom: 3px; }
+.reserva-campos strong { display: block; overflow-wrap: anywhere; font-size: 12px; }
+.reserva-pie { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-top: 18px; border-top: 1px solid var(--borde); margin-top: 18px; }
+.reserva-pie p { color: var(--texto-secundario); font-size: 11px; }
+.cliente-btn-secundario { padding: 9px 12px; background: var(--blanco); color: var(--principal); border: 1px solid var(--secundario); border-radius: 9px; font-weight: 700; font-size: 11px; white-space: nowrap; }
+.cliente-btn-secundario:hover { background: var(--rosa-suave); }
+.cliente-btn-secundario:disabled { opacity: .55; cursor: not-allowed; }
+@media (max-width: 1260px) { .grid-reservas { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .cliente-seccion { padding: 32px 24px 58px; } .grid-reservas { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 700px) { .grid-reservas { grid-template-columns: 1fr; } .cliente-seccion { padding: 28px 18px 50px; } }
+@media (max-width: 420px) { .reserva-tarjeta-cuerpo { padding: 17px; } .reserva-pie { flex-direction: column; align-items: flex-start; } }
+
+
+/* -------------------------------------------------------
+   Detalle del vehiculo: modal de confirmacion de reserva
+   ------------------------------------------------------- */
+dialog.modal-reserva {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: none;
+    width: min(540px, calc(100vw - 32px));
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 28px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: var(--blanco, #fff);
+    color: var(--texto, #493B43);
+    border: 1px solid var(--borde, #EBDFE5);
+    border-radius: 20px;
+    box-shadow: 0 24px 75px rgba(48, 26, 39, .22);
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.5;
+    box-sizing: border-box;
+}
+dialog.modal-reserva[open] {
+    display: block;
+}
+dialog.modal-reserva::backdrop {
+    background: rgba(37, 23, 34, .54);
+    backdrop-filter: blur(3px);
+}
+.modal-reserva .modal-reserva-cabecera {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding-bottom: 18px;
+    border-bottom: 1px solid var(--borde, #EBDFE5);
+}
+.modal-reserva .modal-reserva-cabecera > div {
+    min-width: 0;
+}
+.modal-reserva .reserva-etiqueta {
+    margin: 0 0 6px;
+    color: var(--principal, #945A73);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+}
+.modal-reserva #reservaTitulo {
+    margin: 0;
+    color: var(--texto, #493B43);
+    font-size: clamp(19px, 3.8vw, 26px);
+    font-weight: 800;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+}
+.modal-reserva .cerrar-x {
+    display: grid;
+    flex: 0 0 34px;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    color: var(--principal, #945A73);
+    background: var(--rosa-suave, #FAEFF4);
+    border: 0;
+    border-radius: 10px;
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1;
+    cursor: pointer;
+}
+.modal-reserva .cerrar-x:hover {
+    background: var(--rosa-claro, #E7CAD8);
+}
+.modal-reserva .reserva-datos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px 18px;
+    padding: 22px 0;
+}
+.modal-reserva .reserva-datos p {
+    min-width: 0;
+    margin: 0;
+    color: var(--texto, #493B43);
+    font-size: 13px;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+}
+.modal-reserva .reserva-datos strong {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--texto-secundario, #776A71);
+    font-size: 11px;
+    font-weight: 600;
+}
+.modal-reserva .reserva-costo {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 16px;
+    padding: 18px 20px;
+    background: var(--rosa-suave, #FAEFF4);
+    border: 1px solid var(--borde, #EBDFE5);
+    border-radius: 14px;
+    font-size: 13px;
+}
+.modal-reserva .reserva-costo p {
+    margin: 0;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.modal-reserva .reserva-costo strong {
+    font-weight: 700;
+}
+.modal-reserva .reserva-costo .total {
+    grid-column: 1 / -1;
+    margin-top: 2px;
+    padding-top: 14px;
+    border-top: 1px solid var(--borde, #EBDFE5);
+    color: var(--principal, #945A73);
+    font-size: 19px;
+    font-weight: 800;
+}
+.modal-reserva .reserva-mensaje {
+    margin: 13px 0 0;
+    color: #9a4141;
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+.modal-reserva .reserva-mensaje:empty {
+    display: none;
+}
+.modal-reserva .reserva-mensaje.exito {
+    color: #287247;
+}
+.modal-reserva .reserva-mensaje a {
+    color: var(--principal, #945A73);
+    text-decoration: underline;
+}
+.modal-reserva .reserva-acciones {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+.modal-reserva .reserva-acciones button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    min-width: 120px;
+    padding: 10px 18px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.3;
+    transition: background-color .2s ease, transform .2s ease;
+}
+.modal-reserva #reservaCerrar {
+    color: var(--principal, #945A73);
+    background: var(--blanco, #fff);
+    border: 1px solid var(--secundario, #C99BB0);
+}
+.modal-reserva #reservaCerrar:hover {
+    background: var(--rosa-suave, #FAEFF4);
+}
+.modal-reserva #reservaConfirmar {
+    color: var(--blanco, #fff);
+    background: var(--principal, #945A73);
+    border: 1px solid var(--principal, #945A73);
+}
+.modal-reserva #reservaConfirmar:hover:not(:disabled) {
+    background: #78475f;
+}
+.modal-reserva #reservaConfirmar:disabled {
+    opacity: .65;
+    cursor: wait;
+}
+@media (max-width: 520px) {
+    dialog.modal-reserva {
+        width: calc(100vw - 24px);
+        max-height: calc(100dvh - 24px);
+        padding: 20px;
+        border-radius: 16px;
+    }
+    .modal-reserva .reserva-datos {
+        gap: 12px;
+    }
+    .modal-reserva .reserva-costo {
+        padding: 15px;
+        gap: 10px;
+    }
+    .modal-reserva .reserva-costo .total {
+        font-size: 17px;
+    }
+    .modal-reserva .reserva-acciones button {
+        flex: 1;
+        min-width: 0;
+        padding-inline: 10px;
+    }
+}
+@media (max-width: 360px) {
+    .modal-reserva .reserva-datos {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Pago simulado: extensión del mismo diseño de las reservas. */
+.reserva-botones { display: flex; flex-wrap: wrap; gap: 8px; }
+.reserva-botones button:first-child { background: var(--principal, #945A73); color: #fff; border-color: var(--principal, #945A73); }
+.reserva-botones button:first-child:hover { background: #78475f; }
+dialog.cliente-pago-modal { position: fixed; inset: 0; width: min(530px, calc(100vw - 26px)); max-width: none; max-height: calc(100dvh - 28px); margin: auto; padding: 26px; border: 1px solid var(--borde, #ebdfe5); border-radius: 19px; background: #fff; color: var(--texto, #493b43); box-shadow: 0 24px 75px rgba(48,26,39,.2); overflow-y: auto; font-family: Montserrat,sans-serif; box-sizing: border-box; }
+dialog.cliente-pago-modal::backdrop { background: rgba(37,23,34,.54); backdrop-filter: blur(3px); }
+.cliente-pago-modal .cliente-pago-cabecera { display: flex; gap: 12px; align-items: flex-start; justify-content: space-between; border-bottom: 1px solid var(--borde, #ebdfe5); padding-bottom: 16px; }
+.cliente-pago-modal .pago-etiqueta { font-weight: 800; font-size: 10px; letter-spacing: .13em; color: var(--principal, #945a73); }
+.cliente-pago-modal h2 { margin: 4px 0 0; font-size: 23px; line-height: 1.3; }
+.cliente-pago-modal .cliente-pago-x { border: none; background: var(--rosa-suave,#faeff4); color: var(--principal,#945a73); border-radius: 8px; font-size: 24px; width: 35px; height: 35px; cursor: pointer; }
+.cliente-pago-modal .cliente-pago-aviso { margin: 14px 0; font-size: 12px; line-height: 1.6; color: var(--texto-secundario,#776a71); }
+.cliente-pago-modal .cliente-pago-resumen { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; padding: 18px; background: var(--rosa-suave,#faeff4); border: 1px solid var(--borde,#ebdfe5); border-radius: 13px; }
+.cliente-pago-modal .cliente-pago-resumen small { display: block; font-size: 11px; color: var(--texto-secundario,#776a71); margin-bottom: 3px; }
+.cliente-pago-modal .cliente-pago-resumen strong { font-size: 13px; overflow-wrap: anywhere; }
+.cliente-pago-modal .pago-saldo { grid-column: 1 / -1; border-top: 1px solid var(--borde,#ebdfe5); padding-top: 12px; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.cliente-pago-modal .pago-saldo strong { color: var(--principal,#945a73); font-size: 18px; }
+.cliente-pago-modal .cliente-pago-formulario { margin-top: 19px; }
+.cliente-pago-modal .cliente-pago-formulario[hidden] { display: none; }
+.cliente-pago-modal label { display: block; font-size: 12px; font-weight: 700; margin: 12px 0 6px; }
+.cliente-pago-modal input,.cliente-pago-modal select { display: block; width: 100%; min-height: 43px; padding: 9px 12px; border-radius: 9px; border: 1px solid var(--borde,#ebdfe5); color: var(--texto,#493b43); background: #fff; font: 500 13px Montserrat,sans-serif; box-sizing: border-box; }
+.cliente-pago-modal input:focus-visible,.cliente-pago-modal select:focus-visible { outline: 2px solid var(--principal,#945a73); outline-offset: 2px; }
+.cliente-pago-modal .cliente-pago-acciones { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 9px; margin-top: 15px; }
+.cliente-pago-modal .cliente-pago-confirmar { min-height: 43px; border: 0; border-radius: 9px; padding: 10px 16px; background: var(--principal,#945a73); color: #fff; font: 700 12px Montserrat,sans-serif; cursor: pointer; }
+.cliente-pago-modal .cliente-pago-confirmar:disabled { opacity: .65; cursor: wait; }
+.cliente-pago-modal .cliente-pago-mensaje { color: #9a4141; font-size: 12px; line-height: 1.5; margin: 11px 0 0; }
+.cliente-pago-modal .cliente-pago-mensaje.exito { color: #287247; }
+.cliente-pago-modal .cliente-pago-mensaje:empty { display: none; }
+.cliente-pago-modal .cliente-pago-historial { border-top: 1px solid var(--borde,#ebdfe5); margin-top: 22px; padding-top: 14px; }
+.cliente-pago-modal .cliente-pago-historial h3 { font-size: 13px; margin: 0 0 12px; }
+.cliente-pago-modal .cliente-pago-registro { display: flex; align-items: center; justify-content: space-between; gap: 10px; border-top: 1px solid var(--borde,#ebdfe5); padding: 12px 0; }
+.cliente-pago-modal .cliente-pago-registro:first-child { border-top: 0; }
+.cliente-pago-modal .cliente-pago-registro strong { display: block; font-size: 12px; }
+.cliente-pago-modal .cliente-pago-registro small { color: var(--texto-secundario,#776a71); display: block; font-size: 10px; margin-top: 4px; }
+.cliente-pago-modal .cliente-pago-registro span { font-size: 10px; color: #287247; font-weight: 700; }
+.cliente-pago-modal .cliente-pago-sin-historial { font-size: 12px; color: var(--texto-secundario,#776a71); }
+@media (max-width: 520px) { dialog.cliente-pago-modal { padding: 19px; } .cliente-pago-modal h2 { font-size: 19px; } .reserva-pie .reserva-botones { width: 100%; } }
+
+/* Desglose consolidado: la multa se presenta aparte del alquiler original. */
+.cliente-pago-modal .pago-total-general { grid-column: 1 / -1; border-top: 1px solid var(--borde,#ebdfe5); padding-top: 12px; display:flex; justify-content:space-between; gap:12px; align-items:center; }
+.cliente-pago-modal .pago-total-general strong { font-size:17px; color: var(--principal,#945a73); }
+.cliente-pago-modal .cliente-pago-multas { margin-top:18px; padding:15px 17px; border:1px solid var(--borde,#ebdfe5); border-radius:13px; background:#fff; }
+.cliente-pago-modal .cliente-pago-multas[hidden], .cliente-pago-modal .cliente-pago-multas-accion[hidden] {display:none;}
+.cliente-pago-modal .cliente-pago-multas h3 { font-size:13px; margin:0 0 8px; }
+.cliente-pago-modal .cliente-multa-fila { display:flex; justify-content:space-between; align-items:flex-start; gap:16px; padding:13px 0; border-top:1px solid var(--borde,#ebdfe5); }
+.cliente-pago-modal .cliente-multa-info { min-width:0; flex:1; }
+.cliente-pago-modal .cliente-multa-info strong { font-size:12px; line-height:1.6; overflow-wrap:anywhere; display:block; }
+.cliente-pago-modal .cliente-multa-info small { font-size:11px; display:block; color:var(--texto-secundario,#776a71); margin-top:4px; }
+.cliente-pago-modal .cliente-multa-importe { display:flex; align-items:flex-end; flex-direction:column; gap:8px; }
+.cliente-pago-modal .cliente-multa-importe strong { font-size:13px; white-space:nowrap; }
+.cliente-pago-modal .cliente-multa-importe button { font-size:11px; padding:8px 10px; border-radius:8px; white-space:nowrap; }
+.cliente-pago-modal .cliente-pago-multas-accion { margin-top:6px; }
+@media (max-width: 520px) { .cliente-pago-modal .cliente-multa-fila { flex-wrap:wrap; gap:8px; } .cliente-pago-modal .cliente-multa-importe { width:100%; align-items:flex-start; flex-direction:row; align-items:center; justify-content:space-between; } }
+
+.cliente-pago-modal .cliente-multa-importe button { background:var(--rosa-suave,#faeff4); border:1px solid var(--borde,#ebdfe5); color:var(--principal,#945a73); font-weight:700; cursor:pointer; }
+.cliente-pago-modal .cliente-multa-importe button:hover { background:#f3dfe8; }
+.cliente-pago-modal .cliente-multa-importe button:disabled { opacity:.6; cursor:wait; }
