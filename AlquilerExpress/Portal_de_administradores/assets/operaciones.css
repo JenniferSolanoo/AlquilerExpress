@@ -1,0 +1,109 @@
+/* Estilos locales para Alquileres y Facturas; respetan el diseño del panel. */
+.operaciones-main{min-width:0}
+.operaciones-main .ops-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:26px;flex-wrap:wrap}
+.operaciones-main .ops-header h1{font-size:clamp(1.8rem,2.6vw,2.45rem);letter-spacing:-.045em;margin:8px 0 5px}
+.operaciones-main .ops-header p{font-size:.82rem;color:var(--muted);line-height:1.65;margin:0;max-width:700px}
+.operaciones-main .ops-header-tag{background:#fff;border:1px solid var(--line);color:var(--rose);border-radius:40px;font-size:.7rem;font-weight:800;padding:10px 16px;white-space:nowrap}
+.operaciones-main .ops-alert{padding:13px 17px;border-radius:12px;margin:13px 0 20px;font-size:.79rem;line-height:1.6;border:1px solid}
+.operaciones-main .ops-alert.error{background:#fff1f2;color:#983448;border-color:#ebbbca}
+.operaciones-main .ops-alert.ok{background:#eaf6ef;color:#206a46;border-color:#b6e1c9}
+.operaciones-main .ops-panel{background:white;border:1px solid var(--line);border-radius:19px;padding:24px;margin:20px 0;min-width:0;box-shadow:0 8px 30px rgba(73,59,67,.035)}
+.operaciones-main .ops-panel h2{font-size:1.12rem;margin:0 0 8px;letter-spacing:-.02em}
+.operaciones-main .ops-panel .ops-help{font-size:.75rem;color:var(--muted);line-height:1.7;margin:0 0 15px}
+.operaciones-main .ops-tabs{display:flex;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding-bottom:13px;margin:20px 0;flex-wrap:wrap}
+.operaciones-main .ops-tabs a{display:inline-flex;align-items:center;padding:11px 16px;border-radius:11px;color:#75636f;font-size:.77rem;font-weight:750;border:1px solid transparent}
+.operaciones-main .ops-tabs a[aria-current="page"]{background:var(--blush);color:var(--rose);border-color:#f0dde6}
+.operaciones-main .ops-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.operaciones-main .ops-metric{background:#fff;border:1px solid var(--line);border-radius:16px;padding:19px 20px;min-width:0}
+.operaciones-main .ops-metric span,.operaciones-main .ops-metric small{display:block;font-size:.7rem;color:var(--muted)}
+.operaciones-main .ops-metric strong{font-size:1.65rem;display:block;margin:7px 0;color:var(--plum);font-weight:800}
+.operaciones-main .ops-form{display:grid;gap:14px;min-width:0}
+.operaciones-main .ops-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.operaciones-main .ops-fields.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.operaciones-main .ops-form label{display:grid;gap:7px;color:var(--plum);font-size:.76rem;font-weight:750;min-width:0}
+.operaciones-main :is(input, select, textarea){font:inherit}
+.operaciones-main .ops-form :is(input,select,textarea),.operaciones-main .ops-filter select{width:100%;min-width:0;min-height:43px;border:1px solid #ddd0d8;background:#fffcfe;border-radius:10px;color:var(--plum);font-size:.8rem;padding:10px 12px;outline:none}
+.operaciones-main .ops-form :is(input,select,textarea):focus,.operaciones-main .ops-filter select:focus{border-color:var(--rose);box-shadow:0 0 0 3px #945a7321}
+.operaciones-main .ops-form textarea{resize:vertical}
+.operaciones-main .ops-button{display:inline-flex;gap:8px;align-items:center;justify-content:center;text-align:center;background:var(--rose);color:#fff;padding:11px 16px;border:1px solid var(--rose);border-radius:11px;font-size:.78rem;font-weight:800;cursor:pointer;width:fit-content;max-width:100%}
+.operaciones-main .ops-button:hover{filter:brightness(.94)}
+.operaciones-main .ops-button.secondary{background:#fff;color:var(--rose);border-color:#e8d3de}
+.operaciones-main .ops-button.danger{background:#fff6f5;color:#ad4650;border-color:#eac2c5}
+.operaciones-main .ops-button.compact{padding:8px 12px;font-size:.71rem}
+.operaciones-main .ops-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.operaciones-main .ops-filter{display:flex;align-items:center;gap:10px;font-size:.73rem;font-weight:750;flex-wrap:wrap}
+.operaciones-main .ops-filter select{width:auto;max-width:100%;min-width:165px}
+.operaciones-main .ops-list{display:grid;gap:14px}
+.operaciones-main .ops-rental{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px 22px;min-width:0}
+.operaciones-main .ops-rental-top{display:flex;justify-content:space-between;align-items:start;gap:12px;flex-wrap:wrap}
+.operaciones-main .ops-rental h3{font-size:1.06rem;margin:5px 0 3px}
+.operaciones-main .ops-rental .ops-subtitle{font-size:.72rem;color:var(--muted);margin:0;overflow-wrap:anywhere}
+.operaciones-main .ops-kicker{font-size:.63rem;letter-spacing:.12em;font-weight:800;color:var(--rose)}
+.operaciones-main .ops-pill{display:inline-flex;align-items:center;white-space:nowrap;background:var(--blush);color:var(--rose);font-size:.69rem;font-weight:800;padding:7px 10px;border-radius:30px}
+.operaciones-main .ops-pill.warn{background:#fff0e8;color:#a84c29}
+.operaciones-main .ops-pill.done{background:#eaf6ef;color:#326b50}
+.operaciones-main .ops-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;border-top:1px solid var(--line);padding-top:15px;margin-top:18px}
+.operaciones-main .ops-facts dt{font-size:.67rem;color:var(--muted);margin-bottom:6px}
+.operaciones-main .ops-facts dd{font-size:.78rem;font-weight:700;margin:0;overflow-wrap:anywhere}
+.operaciones-main .ops-rental-actions{display:flex;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:15px;margin-top:16px}
+.operaciones-main .ops-action{flex:1 1 230px;min-width:0;max-width:100%;border:1px solid #f0e4eb;border-radius:12px;padding:11px 13px;background:#fffcfe}
+.operaciones-main .ops-action summary{font-size:.74rem;font-weight:750;color:var(--rose);cursor:pointer;list-style-position:inside;overflow-wrap:anywhere}
+.operaciones-main .ops-action[open]{flex-basis:100%}
+.operaciones-main .ops-action .ops-form{margin-top:14px}
+.operaciones-main .ops-action .ops-form button{margin-top:4px}
+.operaciones-main .ops-fine{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;border-top:1px dashed var(--line);padding-top:13px;margin-top:13px}
+.operaciones-main .ops-fine .ops-fine-text{flex:1 1 220px;min-width:0;font-size:.77rem}
+.operaciones-main .ops-fine small{display:block;color:var(--muted);margin-top:4px;overflow-wrap:anywhere}
+.operaciones-main .ops-fine form{display:inline-flex;margin:0}
+.operaciones-main .ops-empty{padding:28px;text-align:center;border:1px dashed var(--line);border-radius:16px;font-size:.85rem;color:var(--muted);background:#fff}
+.operaciones-main .ops-history{display:grid;gap:10px}
+.operaciones-main .ops-history-item{padding:13px 16px;border-left:3px solid var(--rose-2);background:#fffbfd;border-radius:0 10px 10px 0}
+.operaciones-main .ops-history-item b{font-size:.8rem}
+.operaciones-main .ops-history-item span,.operaciones-main .ops-history-item small{display:block;color:var(--muted);font-size:.7rem;margin-top:5px;overflow-wrap:anywhere}
+
+
+
+
+
+
+
+
+.operaciones-main .ops-doc-list{display:grid;gap:12px}
+.operaciones-main .ops-doc-row{display:flex;align-items:center;justify-content:space-between;gap:15px;border:1px solid var(--line);border-radius:14px;padding:17px 19px;min-width:0;background:white;flex-wrap:wrap}
+.operaciones-main .ops-doc-row strong{font-size:.86rem}
+.operaciones-main .ops-doc-row p{font-size:.71rem;color:var(--muted);margin:6px 0 0;overflow-wrap:anywhere}
+.operaciones-main .ops-doc-right{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.operaciones-main .ops-doc-right b{font-size:.91rem}
+.operaciones-main .ops-invoice{border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,48px);background:#fff;max-width:880px;margin:0 auto;color:var(--plum)}
+.operaciones-main .ops-invoice-top{display:flex;align-items:start;justify-content:space-between;gap:22px;padding-bottom:26px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.operaciones-main .ops-invoice-top img{width:185px;max-width:100%;height:76px;object-fit:contain;object-position:left}
+.operaciones-main .ops-invoice-top h2{font-size:1.8rem;margin:0 0 8px}
+.operaciones-main .ops-invoice-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px;margin:25px 0 32px}
+.operaciones-main .ops-invoice-meta h3{font-size:.67rem;text-transform:uppercase;letter-spacing:.12em;color:var(--rose);margin:0 0 10px}
+.operaciones-main .ops-invoice-meta p{margin:5px 0;font-size:.81rem;overflow-wrap:anywhere}
+.operaciones-main .ops-table-scroll{max-width:100%;overflow-x:auto}
+.operaciones-main .ops-table{width:100%;border-collapse:collapse;font-size:.79rem;min-width:390px}
+.operaciones-main .ops-table th{background:var(--blush);color:var(--plum);font-size:.7rem;padding:12px;text-align:left}
+.operaciones-main .ops-table td{padding:13px 12px;border-bottom:1px solid var(--line)}
+.operaciones-main .ops-table :is(th,td):last-child{text-align:right}
+.operaciones-main .ops-totals{max-width:315px;margin:24px 0 0 auto;display:grid;gap:13px}
+.operaciones-main .ops-totals div{display:flex;justify-content:space-between;gap:15px;font-size:.82rem}
+.operaciones-main .ops-totals .total{font-size:1.12rem;font-weight:850;border-top:2px solid var(--line);padding-top:15px}
+.operaciones-main .ops-footnote{font-size:.72rem;color:var(--muted);line-height:1.8;margin:25px 0 0}
+.operaciones-main .ops-print-actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin:17px auto;max-width:880px}
+@media(max-width:1050px){.operaciones-main .ops-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.operaciones-main .ops-fields.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.operaciones-main .ops-panel,.operaciones-main .ops-rental{padding:18px}.operaciones-main .ops-facts{gap:12px}.operaciones-main .ops-fields,.operaciones-main .ops-fields.three{grid-template-columns:1fr}.operaciones-main .ops-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.operaciones-main .ops-filter{width:100%}.operaciones-main .ops-filter select{flex:1}.operaciones-main .ops-action{flex-basis:100%}.operaciones-main .ops-invoice-meta{grid-template-columns:1fr;gap:14px}}
+@media print{body{background:#fff!important}.mobile-admin-header,.mobile-nav-backdrop,.sidebar,.ops-header,.ops-print-actions,.ops-tabs,.ops-alert,.dashboard-footer,.ops-payment-box{display:none!important}.app-layout{display:block!important}.dashboard-main.operaciones-main{margin:0!important;max-width:none!important;padding:0!important;width:100%!important}.operaciones-main .ops-invoice{border:0!important;box-shadow:none!important;margin:0!important;max-width:none!important;padding:10mm 0!important}.operaciones-main .ops-invoice-top img{width:190px!important}.operaciones-main .ops-invoice{break-inside:avoid} @page{size:A4;margin:15mm}}
+
+/* La tabla de factura se convierte en filas etiquetadas en teléfonos. */
+@media (max-width:600px){
+  .operaciones-main .ops-table-scroll{overflow:visible}
+  .operaciones-main .ops-table{min-width:0}
+  .operaciones-main .ops-table thead{display:none}
+  .operaciones-main .ops-table tbody{display:block}
+  .operaciones-main .ops-table tr{display:block;border-bottom:1px solid var(--line);padding:12px 0}
+  .operaciones-main .ops-table td{display:flex;align-items:start;justify-content:space-between;gap:12px;width:100%;padding:8px 0;border:0;text-align:right!important;overflow-wrap:anywhere}
+  .operaciones-main .ops-table td:before{content:attr(data-label);color:var(--muted);font-size:.7rem;text-align:left;min-width:96px;flex:0 0 100px}
+}
+
+.operaciones-main .ops-list,.operaciones-main .ops-doc-list,.operaciones-main .ops-rental,.operaciones-main .ops-panel{min-width:0;max-width:100%}

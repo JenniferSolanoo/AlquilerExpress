@@ -1,28 +1,24 @@
-from fastapi import APIRouter, HTTPException
-from app.database.database import guardar_registros, leer_registros
+"""Consulta de facturas emitidas. Los documentos no se eliminan del historial."""
+from fastapi import APIRouter, Depends, HTTPException
+from app.database.database import leer_registros
+from app.seguridad_operaciones import solamente_admin
 
-router = APIRouter(prefix="/facturas", tags=["Facturas"])
+router = APIRouter(prefix='/facturas', tags=['Facturas'])
 
 
-@router.get("/")
+@router.get('/', dependencies=[Depends(solamente_admin)])
 def listar_facturas():
-    return leer_registros("facturas")
+    return leer_registros('facturas')
 
 
-@router.get("/{factura_id}")
+@router.get('/{factura_id}', dependencies=[Depends(solamente_admin)])
 def obtener_factura(factura_id: int):
-    facturas = leer_registros("facturas")
-    for f in facturas:
-        if f["id"] == factura_id:
-            return f
-    raise HTTPException(status_code=404, detail="Factura no encontrada")
+    factura = next((f for f in leer_registros('facturas') if int(f.get('id', -1)) == factura_id), None)
+    if factura is None:
+        raise HTTPException(404, 'Factura no encontrada')
+    return factura
 
 
-@router.delete("/{factura_id}")
+@router.delete('/{factura_id}', dependencies=[Depends(solamente_admin)])
 def eliminar_factura(factura_id: int):
-    facturas = leer_registros("facturas")
-    nuevas = [f for f in facturas if f["id"] != factura_id]
-    if len(nuevas) == len(facturas):
-        raise HTTPException(status_code=404, detail="Factura no encontrada")
-    guardar_registros("facturas", nuevas)
-    return {"mensaje": "Factura eliminada"}
+    raise HTTPException(409, 'Las facturas no se eliminan porque forman parte del historial de operaciones')

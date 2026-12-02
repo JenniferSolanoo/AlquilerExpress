@@ -261,8 +261,8 @@ $csrf = $sesion->tokenCsrf();
 <a class="nav-link" href="perfil.php"><span class="nav-icon">◉</span> Mi perfil</a>
 <a class="nav-link current" href="vehiculos.php?vista=catalogo"><span class="nav-icon">◈</span> Vehículos</a>
 
-<span class="nav-link disabled"><span class="nav-icon">▤</span> Alquileres <small>Próximamente</small></span>
-<span class="nav-link disabled"><span class="nav-icon">▧</span> Facturas <small>Próximamente</small></span>
+<a class="nav-link" href="alquileres.php"><span class="nav-icon">▤</span> Alquileres</a>
+<a class="nav-link" href="facturas.php"><span class="nav-icon">▧</span> Facturas</a>
 </nav><div class="sidebar-bottom"><a class="side-user" href="perfil.php"><div class="initials"><?php if ($fotoDisponible): ?><img src="foto_admin.php" alt="Foto de perfil"><?php else: ?><?= escapar(strtoupper(substr((string)($administrador['nombre'] ?? ''), 0, 1))) ?><?php endif; ?></div><div><strong><?= escapar((string)($administrador['nombre'] ?? 'Administrador')) ?></strong><small>Administrador</small></div></a>
 <form method="post" action="logout.php"><input type="hidden" name="csrf" value="<?= escapar($csrf) ?>"><button class="logout-button" type="submit">Cerrar sesión <span>↗</span></button></form></div></aside>
 <main class="dashboard-main gestion-main flota-main">

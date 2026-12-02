@@ -88,8 +88,8 @@ $tieneFoto = $fotoServicio->existe($id);
         <a class="nav-link current" href="perfil.php" aria-current="page"><span class="nav-icon">◉</span> Mi perfil</a>
         <a class="nav-link" href="vehiculos.php"><span class="nav-icon">◈</span> Vehículos</a>
 
-        <span class="nav-link disabled"><span class="nav-icon">▤</span> Alquileres <small>Próximamente</small></span>
-        <span class="nav-link disabled"><span class="nav-icon">▧</span> Facturas <small>Próximamente</small></span>
+        <a class="nav-link" href="alquileres.php"><span class="nav-icon">▤</span> Alquileres</a>
+        <a class="nav-link" href="facturas.php"><span class="nav-icon">▧</span> Facturas</a>
       </nav>
       <div class="sidebar-bottom">
         <a class="side-user" href="perfil.php" aria-label="Mi perfil"><div class="initials"><?php if ($tieneFoto): ?><img src="foto_admin.php" alt="Foto de perfil"><?php else: ?><?= escapar($inicial) ?><?php endif; ?></div><div><strong><?= escapar($nombre) ?></strong><small>Administrador</small></div></a>

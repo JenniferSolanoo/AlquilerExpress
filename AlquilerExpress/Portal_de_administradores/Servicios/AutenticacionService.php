@@ -30,6 +30,10 @@ class AutenticacionService
             throw new RuntimeException('Esta cuenta no tiene permisos de administración.');
         }
 
+        if (empty($respuesta['token_acceso'])) {
+            throw new RuntimeException('Reiniciá FastAPI para habilitar Alquileres y Facturas.');
+        }
+        $datos['token_acceso'] = $respuesta['token_acceso'];
         return Administrador::desdeRespuesta($datos);
     }
 }

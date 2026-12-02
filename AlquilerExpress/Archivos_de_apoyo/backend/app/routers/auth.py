@@ -1,4 +1,5 @@
 from fastapi import APIRouter, HTTPException
+from app.seguridad_operaciones import emitir_token
 from app.database.database import leer_registros
 from app.models.cliente import Cliente
 from app.models.usuario import Usuario
@@ -34,6 +35,7 @@ def login(credentials: LoginRequest):
                     "autenticado": True,
                     "tipo": "usuario",
                     "datos": obj_usuario.to_dict(incluir_password=False),
+                    "token_acceso": emitir_token(u) if u.get("rol") == "admin" else None,
                 }
 
     clientes = leer_registros("clientes")

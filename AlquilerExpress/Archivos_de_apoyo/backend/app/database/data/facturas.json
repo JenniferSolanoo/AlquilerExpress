@@ -20,6 +20,7 @@
     "subtotal": 4686.0,
     "impuesto": 702.9,
     "total": 5388.9,
-    "estado_pago": "pendiente"
+    "estado_pago": "anulada",
+    "motivo_anulacion": "Problemas personales"
   }
 ]

@@ -51,6 +51,11 @@ class SesionAdministrador
             && ($_SESSION['administrador']['rol'] ?? '') === 'admin';
     }
 
+    public function tokenPersonal(): string
+    {
+        return (string)($_SESSION['administrador']['token'] ?? '');
+    }
+
     public function exigirAdministrador(): void
     {
         $this->iniciar();

@@ -6,7 +6,8 @@
     "dias": 2,
     "fecha_inicio": "2026-12-02T12:00",
     "fecha_fin": "2026-12-04T12:00",
-    "estado": "activo",
-    "total": 5388.9
+    "estado": "cancelado",
+    "total": 5388.9,
+    "fecha_cierre": "2026-12-01T17:25:52-06:00"
   }
 ]

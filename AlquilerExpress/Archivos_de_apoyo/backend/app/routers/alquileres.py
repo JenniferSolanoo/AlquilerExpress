@@ -1,5 +1,6 @@
 from datetime import datetime
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Depends
+from app.seguridad_operaciones import solamente_admin
 from app.database.database import leer_registros, guardar_registros, siguiente_id
 from app.functional.operaciones import calcular_totales_factura
 from app.schemas.alquilerexpress_schema import AlquilerCreate
@@ -7,7 +8,7 @@ from app.schemas.alquilerexpress_schema import AlquilerCreate
 router = APIRouter(prefix="/alquileres", tags=["Alquileres"])
 
 
-@router.get("/")
+@router.get("/", dependencies=[Depends(solamente_admin)])
 def listar_alquileres():
     return leer_registros("alquileres")
 
@@ -26,11 +27,19 @@ def crear_alquiler(data: AlquilerCreate):
 
     vehiculo = vehiculos[v_idx]
     if not vehiculo.get("disponible", False) or vehiculo.get("estado") in ("alquilado", "fuera_servicio") or any(
-        a.get("vehiculo_id") == data.vehiculo_id and a.get("estado") == "activo"
+        a.get("vehiculo_id") == data.vehiculo_id and a.get("estado") in ("activo", "confirmado", "en_curso", "atrasado")
         for a in leer_registros("alquileres")
     ):
         raise HTTPException(status_code=400, detail="El vehículo no está disponible para alquiler")
 
+    # El portal de clientes envía fecha y hora; el panel interno usa fechas sin hora.
+    try:
+        desde = datetime.fromisoformat(data.fecha_inicio.replace('Z', '+00:00'))
+        hasta = datetime.fromisoformat(data.fecha_fin.replace('Z', '+00:00'))
+    except ValueError:
+        raise HTTPException(status_code=422, detail='Formato de fecha inválido')
+    if hasta <= desde or max(1, (hasta.date() - desde.date()).days) != data.dias:
+        raise HTTPException(status_code=422, detail='Los días deben coincidir con las fechas')
     if data.dias <= 0:
         raise HTTPException(status_code=400, detail="Los días de alquiler deben ser mayores que cero")
 
@@ -60,7 +69,8 @@ def crear_alquiler(data: AlquilerCreate):
         "dias": data.dias,
         "fecha_inicio": data.fecha_inicio,
         "fecha_fin": data.fecha_fin,
-        "estado": "activo",
+        "estado": "confirmado",
+        "precio_dia": float(vehiculo["precio_dia"]),
         "total": calculo["total"],
     }
     alquileres.append(alquiler)
@@ -91,27 +101,6 @@ def crear_alquiler(data: AlquilerCreate):
     return {"alquiler": alquiler, "factura": factura}
 
 
-@router.put("/{alquiler_id}/devolver")
+@router.put("/{alquiler_id}/devolver", dependencies=[Depends(solamente_admin)])
 def devolver_vehiculo(alquiler_id: int):
-    alquileres = leer_registros("alquileres")
-    a_idx = next((i for i, a in enumerate(alquileres) if a["id"] == alquiler_id), None)
-    if a_idx is None:
-        raise HTTPException(status_code=404, detail="Alquiler no encontrado")
-
-    alquiler = alquileres[a_idx]
-    if alquiler["estado"] != "activo":
-        raise HTTPException(status_code=400, detail="Este alquiler ya fue devuelto")
-
-    alquileres[a_idx]["estado"] = "devuelto"
-    guardar_registros("alquileres", alquileres)
-
-    vehiculos = leer_registros("vehiculos")
-    v_idx = next((i for i, v in enumerate(vehiculos) if v["id"] == alquiler["vehiculo_id"]), None)
-    if v_idx is not None:
-        # La devolución libera la misma placa, no crea existencias.
-        vehiculos[v_idx].pop("stock", None)
-        vehiculos[v_idx]["estado"] = "disponible"
-        vehiculos[v_idx]["disponible"] = True
-        guardar_registros("vehiculos", vehiculos)
-
-    return {"mensaje": "Vehículo devuelto y disponibilidad actualizada", "alquiler": alquileres[a_idx]}
+    raise HTTPException(status_code=410, detail="Usá el gestor de alquileres para registrar la devolución y su historial")

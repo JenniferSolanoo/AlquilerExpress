@@ -3,7 +3,7 @@ declare(strict_types=1);
 
 class ResumenService
 {
-    public function __construct(private readonly ClienteApi $api)
+    public function __construct(private readonly ClienteApi $api, private readonly string $token = '')
     {
     }
 
@@ -21,7 +21,9 @@ class ResumenService
         // Paradigma funcional: array_map transforma cada definición en una tarjeta con su valor.
         $tarjetas = array_map(function (array $modulo) use (&$hayErrores): array {
             try {
-                $registros = $this->api->obtener($modulo['ruta']);
+                $registros = in_array($modulo['ruta'], ['/alquileres/', '/facturas/'], true)
+                    ? $this->api->personal($modulo['ruta'], 'GET', $this->token)
+                    : $this->api->obtener($modulo['ruta']);
                 $modulo['valor'] = isset($registros['total']) ? (string)$registros['total'] : (array_is_list($registros) ? (string)count($registros) : '—');
                 if ($modulo['valor'] === '—') {
                     $hayErrores = true;

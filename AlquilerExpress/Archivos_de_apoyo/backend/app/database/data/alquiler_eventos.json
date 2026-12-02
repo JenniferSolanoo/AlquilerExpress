@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "alquiler_id": 1,
+    "accion": "cancelacion",
+    "actor_id": 1,
+    "actor_rol": "admin",
+    "actor_nombre": "Administrador",
+    "fecha": "2026-12-01T17:25:52-06:00",
+    "detalle": {
+      "motivo": "Problemas personales"
+    }
+  }
+]

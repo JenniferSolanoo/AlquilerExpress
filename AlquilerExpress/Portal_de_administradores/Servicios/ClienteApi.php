@@ -27,6 +27,14 @@ class ClienteApi
         return $this->solicitar($ruta, 'DELETE');
     }
 
+    public function personal(string $ruta, string $metodo, string $token, ?array $datos = null): array
+    {
+        if ($token === '' || strpbrk($token, "\r\n") !== false) {
+            throw new InvalidArgumentException('La sesión administrativa expiró. Volvé a iniciar sesión.');
+        }
+        return $this->solicitar($ruta, strtoupper($metodo), $datos, ['Authorization: Bearer ' . $token]);
+    }
+
     // La clave exclusiva solo viaja del servidor PHP a FastAPI, nunca en JS.
     public function publicarConClave(string $ruta, array $datos, string $clave): array
     {
