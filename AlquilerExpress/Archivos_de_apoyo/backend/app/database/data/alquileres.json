@@ -28,5 +28,35 @@
     "fecha_fin": "2026-12-04T12:00",
     "estado": "activo",
     "total": 15564.1
+  },
+  {
+    "id": 4,
+    "cliente_id": 2,
+    "vehiculo_id": 4,
+    "dias": 2,
+    "fecha_inicio": "2026-12-02T12:00",
+    "fecha_fin": "2026-12-04T12:00",
+    "estado": "activo",
+    "total": 1035.0
+  },
+  {
+    "id": 5,
+    "cliente_id": 2,
+    "vehiculo_id": 5,
+    "dias": 2,
+    "fecha_inicio": "2026-12-02T12:00",
+    "fecha_fin": "2026-12-04T12:00",
+    "estado": "activo",
+    "total": 29.9
+  },
+  {
+    "id": 6,
+    "cliente_id": 2,
+    "vehiculo_id": 6,
+    "dias": 2,
+    "fecha_inicio": "2026-12-02T12:00",
+    "fecha_fin": "2026-12-04T12:00",
+    "estado": "activo",
+    "total": 1311.0
   }
 ]

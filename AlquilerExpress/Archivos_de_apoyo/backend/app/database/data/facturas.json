@@ -67,5 +67,74 @@
     "impuesto": 2030.1,
     "total": 15564.1,
     "estado_pago": "pendiente"
+  },
+  {
+    "id": 4,
+    "numero": "FAC-00004",
+    "fecha": "2026-12-01 18:09:55",
+    "alquiler_id": 4,
+    "cliente": {
+      "id": 2,
+      "nombre": "Miguel",
+      "correo": "miguelchinchilla123@gmail.com"
+    },
+    "detalle": [
+      {
+        "concepto": "Alquiler Chistosos Meme (2 días)",
+        "cantidad": 2,
+        "precio_unitario": 450.0,
+        "importe": 900.0
+      }
+    ],
+    "subtotal": 900.0,
+    "impuesto": 135.0,
+    "total": 1035.0,
+    "estado_pago": "pendiente"
+  },
+  {
+    "id": 5,
+    "numero": "FAC-00005",
+    "fecha": "2026-12-01 18:10:10",
+    "alquiler_id": 5,
+    "cliente": {
+      "id": 2,
+      "nombre": "Miguel",
+      "correo": "miguelchinchilla123@gmail.com"
+    },
+    "detalle": [
+      {
+        "concepto": "Alquiler Chistosos Meme (2 días)",
+        "cantidad": 2,
+        "precio_unitario": 13.0,
+        "importe": 26.0
+      }
+    ],
+    "subtotal": 26.0,
+    "impuesto": 3.9,
+    "total": 29.9,
+    "estado_pago": "pendiente"
+  },
+  {
+    "id": 6,
+    "numero": "FAC-00006",
+    "fecha": "2026-12-01 18:10:14",
+    "alquiler_id": 6,
+    "cliente": {
+      "id": 2,
+      "nombre": "Miguel",
+      "correo": "miguelchinchilla123@gmail.com"
+    },
+    "detalle": [
+      {
+        "concepto": "Alquiler Chistosos Random (2 días)",
+        "cantidad": 2,
+        "precio_unitario": 570.0,
+        "importe": 1140.0
+      }
+    ],
+    "subtotal": 1140.0,
+    "impuesto": 171.0,
+    "total": 1311.0,
+    "estado_pago": "pendiente"
   }
 ]
