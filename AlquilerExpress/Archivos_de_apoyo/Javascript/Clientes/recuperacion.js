@@ -3,6 +3,7 @@
 // Autor: Ing. Jennifer Amalia Solano Rodriguez
 // Cuenta: 20241000883
 // Función: Formularios de solicitud y restablecimiento de contraseña.
+//Christopher Escoto Calix  20231003108
 
 document.addEventListener("DOMContentLoaded", () => {
     const solicitar = document.getElementById("formRecuperar");
