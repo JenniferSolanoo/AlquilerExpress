@@ -3,6 +3,7 @@
 // Autor: Ing. Jennifer Amalia Solano Rodriguez
 // Cuenta: 20241000883
 // Función: Controles de visibilidad de contraseña del inicio de sesión.
+//Christopher Escoto Calix  20231003108
 
 
 document.addEventListener("DOMContentLoaded", function() {
