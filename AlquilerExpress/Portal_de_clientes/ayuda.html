@@ -1,95 +1,111 @@
+
 <!DOCTYPE html>
-<!--
-  AlquilerExpress | ayuda
-  Versión: 1.0.0.0
-  Autor: Ing. Jennifer Amalia Solano Rodriguez
-  Cuenta: 20241000883
-  Función: Página pública de información y preguntas frecuentes.
--->
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#945A73">
     <title>Centro de ayuda | AlquilerExpress</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="../Archivos_de_apoyo/Clientes/ayuda.css">
 </head>
 <body>
-    <div class="pagina-ayuda">
-        <header class="cabecera-ayuda">
-            <a class="marca" href="index.html" aria-label="AlquilerExpress, regresar al inicio">
-                <img src="../Archivos_de_apoyo/Imagenes/Logos/AlquilerExpress_Logotipo.png" alt="AlquilerExpress">
-            </a>
-            <a class="regresar" href="index.html"><span aria-hidden="true">←</span> Volver al inicio</a>
-        </header>
+    <header class="cabecera">
+        <a href="index.html" aria-label="Regresar a AlquilerExpress">
+            <img class="logo" src="../Archivos_de_apoyo/Imagenes/Logos/AlquilerExpress_Logotipo.png" alt="AlquilerExpress">
+        </a>
+        <a class="volver" href="index.html">← Volver al inicio</a>
+    </header>
 
-        <main>
-            <section class="introduccion" aria-labelledby="titulo-ayuda">
-                <p class="etiqueta">ALQUILEREXPRESS · CENTRO DE AYUDA</p>
-                <h1 id="titulo-ayuda">Todo lo que necesitás <span>saber.</span></h1>
-                <p class="descripcion">Información sobre el alquiler de vehículos, los requisitos y el uso de tu cuenta. Consultá las respuestas antes de hacer tu reserva.</p>
-                <div class="ubicacion"><span class="punto" aria-hidden="true"></span> Servicio en Tegucigalpa y Comayagüela</div>
-            </section>
+    <main class="contenedor">
+        <section class="presentacion">
+            <div class="presentacion-texto">
+                <span class="etiqueta">CENTRO DE ASISTENCIA</span>
+                <h1>Estamos aquí para <span>ayudarte.</span></h1>
+                <p>¿Tenés alguna pregunta sobre tu cuenta, nuestros vehículos o una reserva? Te ayudamos a resolverla.</p>
 
-            <section class="pasos" aria-labelledby="pasos-titulo">
-                <div class="seccion-titulo">
-                    <p class="etiqueta">GUÍA RÁPIDA</p>
-                    <h2 id="pasos-titulo">¿Cómo funciona?</h2>
+                <div class="datos-servicio">
+                    <span>Horario: 8:00 a. m. a 10:00 p. m.</span>
+                    <span>Tegucigalpa y Comayagüela</span>
                 </div>
-                <ol class="lista-pasos">
-                    <li><span class="numero">01</span><div><h3>Creá tu cuenta</h3><p>Registrate con tus datos en el portal de clientes.</p></div></li>
-                    <li><span class="numero">02</span><div><h3>Iniciá sesión</h3><p>Ingresá a tu cuenta para consultar los vehículos disponibles.</p></div></li>
-                    <li><span class="numero">03</span><div><h3>Elegí un vehículo</h3><p>Seleccioná el automóvil y consultá el costo según el tiempo de alquiler.</p></div></li>
-                    <li><span class="numero">04</span><div><h3>Realizá tu reserva</h3><p>Seguí los pasos indicados en el portal para registrar tu reserva.</p></div></li>
-                </ol>
-            </section>
+            </div>
 
-            <section class="preguntas" aria-labelledby="preguntas-titulo">
-                <div class="seccion-titulo">
-                    <p class="etiqueta">INFORMACIÓN IMPORTANTE</p>
-                    <h2 id="preguntas-titulo">Preguntas frecuentes</h2>
-                    <p>Encontrá aquí las respuestas a las dudas más comunes.</p>
-                </div>
-                <div class="lista-preguntas">
-                    <article class="pregunta">
-                        <h3>¿Cómo puedo alquilar un vehículo?</h3>
-                        <p>Creá una cuenta, iniciá sesión, elegí un vehículo disponible y seguí los pasos para realizar tu reserva.</p>
-                    </article>
-                    <article class="pregunta">
-                        <h3>¿Qué documentos necesito?</h3>
-                        <p>Necesitás un documento de identidad válido (DNI o pasaporte) y una licencia de conducir vigente.</p>
-                    </article>
-                    <article class="pregunta">
-                        <h3>¿Dónde ofrecen el servicio?</h3>
-                        <p>Actualmente ofrecemos recogida y devolución en ubicaciones seleccionadas de Tegucigalpa y Comayagüela.</p>
-                    </article>
-                    <article class="pregunta">
-                        <h3>¿Cómo se calcula el precio?</h3>
-                        <p>El precio depende del vehículo y del tiempo de alquiler. Podés consultar el costo al seleccionar las fechas de tu reserva.</p>
-                    </article>
-                    <article class="pregunta">
-                        <h3>¿Puedo modificar o cancelar una reserva?</h3>
-                        <p>Las opciones para modificar o cancelar una reserva dependen de su estado. Podés consultar sus detalles en la sección «Mis reservas» de tu cuenta.</p>
-                    </article>
-                    <article class="pregunta">
-                        <h3>¿Qué hago si tengo problemas con mi cuenta?</h3>
-                        <p>Si olvidaste tu contraseña, utilizá la opción de recuperación disponible en el inicio de sesión. Nunca compartás tu contraseña.</p>
-                    </article>
-                </div>
-            </section>
-        </main>
+            <div class="contacto">
+                <span class="etiqueta">CONTACTO DIRECTO</span>
+                <h2>Hablá con un encargado</h2>
+                <p>Escribinos por WhatsApp y te orientamos durante nuestro horario de atención.</p>
 
-        <footer class="pie-ayuda">
-            <div class="pie-marca"><strong>AlquilerExpress</strong><span>Tu camino, nuestra prioridad.</span></div>
-            <nav aria-label="Información legal">
-                <a href="terminosPrivacidad.html">Términos y condiciones</a>
-                <a href="terminosPrivacidad.html">Política de privacidad</a>
-            </nav>
-            <p>&copy; 2026 AlquilerExpress. Todos los derechos reservados.</p>
-        </footer>
-    </div>
+                <a class="boton-whatsapp" href="https://wa.me/50487687158" target="_blank" rel="noopener noreferrer">
+                    Escribir por WhatsApp
+                </a>
+
+                <a class="telefono" href="tel:+50487687158">
+                    +504 8768-7158
+                </a>
+            </div>
+        </section>
+
+        <section class="preguntas" aria-labelledby="titulo-preguntas">
+            <div class="preguntas-intro">
+                <span class="etiqueta">DUDAS MÁS COMUNES</span>
+                <h2 id="titulo-preguntas">Preguntas frecuentes</h2>
+                <p>Encontrá lo esencial antes de realizar tu próximo alquiler.</p>
+            </div>
+
+            <div class="lista-preguntas">
+                <article class="pregunta">
+                    <h3>¿Cómo puedo alquilar un vehículo?</h3>
+                    <p>Creá una cuenta, iniciá sesión, elegí un vehículo disponible y seguí los pasos para realizar tu reserva.</p>
+                </article>
+
+                <article class="pregunta">
+                    <h3>¿Qué documentos necesito?</h3>
+                    <p>Necesitás un documento de identidad válido (DNI o pasaporte) y una licencia de conducir vigente.</p>
+                </article>
+
+                <article class="pregunta">
+                    <h3>¿Dónde ofrecen el servicio?</h3>
+                    <p>Actualmente ofrecemos recogida y devolución en ubicaciones seleccionadas de Tegucigalpa y Comayagüela.</p>
+                </article>
+
+                <article class="pregunta">
+                    <h3>¿Cómo se calcula el precio?</h3>
+                    <p>El precio depende del vehículo y del tiempo de alquiler. Podés consultar el costo al seleccionar las fechas de tu reserva.</p>
+                </article>
+
+                <article class="pregunta">
+                    <h3>¿Puedo modificar o cancelar una reserva?</h3>
+                    <p>Escribile a un encargado para revisar las opciones disponibles según el estado de tu reserva.</p>
+                </article>
+
+                <article class="pregunta">
+                    <h3>¿Qué hago si tengo problemas con mi cuenta?</h3>
+                    <p>Contactanos al +504 8768-7158 y contanos el problema. Nunca compartás tu contraseña.</p>
+                </article>
+            </div>
+        </section>
+
+        <div class="nota">
+            ¿No encontraste lo que buscabas?
+            <a href="https://wa.me/50487687158" target="_blank" rel="noopener noreferrer">Contactá a nuestro equipo</a> y te ayudaremos.
+        </div>
+    </main>
+
+    <footer class="pie">
+        <div>
+            <strong>AlquilerExpress</strong>
+            <p>Tu camino, nuestra prioridad.</p>
+        </div>
+
+        <nav aria-label="Información legal">
+            <a href="terminosPrivacidad.html">Términos y condiciones</a>
+            <a href="terminosPrivacidad.html">Política de privacidad</a>
+        </nav>
+
+        <small>© 2026 AlquilerExpress. Todos los derechos reservados.</small>
+    </footer>
 </body>
 </html>
