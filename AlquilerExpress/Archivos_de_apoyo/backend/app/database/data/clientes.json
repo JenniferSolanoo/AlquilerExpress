@@ -12,7 +12,7 @@
     "telefono": "87687158",
     "licencia": "qwerty123",
     "activo": true,
-    "password": "Amalia14",
-    "foto_cuenta_uid": "7b6c390a2bc6effa0bdebf822549f562"
+    "password": "pbkdf2_sha256$310000$ad1d842bf81ff1f3b48ced19b7146d34$5f926458f37fb71fbb6ee39ced120bb2add6b3032e8961af41afb6a8b1365bb8",
+    "foto_cuenta_uid": "3c48ff57ddbb55c0d5995ddb9318d7da"
   }
 ]

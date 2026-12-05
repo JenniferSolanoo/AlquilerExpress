@@ -88,5 +88,20 @@
     "imagen": "http://127.0.0.1:8000/vehiculos/fotos/e7db8b9b0b4e3530d57d52c1715f3478.jpg",
     "capacidad_personas": 8,
     "descripcion": "Mototaxi torito segura y fiable"
+  },
+  {
+    "id": 7,
+    "placa": "QEQE-12131",
+    "marca": "Kia",
+    "modelo": "Rio",
+    "anio": 2016,
+    "categoria": "Miniván",
+    "precio_dia": 120.0,
+    "estado": "alquilado",
+    "disponible": false,
+    "ubicacion": "Comayagüela",
+    "imagen": "http://127.0.0.1:8000/vehiculos/fotos/ce77e9cd6dbeeaf3302da93f4f1b06ed.webp",
+    "capacidad_personas": 12,
+    "descripcion": "Prueba"
   }
 ]

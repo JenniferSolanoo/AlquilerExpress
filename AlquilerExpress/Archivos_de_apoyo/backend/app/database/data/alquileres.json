@@ -60,5 +60,16 @@
     "estado": "confirmado",
     "precio_dia": 570.0,
     "total": 1311.0
+  },
+  {
+    "id": 5,
+    "cliente_id": 1,
+    "vehiculo_id": 7,
+    "dias": 2,
+    "fecha_inicio": "2026-12-03T12:00",
+    "fecha_fin": "2026-12-05T12:00",
+    "estado": "confirmado",
+    "precio_dia": 120.0,
+    "total": 276.0
   }
 ]

@@ -92,5 +92,28 @@
     "impuesto": 171.0,
     "total": 1311.0,
     "estado_pago": "pagada"
+  },
+  {
+    "id": 5,
+    "numero": "FAC-00005",
+    "fecha": "2026-12-02 09:37:33",
+    "alquiler_id": 5,
+    "cliente": {
+      "id": 1,
+      "nombre": "Amalia",
+      "correo": "solanojennifer311@gmail.com"
+    },
+    "detalle": [
+      {
+        "concepto": "Alquiler Kia Rio (2 días)",
+        "cantidad": 2,
+        "precio_unitario": 120.0,
+        "importe": 240.0
+      }
+    ],
+    "subtotal": 240.0,
+    "impuesto": 36.0,
+    "total": 276.0,
+    "estado_pago": "pagada"
   }
 ]

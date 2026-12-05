@@ -20,5 +20,16 @@
     "registrado_por": 1,
     "rol_registro": "cliente",
     "referencia": "4cd09340-dda5-486f-bf5b-758e9ed851bf"
+  },
+  {
+    "id": 3,
+    "factura_id": 5,
+    "monto": 276.0,
+    "metodo": "transferencia_simulada",
+    "estado": "pagado_simulado",
+    "fecha": "2026-12-02 09:37:49",
+    "registrado_por": 1,
+    "rol_registro": "cliente",
+    "referencia": "25662d70-bb64-4e6d-80c1-07d333202acb"
   }
 ]
