@@ -1,0 +1,86 @@
+ALQUILEREXPRESS
+DATOS DE ACCESO Y EJECUCIÓN PARA LA REVISIÓN DEL PROYECTO
+========================================================
+
+ASIGNATURA: Paradigmas de Programación
+PROYECTO: AlquilerExpress
+
+1. PUERTOS Y DIRECCIONES
+-----------------------
+
+API REST (Python / FastAPI)
+Puerto: 8000
+Dirección: http://127.0.0.1:8000
+Documentación Swagger: http://127.0.0.1:8000/docs
+Carpeta de ejecución: Archivos_de_apoyo/backend/
+Comando: python -m uvicorn app.main:app --reload --port 8000
+
+Portal administrativo (PHP)
+Puerto: 8080
+Inicio de sesión: http://127.0.0.1:8080/login.php
+Carpeta de ejecución: Portal_de_administradores/
+Comando: php -d upload_max_filesize=8M -d post_max_size=10M -S 127.0.0.1:8080
+
+Portal de clientes (HTML, CSS y JavaScript)
+Puerto habitual de Live Server: 5500
+Si se sirve la raíz del proyecto:
+http://127.0.0.1:5500/Portal_de_clientes/index.html
+Si se sirve directamente Portal_de_clientes/:
+http://127.0.0.1:5500/index.html
+Nota: Live Server puede utilizar otro puerto si el 5500 está ocupado.
+
+Asistente Alky, puente HTTP (opcional)
+Puerto: 8001
+Información: http://127.0.0.1:8001/alky/info
+Comprobación: http://127.0.0.1:8001/alky/salud
+Carpeta de ejecución: Archivos_de_apoyo/backend/
+Comando: python puente_alky.py
+
+ngrok (opcional)
+Publica temporalmente un servicio local bajo una dirección HTTPS.
+Ejemplo para el portal de clientes: ngrok http 5500
+Ejemplo para el puente Alky: ngrok http 8001
+La dirección pública depende de la sesión iniciada en ngrok.
+
+
+2. ACCESO AL PORTAL ADMINISTRATIVO
+---------------------------------
+
+Dirección: http://127.0.0.1:8080/login.php
+Usuario (correo): admin@alquilerexpress.com
+Contraseña de demostración: qwerty12345
+Rol: Administrador
+
+
+3. CLAVE PARA AÑADIR ADMINISTRADORES
+-----------------------------------
+
+Clave especial de gestión: BaleadasConCarne123@
+
+Esta clave se solicita al realizar operaciones protegidas de
+administración de usuarios. Es distinta de la contraseña del
+inicio de sesión administrativo.
+
+
+4. ACCESO AL PORTAL DE CLIENTES
+------------------------------
+
+Página de inicio: http://127.0.0.1:5500/Portal_de_clientes/index.html
+Inicio de sesión (si se sirve la raíz del proyecto):
+http://127.0.0.1:5500/Portal_de_clientes/inicio.html
+
+Para acceder como cliente, registrar una cuenta desde el portal
+y utilizar el correo electrónico y la contraseña elegidos.
+Las cuentas de clientes son independientes de las administrativas.
+
+
+5. SERVICIOS COMPLEMENTARIOS
+----------------------------
+
+Brevo: servicio de envío de correos para recuperación de contraseñas.
+Botpress: asistente virtual Alky.
+ngrok: acceso externo temporal a servicios ejecutados localmente.
+
+Las claves API, tokens privados y credenciales personales de estos
+servicios no se incluyen en este documento.
+
