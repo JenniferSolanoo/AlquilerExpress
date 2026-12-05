@@ -3,6 +3,7 @@
 // Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
 // Cuenta: 20241000883
 // Función: Lectura y validación de los datos para buscar vehículos.
+//Christopher Escoto Calix  20231003108
 
 // Fechas y datos del formulario de búsqueda
 class Buscador {
