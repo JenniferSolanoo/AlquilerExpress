@@ -3,6 +3,7 @@
 // Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
 // Cuenta: 20241000883
 // Función: Consulta y representación del catálogo de vehículos.
+//Christopher Escoto Calix  20231003108
 
 // Carga y dibuja la lista de vehículos disponibles
 class ListaVehiculos {
