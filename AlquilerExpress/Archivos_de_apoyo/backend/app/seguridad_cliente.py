@@ -1,7 +1,7 @@
 # AlquilerExpress | seguridad_cliente
 # Versión: 1.0.0.0
-# Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
-# Cuenta: 20241000883
+# Documentación y revisión: Miguel Angel Chinchilla Coello
+# Cuenta: 20181003241
 # Función: Creación y validación de sesiones de clientes.
 
 """Sesiones firmadas y limitadas a clientes, sin dependencias externas."""

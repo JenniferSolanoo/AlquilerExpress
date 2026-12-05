@@ -1,7 +1,7 @@
 # AlquilerExpress | operaciones_alquileres
 # Versión: 1.0.0.0
-# Autor: Ing. Jennifer Amalia Solano Rodriguez
-# Cuenta: 20241000883
+# Autor: Miguel Angel Chinchilla Coello
+# Cuenta: 20181003241
 # Función: Seguimiento de entregas, devoluciones, multas y bitácora.
 
 """Gestor interno de alquileres con bitácora, control de acceso administrativo y ajustes.

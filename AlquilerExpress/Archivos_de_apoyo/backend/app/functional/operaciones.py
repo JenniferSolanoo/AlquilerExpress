@@ -1,7 +1,7 @@
 # AlquilerExpress | operaciones
 # Versión: 1.0.0.0
-# Autor: Ing. Jennifer Amalia Solano Rodriguez
-# Cuenta: 20241000883
+# Autor: Miguel Angel Chinchilla Coello
+# Cuenta: 20181003241
 # Función: Filtros de vehículos y cálculos de facturación con funciones reutilizables.
 
 from functools import reduce

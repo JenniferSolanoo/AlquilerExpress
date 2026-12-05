@@ -1,7 +1,7 @@
 # AlquilerExpress | facturas
 # Versión: 1.0.0.0
-# Autor: Ing. Jennifer Amalia Solano Rodriguez
-# Cuenta: 20241000883
+# Autor: Miguel Angel Chinchilla Coello
+# Cuenta: 20181003241
 # Función: Consulta de las facturas generadas por los alquileres.
 
 """Consulta de facturas emitidas. Los documentos no se eliminan del historial."""

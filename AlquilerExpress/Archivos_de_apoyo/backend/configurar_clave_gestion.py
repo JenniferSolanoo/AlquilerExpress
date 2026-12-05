@@ -1,7 +1,7 @@
 # AlquilerExpress | configurar_clave_gestion
 # Versión: 1.0.0.0
-# Autor: Ing. Jennifer Amalia Solano Rodriguez
-# Cuenta: 20241000883
+# Autor: Miguel Angel Chinchilla Coello
+# Cuenta: 20181003241
 # Función: Configuración local de la contraseña de gestión de usuarios.
 
 """Ejecutar una vez desde backend: python configurar_clave_gestion.py"""

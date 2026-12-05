@@ -1,7 +1,7 @@
 # AlquilerExpress | cliente_portal
 # Versión: 1.0.0.0
-# Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
-# Cuenta: 20241000883
+# Documentación y revisión: Miguel Angel Chinchilla Coello
+# Cuenta: 20181003241
 # Función: Sesión del cliente, favoritos, reservas y pagos del portal.
 
 """Favoritos y reservas del portal de clientes, vinculados a la cuenta autenticada."""

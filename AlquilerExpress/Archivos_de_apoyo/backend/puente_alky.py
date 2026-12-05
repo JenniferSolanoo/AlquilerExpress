@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 # AlquilerExpress | puente_alky
 # Versión: 1.0.0.0
-# Autor: Ing. Jennifer Amalia Solano Rodriguez
-# Cuenta: 20241000883
+# Autor: Miguel Angel Chinchilla Coello
+# Cuenta: 20181003241
 # Función: Servicio auxiliar de consulta pública para el asistente de vehículos.
 
 """Puente PÚBLICO, EXCLUSIVAMENTE DE LECTURA, para el asistente Alky.

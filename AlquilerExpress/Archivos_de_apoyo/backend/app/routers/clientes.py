@@ -1,7 +1,7 @@
 # AlquilerExpress | clientes
 # Versión: 1.0.0.0
-# Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
-# Cuenta: 20241000883
+# Documentación y revisión: Miguel Angel Chinchilla Coello
+# Cuenta: 20181003241
 # Función: Registro, consulta y actualización de clientes.
 
 

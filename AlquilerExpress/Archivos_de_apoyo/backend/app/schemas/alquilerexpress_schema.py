@@ -1,7 +1,7 @@
 # AlquilerExpress | alquilerexpress_schema
 # Versión: 1.0.0.0
-# Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
-# Cuenta: 20241000883
+# Documentación y revisión: Miguel Angel Chinchilla Coello
+# Cuenta: 20181003241
 # Función: Esquemas de validación para solicitudes y respuestas de la API.
 
 from typing import Optional
