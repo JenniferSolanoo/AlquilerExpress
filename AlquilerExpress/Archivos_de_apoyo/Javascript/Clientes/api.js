@@ -3,6 +3,7 @@
 // Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
 // Cuenta: 20241000883
 // Función: Comunicación HTTP del portal de clientes con FastAPI.
+//Christopher Escoto Calix  20231003108
 
 // Cliente HTTP compartido entre las páginas del portal de clientes.
 class Api {
