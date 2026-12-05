@@ -3,6 +3,7 @@
 // Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
 // Cuenta: 20241000883
 // Función: Coordinación del buscador, catálogo y módulo de reserva.
+//Christopher Escoto Calix  20231003108
 
 // Arma el portal: une buscador, lista y reserva
 class Portal {
