@@ -3,6 +3,7 @@
 // Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
 // Cuenta: 20241000883
 // Función: Pantallas de favoritos, reservas y pagos personales.
+//Christopher Escoto Calix  20231003108
 
 // Pantallas de favoritos y reservas. Los datos se consultan por cuenta, no por navegador.
 class PaginasCliente {
