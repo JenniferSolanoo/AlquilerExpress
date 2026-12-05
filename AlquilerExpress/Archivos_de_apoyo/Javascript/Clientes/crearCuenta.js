@@ -3,6 +3,7 @@
 // Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
 // Cuenta: 20241000883
 // Función: Formulario de registro y validación de los datos del cliente.
+//Christopher Escoto Calix  20231003108
 
 
 document.addEventListener("DOMContentLoaded", function () {
