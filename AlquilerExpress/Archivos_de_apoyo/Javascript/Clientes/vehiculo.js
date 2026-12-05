@@ -3,6 +3,7 @@
 // Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
 // Cuenta: 20241000883
 // Función: Modelo de vehículo y creación de tarjetas del catálogo.
+//Christopher Escoto Calix  20231003108
 
 // Un vehículo y la tarjeta que se pinta en el portal
 function escapar(texto) {
