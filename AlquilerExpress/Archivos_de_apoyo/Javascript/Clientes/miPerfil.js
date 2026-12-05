@@ -3,6 +3,7 @@
 // Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
 // Cuenta: 20241000883
 // Función: Consulta, edición y presentación de datos del cliente.
+//Christopher Escoto Calix  20231003108
 
 
 /* ALQUILEREXPRESS - MI PERFIL */
