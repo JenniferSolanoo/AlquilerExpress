@@ -1,6 +1,6 @@
 // AlquilerExpress | almacenamiento
 // Versión: 1.0.0.0
-//christopher Escoto Calix  2023100310
+//Christopher Escoto Calix  20231003108
 // Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
 // Cuenta: 20241000883
 // Función: Manejo local de sesión, favoritos y datos de reserva.
