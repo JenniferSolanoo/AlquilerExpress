@@ -3,6 +3,7 @@
 // Documentación y revisión: Ing. Jennifer Amalia Solano Rodriguez
 // Cuenta: 20241000883
 // Función: Cálculo estimado y confirmación de reservas desde el catálogo.
+//Christopher Escoto Calix  20231003108
 
 // Modal de detalle: costo estimado y confirmación de la reserva
 class Reserva {
